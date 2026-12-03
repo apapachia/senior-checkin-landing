@@ -30,7 +30,11 @@
   .steps li::before { content:counter(s); display:inline-grid; place-items:center; width:32px; height:32px; border-radius:50%; background:var(--accent); color:#fff; font-weight:700; margin-bottom:10px; }
   .steps h3 { margin:0 0 6px; font-size:18px; }
   .steps p { margin:0; color:var(--muted); }
-  .price { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:24px; max-width:460px; }
+  .plans { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+  .price { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:24px; }
+  .price h3 { margin:0 0 4px; font-size:20px; }
+  .price .per { font-size:18px; font-weight:400; }
+  .price .note { margin-top:0; }
   .price .amount { font-size:36px; font-weight:700; }
   .price ul { padding-left:20px; color:var(--muted); }
   .trust { display:grid; grid-template-columns:repeat(2,1fr); gap:16px 32px; }
@@ -38,7 +42,7 @@
   .trust b { color:var(--ink); }
   .en { color:var(--muted); font-size:15px; }
   footer { padding:32px 0 48px; color:var(--muted); font-size:14px; border-top:1px solid var(--line); }
-  @media (max-width:760px) { .hero, .steps, .trust { grid-template-columns:1fr; } h1 { font-size:32px; } }
+  @media (max-width:760px) { .hero, .steps, .trust, .plans { grid-template-columns:1fr; } h1 { font-size:32px; } }
 </style>
 </head>
 <body>
@@ -52,7 +56,7 @@
   <div class="hero">
     <div>
       <h1>Una llamada diaria para tu mamá o tu papá. Un resumen para ti.</h1>
-      <p class="lead">Contigo llama todos los días a la misma hora, platica con ellos en su español, les recuerda sus medicinas y te manda por WhatsApp cómo están. Si no contestan, te avisamos.</p>
+      <p class="lead">Contigo llama todos los días a la misma hora, platica con ellos en su español, les recuerda sus medicinas y te manda por WhatsApp cómo están. En tu dashboard ves todo lo que pasó, y si no contestan, te avisamos.</p>
       <a class="btn" href="https://wa.me/52XXXXXXXXXX?text=Hola%2C%20quiero%20unirme%20al%20piloto%20de%20Contigo">Quiero el piloto de un mes</a>
       <p class="note">Sin aparatos y sin apps para ellos: funciona con el teléfono que ya tienen.</p>
     </div>
@@ -75,22 +79,38 @@
     <ol class="steps">
       <li><h3>Tú lo configuras</h3><p>Hora de la llamada, medicinas, y a quién avisar si no contesta: tú, un vecino, un hermano.</p></li>
       <li><h3>Contigo llama cada día</h3><p>Una voz amable con nombre propio que platica, pregunta cómo amaneció y recuerda la medicina.</p></li>
-      <li><h3>Tú recibes el resumen</h3><p>Por WhatsApp, al terminar. Si no contesta tras dos intentos, avisamos a tu cadena de contactos.</p></li>
+      <li><h3>Tú das seguimiento</h3><p>Resumen por WhatsApp al terminar, y en tu dashboard el historial de llamadas, medicinas y ánimo, que también pueden ver tus hermanos. Si no contesta tras dos intentos, avisamos a tu cadena de contactos.</p></li>
     </ol>
   </section>
 
   <section>
     <h2>Piloto de un mes</h2>
-    <div class="price">
-      <div class="amount">$29 USD <span style="font-size:18px;font-weight:400">/ mes</span></div>
-      <ul>
-        <li>Una llamada diaria a la hora que elijas</li>
-        <li>Resumen diario por WhatsApp</li>
-        <li>Aviso a tu cadena de contactos si no contesta</li>
-      </ul>
-      <a class="btn" href="https://wa.me/52XXXXXXXXXX?text=Hola%2C%20quiero%20unirme%20al%20piloto%20de%20Contigo">Apartar lugar</a>
-      <p class="note">Lugares limitados para el piloto. Pensado para familias en México y en Estados Unidos.</p>
+    <div class="plans">
+      <div class="price">
+        <h3>Esencial</h3>
+        <div class="amount">$299 MXN <span class="per">/ mes</span></div>
+        <p class="note">o $17 USD si pagas desde Estados Unidos</p>
+        <ul>
+          <li>Mensajes diarios con IA por WhatsApp</li>
+          <li>3 llamadas a la semana</li>
+          <li>Dashboard para la familia</li>
+        </ul>
+        <a class="btn" href="https://wa.me/52XXXXXXXXXX?text=Hola%2C%20me%20interesa%20el%20plan%20Esencial%20de%20Contigo">Quiero Esencial</a>
+      </div>
+      <div class="price">
+        <h3>Diario</h3>
+        <div class="amount">$499 MXN <span class="per">/ mes</span></div>
+        <p class="note">o $29 USD si pagas desde Estados Unidos</p>
+        <ul>
+          <li>Una llamada diaria a la hora que elijas</li>
+          <li>Mensajes y resumen diario por WhatsApp</li>
+          <li>Dashboard para la familia</li>
+          <li>Aviso a tu cadena de contactos si no contesta</li>
+        </ul>
+        <a class="btn" href="https://wa.me/52XXXXXXXXXX?text=Hola%2C%20me%20interesa%20el%20plan%20Diario%20de%20Contigo">Quiero Diario</a>
+      </div>
     </div>
+    <p class="note">Lugares limitados para el piloto. Para familias con mamá o papá en México.</p>
   </section>
 
   <section>
@@ -105,7 +125,7 @@
 
   <section class="en" lang="en">
     <h2>In English</h2>
-    <p>Contigo is an AI voice agent that calls aging parents in Mexico every day, in Mexican Spanish, to check in, keep them company and remind them about their medication. Their adult children, in Mexico or in the US, get a WhatsApp summary after every call and an alert if the parent doesn't answer. No hardware, no app for the parent.</p>
+    <p>Contigo is an AI caregiving service for aging parents in Mexico. An AI voice agent calls them every day in Mexican Spanish to check in, keep them company and remind them about their medication; an AI agent on WhatsApp sends reminders to the parent and a summary to the adult child; and a family dashboard shows everything the AI did, with an alert if the parent doesn't answer. Pricing in pesos, or in dollars for children paying from the US. No hardware, no app for the parent.</p>
   </section>
 
   <footer>© 2026 Contigo · Proyecto en etapa piloto</footer>

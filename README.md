@@ -3,7 +3,7 @@
 Página estática (un solo `index.html`, sin build) para el piloto y la aplicación a Vercel X.
 
 - El nombre "Contigo" es provisional: búscalo y reemplázalo cuando esté definido.
-- Cambia `52XXXXXXXXXX` por el número de WhatsApp de la lista de espera (aparece 3 veces).
+- Cambia `52XXXXXXXXXX` por el número de WhatsApp de la lista de espera (en todos los links `wa.me`).
 
 ## Desplegar en Vercel
 
