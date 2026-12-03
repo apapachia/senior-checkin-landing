@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contigo · Una llamada diaria para tu mamá o tu papá</title>
+<meta name="description" content="Contigo llama todos los días a tu mamá o tu papá, platica con ellos, les recuerda sus medicinas y te manda un resumen por WhatsApp.">
+<style>
+  :root { --ink:#1d2a2a; --muted:#5b6b6b; --bg:#fbf8f3; --card:#fff; --accent:#1f7a5c; --accent-ink:#fff; --line:#e6e0d6; --wa:#e7f6ee; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:960px; margin:0 auto; padding:0 20px; }
+  header { display:flex; justify-content:space-between; align-items:center; padding:20px 0; }
+  .logo { font-weight:700; font-size:20px; }
+  .btn { display:inline-block; background:var(--accent); color:var(--accent-ink); padding:14px 22px; border-radius:10px; text-decoration:none; font-weight:600; }
+  .btn:focus-visible { outline:3px solid #f2b84b; outline-offset:2px; }
+  .hero { display:grid; grid-template-columns:1.2fr 1fr; gap:40px; align-items:center; padding:40px 0 56px; }
+  h1 { font-size:42px; line-height:1.15; margin:0 0 16px; }
+  .lead { font-size:20px; color:var(--muted); margin:0 0 28px; }
+  .note { font-size:14px; color:var(--muted); margin-top:12px; }
+  .phone { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:18px; box-shadow:0 8px 30px rgba(0,0,0,.06); }
+  .phone .from { font-size:13px; color:var(--muted); margin-bottom:8px; }
+  .bubble { background:var(--wa); border-radius:12px; padding:12px 14px; font-size:15px; }
+  .bubble b { display:block; margin-bottom:6px; }
+  .bubble ul { margin:6px 0 0; padding-left:18px; }
+  section { padding:48px 0; border-top:1px solid var(--line); }
+  h2 { font-size:28px; margin:0 0 24px; }
+  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; list-style:none; padding:0; margin:0; counter-reset:s; }
+  .steps li { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; counter-increment:s; }
+  .steps li::before { content:counter(s); display:inline-grid; place-items:center; width:32px; height:32px; border-radius:50%; background:var(--accent); color:#fff; font-weight:700; margin-bottom:10px; }
+  .steps h3 { margin:0 0 6px; font-size:18px; }
+  .steps p { margin:0; color:var(--muted); }
+  .price { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:24px; max-width:460px; }
+  .price .amount { font-size:36px; font-weight:700; }
+  .price ul { padding-left:20px; color:var(--muted); }
+  .trust { display:grid; grid-template-columns:repeat(2,1fr); gap:16px 32px; }
+  .trust p { margin:0; color:var(--muted); }
+  .trust b { color:var(--ink); }
+  .en { color:var(--muted); font-size:15px; }
+  footer { padding:32px 0 48px; color:var(--muted); font-size:14px; border-top:1px solid var(--line); }
+  @media (max-width:760px) { .hero, .steps, .trust { grid-template-columns:1fr; } h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="logo">Contigo</div>
+    <!-- TODO: reemplazar 52XXXXXXXXXX por tu número de WhatsApp con lada (sin + ni espacios) -->
+    <a class="btn" href="https://wa.me/52XXXXXXXXXX?text=Hola%2C%20quiero%20unirme%20al%20piloto%20de%20Contigo">Unirme al piloto</a>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Una llamada diaria para tu mamá o tu papá. Un resumen para ti.</h1>
+      <p class="lead">Contigo llama todos los días a la misma hora, platica con ellos en su español, les recuerda sus medicinas y te manda por WhatsApp cómo están. Si no contestan, te avisamos.</p>
+      <a class="btn" href="https://wa.me/52XXXXXXXXXX?text=Hola%2C%20quiero%20unirme%20al%20piloto%20de%20Contigo">Quiero el piloto de un mes</a>
+      <p class="note">Sin aparatos y sin apps para ellos: funciona con el teléfono que ya tienen.</p>
+    </div>
+    <div class="phone" aria-label="Ejemplo de resumen por WhatsApp">
+      <div class="from">WhatsApp · Contigo · 9:12 a.m.</div>
+      <div class="bubble">
+        <b>Mamá contestó a las 9:04 ✔</b>
+        Platicaron 4 minutos.
+        <ul>
+          <li>Se tomó la pastilla de la presión.</li>
+          <li>Dice que durmió bien; le duele un poco la rodilla.</li>
+          <li>Mañana va al mercado con la vecina.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <h2>Cómo funciona</h2>
+    <ol class="steps">
+      <li><h3>Tú lo configuras</h3><p>Hora de la llamada, medicinas, y a quién avisar si no contesta: tú, un vecino, un hermano.</p></li>
+      <li><h3>Contigo llama cada día</h3><p>Una voz amable con nombre propio que platica, pregunta cómo amaneció y recuerda la medicina.</p></li>
+      <li><h3>Tú recibes el resumen</h3><p>Por WhatsApp, al terminar. Si no contesta tras dos intentos, avisamos a tu cadena de contactos.</p></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Piloto de un mes</h2>
+    <div class="price">
+      <div class="amount">$29 USD <span style="font-size:18px;font-weight:400">/ mes</span></div>
+      <ul>
+        <li>Una llamada diaria a la hora que elijas</li>
+        <li>Resumen diario por WhatsApp</li>
+        <li>Aviso a tu cadena de contactos si no contesta</li>
+      </ul>
+      <a class="btn" href="https://wa.me/52XXXXXXXXXX?text=Hola%2C%20quiero%20unirme%20al%20piloto%20de%20Contigo">Apartar lugar</a>
+      <p class="note">Lugares limitados para el piloto. Pensado para familias en México y en Estados Unidos.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Confianza primero</h2>
+    <div class="trust">
+      <p><b>Ellos deciden.</b> Tu mamá o tu papá da su consentimiento por escrito antes de la primera llamada.</p>
+      <p><b>Sin sorpresas.</b> Tú les presentas el número antes, para que sepan que no es una estafa.</p>
+      <p><b>Sus datos son suyos.</b> Tratamos voz y salud como datos sensibles, según la ley mexicana de protección de datos.</p>
+      <p><b>No somos servicio de emergencias.</b> Somos el check-in diario y el aviso a la familia. En una emergencia, llama al 911.</p>
+    </div>
+  </section>
+
+  <section class="en" lang="en">
+    <h2>In English</h2>
+    <p>Contigo is an AI voice agent that calls aging parents in Mexico every day, in Mexican Spanish, to check in, keep them company and remind them about their medication. Their adult children, in Mexico or in the US, get a WhatsApp summary after every call and an alert if the parent doesn't answer. No hardware, no app for the parent.</p>
+  </section>
+
+  <footer>© 2026 Contigo · Proyecto en etapa piloto</footer>
+</main>
+</body>
+</html>
