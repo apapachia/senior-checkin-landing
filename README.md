@@ -1,9 +1,10 @@
 # Landing: check-in diario con IA para adultos mayores
 
-Página estática (un solo `index.html`, sin build) para el piloto y la aplicación a Vercel X.
+Página estática (`index.html` + `assets/`, sin build) para el piloto y la aplicación a Vercel X: información, demo del dashboard y lista de espera, sin precios.
 
 - El nombre "Contigo" es provisional: búscalo y reemplázalo cuando esté definido.
-- Cambia `52XXXXXXXXXX` por el número de WhatsApp de la lista de espera (en todos los links `wa.me`).
+- El formulario de la lista de espera necesita su endpoint: pon la URL en `data-endpoint` del `<form>` en `#lista` (hoy es un `mailto:` de relleno).
+- Todo lo que se hizo en el rediseño, las decisiones y lo pendiente: [docs/rediseno-landing.md](docs/rediseno-landing.md).
 
 ## Desplegar en Vercel
 
