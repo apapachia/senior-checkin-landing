@@ -1,7 +1,9 @@
+# Lo que NO se publica en apapachia.com (se queda solo en el repo)
 .claude
 .mcp.json
 docs
-README.md
+prototipos
+*.md
 .taste-skill
 .impeccable
 shots
