@@ -507,6 +507,10 @@ h2 { font-size: clamp(36px, 4.2vw, 58px); line-height: 1.02; letter-spacing: -.0
 .letter__sign > span { display: grid; gap: 2px; color: var(--mut); font-size: 15px; }
 .letter__sign b { color: var(--ink); font-size: 17px; font-weight: 600; }
 .letter__sign a { color: var(--ink); font-weight: 600; margin-top: 6px; justify-self: start; }
+/* foto junto al nombre: la foto ocupa su columna y el texto va a la derecha */
+.letter__sign > span:has(> img) { grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; align-content: start; }
+.letter__sign > span > img { grid-row: 1 / span 4; width: 56px; height: 56px; }
+.letter__sign > span:has(> img) > :not(img) { grid-column: 2; }
 @media (max-width: 560px) { .letter__body > p { font-size: 18px; } .letter__sign { grid-template-columns: 1fr; } }
 @media (max-width: 960px) { .letter { grid-template-columns: minmax(0, 1fr); } .letter__head { position: static; } }
 

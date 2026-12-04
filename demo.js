@@ -207,7 +207,7 @@
 
   /* ---------- #como: los 3 pasos ---------- */
   const TR = [
-    'Good morning, Doña Rosa! How are you feeling today?',
+    'Good morning, Doña Rosa! I\'m Apapachia, an AI, and I\'m here to keep you company and help with whatever you need. How are you feeling today?',
     "Oh, good morning, dear. I'm fine, I just stayed up a bit late with my telenovela.",
     'Oh, I can imagine! Did they finally make up?',
     "Not yet! They've got me hanging. Hey, I already took my blood pressure pill, okay?",
