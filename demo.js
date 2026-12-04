@@ -83,7 +83,7 @@
         if (!tap || !el) return;
         const h = tapHost.getBoundingClientRect(), r = el.getBoundingClientRect();
         tap.classList.add('is-on');
-        tap.style.transform = `translate(${r.left - h.left + r.width * 0.5}px, ${r.top - h.top + r.height * 0.55}px)`;
+        tap.style.translate = `${r.left - h.left + r.width * 0.5}px ${r.top - h.top + r.height * 0.55}px`;
         await wait(700);
       },
       async click(el) {
@@ -209,13 +209,15 @@
   const steps = $(document, '[data-cx-steps]');
   if (steps) {
     const scene = $(steps, '[data-view="llamada"]');
-    const caption = k(scene, 'caption'), speaker = k(scene, 'speaker'), log = k(scene, 'log'), orb = k(scene, 'orb'), timerEl = k(scene, 'timer');
+    const caption = k(steps, 'caption'), speaker = k(steps, 'speaker'), log = k(steps, 'log'), callcap = k(steps, 'callcap'), orb = k(scene, 'orb'), timerEl = k(scene, 'timer');
     const soundBtn = k(steps, 'sound'), soundLabel = k(steps, 'soundlabel'), whose = k(steps, 'whose');
     const WHOSE = { programa: ['Tu teléfono', 'Your phone'], llamada: ['El teléfono de Mamá', "Mom's phone"], resumen: ['Tu teléfono', 'Your phone'] };
     let sound = false;
     const aud = new Audio(); aud.preload = 'none';
     /* la llamada se oye en el idioma de la página: cada idioma tiene su audio y sus tiempos */
-    const FILE = { es: 'media/llamada/llamada.json', en: 'media/llamada/llamada.en.json' };
+    /* MEDIA_V: súbelo cuando cambien los audios o los .json, para que el navegador no use los viejos */
+    const MEDIA_V = '?v=2';
+    const FILE = { es: 'media/llamada/llamada.json' + MEDIA_V, en: 'media/llamada/llamada.en.json' + MEDIA_V };
     const got = {}, byLang = {};
     const data = (l = L()) => (got[l] ||= fetch(FILE[l]).then((r) => r.json()).then((d) => { byLang[l] = d.lines; return d; }).catch(() => null));
     const NAMES = { contigo: 'Apapachia · IA', rosa: 'Doña Rosa' };
@@ -241,7 +243,7 @@
 
     const p = player(steps, {
       tapHost: $(steps, '[data-tap-host]'),
-      onSelect: (key) => { whose.innerHTML = bi(...WHOSE[key]); },
+      onSelect: (key) => { whose.innerHTML = bi(...WHOSE[key]); callcap.hidden = key !== 'llamada'; },
       scenes: {
         programa: {
           dur: () => 8200,
@@ -271,7 +273,7 @@
               const spans = words(line, i);
               orb.classList.add('is-talk');
               if (sound) {
-                const a = aud; a.src = line.src;
+                const a = aud; a.src = line.src + MEDIA_V;
                 try {
                   await a.play();
                   while (!a.ended) {
@@ -308,7 +310,7 @@
     soundBtn.addEventListener('click', () => {
       sound = !sound; syncSound();
       const lines = byLang[L()];
-      if (sound && lines) { aud.src = lines[0].src; aud.play().then(() => aud.pause()).catch(() => {}); } else aud.pause();
+      if (sound && lines) { aud.src = lines[0].src + MEDIA_V; aud.play().then(() => aud.pause()).catch(() => {}); } else aud.pause();
       if (RM) {
         p.choose('llamada');
         if (!sound) return;
@@ -317,7 +319,7 @@
           let i = 0;
           const next = () => { if (!sound || i >= d.lines.length) { sound = false; syncSound(); return; }
             const l = d.lines[i]; caption.textContent = l.text; speaker.textContent = nm(l.who); i++;
-            aud.src = l.src; aud.onended = next; aud.play().catch(() => { sound = false; syncSound(); }); };
+            aud.src = l.src + MEDIA_V; aud.onended = next; aud.play().catch(() => { sound = false; syncSound(); }); };
           next();
         });
         return;
@@ -353,7 +355,7 @@
     const bubble = ([who, es, en]) => {
       const row = document.createElement('div');
       row.className = 'b ' + (who === 'c' ? 'b--ai' : 'b--me');
-      row.innerHTML = `<span class="who">${who === 'c' ? bi('Apapachia · IA', 'Apapachia · AI') : bi('Mamá', 'Mom')}</span>${esc(es)}<span class="tr" data-l="en">${esc(en)}</span>`;
+      row.innerHTML = `${esc(es)}<span class="tr" data-l="en">${esc(en)}</span>`;
       return row;
     };
     const label = (i) => { tname.innerHTML = bi(...TOPICS[i][0]); note.innerHTML = bi(...TOPICS[i][2]); };

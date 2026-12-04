@@ -125,15 +125,20 @@
 .scr .sw { background: var(--rosa); }
 .cx-js .scr .cx-sw:not(.is-in) { background: #d5d7dd; }
 
-/* ---------- la llamada en el teléfono de Mamá: oscuro con pastel ---------- */
-.scr:has(.call:not([hidden])) { background: #121317; }
-.scr .call__who, .scr .call__t { color: #9ca0ab; }
-.scr .orb { width: 128px; height: 128px; border-radius: 50%; background: #ffc2d9; color: var(--ink); box-shadow: 0 0 0 0 rgb(255 194 217 / .3); }
-@keyframes talk { to { transform: scale(1.05); box-shadow: 0 0 0 18px rgb(255 194 217 / .12); } }
-.scr .call__sp { color: #ffc2d9; }
-.scr .call__sp.is-rosa { color: #ffe09a; }
-.scr .caption { font-size: 18px; font-weight: 500; }
-.scr .log p { color: #6b7080; }
+/* ---------- la llamada en el teléfono de Mamá: llamada de voz de WhatsApp ---------- */
+.scr:has(.call:not([hidden])) { background: radial-gradient(120% 70% at 50% 28%, #1f3a33 0%, #0b141a 70%); }
+.scr .call__wa { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #aebac1; }
+.scr .call__wa img { width: 14px; height: 14px; }
+.scr .call__name { margin-top: 10px; font-size: 26px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
+.scr .call__who { margin-top: 2px; font-size: 13px; color: #aebac1; }
+.scr .call__t { color: #aebac1; }
+.scr .orb { margin-top: 64px; width: 140px; height: 140px; border-radius: 50%; background: var(--rosa); color: #fff; box-shadow: 0 0 0 0 rgb(37 211 102 / .3); }
+.scr .orb svg { width: 84px; height: 84px; }
+@keyframes talk { to { transform: scale(1.05); box-shadow: 0 0 0 16px rgb(37 211 102 / .14); } }
+.scr .call__bar { margin-top: auto; width: 100%; display: flex; justify-content: space-around; align-items: center; padding: 10px 12px; border-radius: 26px; background: rgb(255 255 255 / .08); }
+.scr .call__bar > span { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: rgb(255 255 255 / .12); color: #fff; }
+.scr .call__bar svg { width: 22px; height: 22px; }
+.scr .call__bar .call__end { margin: 0; background: #ea0038; }
 
 /* ---------- pantalla de bloqueo ---------- */
 .scr:has(.lock:not([hidden])), .iphone--lock .scr {
@@ -144,9 +149,24 @@
 .scr .sumcard { border-radius: 22px; padding: 14px; background: #fff; }
 .scr .sumcard > p { font-size: 13px; }
 
-/* ---------- temas ---------- */
-.scr .pinned { margin: 8px 0 14px; padding: 12px 14px; border-radius: 20px; background: var(--p-rosa); }
-.scr .pinned small { color: var(--rosa-d); }
-.scr .app--chat .thread { flex: 1; min-height: 0; }
-.scr .pinned { margin-top: auto; transition: opacity .3s; }
-.scr .pinned:has(p:empty) { opacity: 0; }
+/* ---------- temas: el WhatsApp de Mamá con Apapachia ---------- */
+.scr.wchat { background: #f6f5f3; }
+.wchat .app { padding: 0; }
+.wchat__top { flex: none; display: flex; align-items: center; gap: 10px; padding: 4px 14px 10px 10px; border-bottom: 1px solid #e3e1dd; }
+.wchat__back { width: 11px; height: 18px; color: #008069; flex: none; }
+.wchat__av { width: 36px; height: 36px; border-radius: 50%; background: var(--rosa); color: #fff; display: grid; place-items: center; flex: none; }
+.wchat__av svg { width: 23px; height: 23px; }
+.wchat__top b { display: block; font-size: 15px; font-weight: 600; line-height: 1.2; }
+.wchat__top small { font-size: 11.5px; color: #667781; }
+.wchat__ic { width: 20px; height: 20px; margin-left: auto; color: #008069; }
+.wchat__day { flex: none; align-self: center; margin: -1px 0 0; position: relative; z-index: 1; translate: 0 12px; padding: 4px 10px; border-radius: 8px; background: #fff; color: #54656f; font-size: 11.5px; font-weight: 500; box-shadow: 0 1px 1px rgb(0 0 0 / .08); }
+.wchat__day:empty { visibility: hidden; }
+.scr .wchat .thread, .wchat .thread { flex: 1; min-height: 0; gap: 6px; padding: 24px 12px 12px; background: #efeae2; }
+.wchat .b { max-width: 84%; padding: 6px 9px 7px; border-radius: 9px; font-size: 13.5px; line-height: 1.38; color: #111b21; box-shadow: 0 1px 1px rgb(0 0 0 / .1); }
+.wchat .b--ai { background: #fff; border-top-left-radius: 0; }
+.wchat .b--me { background: #d9fdd3; border-top-right-radius: 0; }
+.wchat .b--me:not(.is-dots)::after { content: "✓✓" / ""; float: right; margin: 6px 0 -4px 8px; font-size: 10px; letter-spacing: -2px; color: #53bdeb; }
+.wchat .b .tr { color: #667781; }
+.wchat__bar { flex: none; display: flex; align-items: center; gap: 10px; padding: 8px 12px 14px; color: #008069; }
+.wchat__bar svg { width: 22px; height: 22px; flex: none; }
+.wchat__bar > span { flex: 1; padding: 7px 12px; border-radius: 18px; background: #fff; border: 1px solid #e3e1dd; color: #8696a0; font-size: 13px; }

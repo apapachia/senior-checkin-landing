@@ -315,7 +315,7 @@ h2 { font-size: clamp(36px, 4.2vw, 58px); line-height: 1.02; letter-spacing: -.0
 
 /* el toque (en vez de cursor) */
 .cx-cursor { position: absolute; z-index: 20; left: 0; top: 0; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; pointer-events: none; opacity: 0;
-  background: rgb(22 24 29 / .16); box-shadow: inset 0 0 0 2px rgb(255 255 255 / .95), 0 2px 10px rgb(0 0 0 / .25); transition: transform .65s var(--ease), opacity .2s; }
+  background: rgb(22 24 29 / .16); box-shadow: inset 0 0 0 2px rgb(255 255 255 / .95), 0 2px 10px rgb(0 0 0 / .25); transition: translate .65s var(--ease), opacity .2s; }
 .cx-cursor.is-on { opacity: 1; }
 .cx-cursor.is-click { animation: tap .35s var(--ease); }
 @keyframes tap { 45% { scale: .72; background: rgb(216 31 106 / .35); } }
@@ -532,6 +532,35 @@ h2 { font-size: clamp(36px, 4.2vw, 58px); line-height: 1.02; letter-spacing: -.0
   .hero__from { font-size: 14px; }
   .hero__field { padding: 32px 12px; }
   .hero__field .iphone { zoom: .86; }
-  .quick { border-radius: 22px; flex-direction: column; padding: 8px; }
-  .quick .btn { width: 100%; justify-content: center; }
+}
+
+/* nota de Temas: lo que queda en la app de la familia */
+.topic-note { margin-top: 24px; max-width: 400px; padding: 14px 16px; border-radius: 18px; background: var(--rosa-50); }
+.topic-note small { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--rosa-d); }
+.topic-note small svg { width: 20px; height: 20px; flex: none; }
+.topic-note p { margin-top: 4px; font-size: 16px; font-weight: 500; min-height: 1.5em; }
+@media (max-width: 960px) {
+  /* en celular la nota va abajo del teléfono, después de la plática */
+  #temas .split { gap: 0; }
+  #temas .split__copy { display: contents; }
+  #temas .split__stage { margin-top: 40px; }
+  #temas .topic-note { order: 1; margin: 20px auto 0; width: min(100%, 400px); }
+}
+
+/* transcripción de la llamada: fuera del teléfono, como subtítulos */
+.callcap { margin-top: 24px; max-width: 460px; padding: 16px 18px; border-radius: 18px; background: var(--soft); }
+.callcap[hidden] { display: none; }
+.callcap > small { display: block; font-size: 13px; font-weight: 600; color: var(--mut); }
+.callcap .call__sp { margin-top: 10px; color: var(--rosa-d); }
+.callcap .call__sp.is-rosa { color: #8a5a00; }
+.callcap .caption { margin-top: 4px; min-height: 0; color: var(--ink); }
+.callcap .log { margin-top: 10px; }
+.callcap .log:empty { display: none; }
+.callcap .log p { color: var(--mut); }
+@media (max-width: 960px) {
+  /* en celular la transcripción va abajo del teléfono */
+  #como .split { gap: 0; }
+  #como .split__copy { display: contents; }
+  #como .split__stage { margin-top: 40px; }
+  #como .callcap { order: 1; margin: 20px auto 0; width: min(100%, 460px); }
 }
