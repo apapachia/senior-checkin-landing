@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<!-- Plantilla de la imagen para compartir (share.jpg, 1200×630).
+     Para regenerarla: Chrome headless con --window-size=1200,630 --screenshot sobre este archivo. -->
+<style>
+@font-face { font-family: "Rubik"; font-weight: 300 900; src: url("../assets/fonts/rubik-latin.woff2") format("woff2"); }
+@font-face { font-family: "Rubik"; font-weight: 300 900; src: url("../assets/fonts/rubik-latin-ext.woff2") format("woff2"); unicode-range: U+0100-024F; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1200px; height: 630px; overflow: hidden; }
+body { font-family: "Rubik", system-ui, sans-serif; color: #16181d; background: #fff; display: grid; grid-template-columns: 1fr 440px; }
+.copy { padding: 56px 40px 52px 64px; display: flex; flex-direction: column; }
+.logo { display: flex; align-items: center; gap: 14px; font-size: 34px; font-weight: 600; letter-spacing: -.03em; }
+.logo svg { width: 54px; height: 54px; }
+.from { margin-top: auto; display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; font-size: 19px; font-weight: 600; padding: 7px 16px 7px 10px; border-radius: 99px; background: #f4f5f7; }
+.mx { width: 30px; height: 20px; border-radius: 5px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); background:
+  radial-gradient(circle at 50% 50%, #8a5a2b 0 2.8px, #5d8a3a 2.9px 4px, transparent 4.1px),
+  linear-gradient(90deg, #006847 0 33.4%, #fff 33.4% 66.6%, #ce1126 66.6%); }
+h1 { margin-top: 22px; font-size: 68px; line-height: .98; font-weight: 600; letter-spacing: -.045em; }
+p { margin-top: 22px; font-size: 22px; line-height: 1.4; color: #575c69; max-width: 31ch; }
+.field { position: relative; background: #d81f6a; display: grid; place-items: center; overflow: hidden; }
+.field::before { content: ""; position: absolute; left: 64px; top: -10px; bottom: -10px; width: 14px; border-radius: 8px; background: #fff; }
+.field::after { content: ""; position: absolute; left: 53px; top: 118px; width: 36px; height: 36px; border-radius: 50%; background: #d81f6a; box-shadow: 0 0 0 9px #fff; }
+.card { position: relative; z-index: 1; width: 320px; margin-left: 40px; padding: 18px; border-radius: 30px; background: #fff; box-shadow: 0 30px 60px -30px rgb(0 0 0 / .5); }
+.card small { display: block; color: #6b7080; font-size: 14px; }
+.card h2 { font-size: 26px; font-weight: 600; letter-spacing: -.03em; }
+.mood { margin-top: 12px; display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 22px; background: #fde3ee; }
+.mood svg { width: 48px; height: 48px; color: #d81f6a; }
+.mood small { color: #a80f4e; }
+.mood b { font-size: 18px; font-weight: 600; }
+ul { list-style: none; padding: 0; margin-top: 14px; display: grid; gap: 10px; }
+li { display: flex; gap: 12px; align-items: center; }
+li i { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+li i svg { width: 18px; height: 18px; }
+li b { display: block; font-size: 15px; font-weight: 600; }
+li small { font-size: 13px; }
+li em { font-style: normal; color: #156b3e; font-weight: 600; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="logo" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#d81f6a"/><circle cx="19" cy="15" r="6" fill="#fff"/><circle cx="31" cy="21.5" r="4.6" fill="#fff"/><path d="M10 29c3.5 9 18 12.5 27.5 3.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></symbol>
+<symbol id="mood" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="currentColor"/><circle cx="25" cy="25" r="4" fill="#16181d"/><circle cx="40" cy="28" r="3.2" fill="#16181d"/><path d="M17 36c4 11 22 14 31 4" fill="none" stroke="#16181d" stroke-width="3.4" stroke-linecap="round"/></symbol>
+<symbol id="p-pill" viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="8" rx="4" fill="currentColor"/><rect x="12" y="8" width="9.5" height="8" rx="4" fill="currentColor" opacity=".55"/></symbol>
+<symbol id="p-phone" viewBox="0 0 24 24"><path d="M6.5 3h3.6l1.8 4.6-2.7 1.8a11 11 0 0 0 5.4 5.4l1.8-2.7L21 13.9v3.6A2.6 2.6 0 0 1 18.4 20 16.4 16.4 0 0 1 4 5.6 2.6 2.6 0 0 1 6.5 3z" fill="currentColor"/></symbol>
+<symbol id="p-drop" viewBox="0 0 24 24"><path d="M12 2.5c4 4.8 6.5 8.5 6.5 12a6.5 6.5 0 0 1-13 0c0-3.5 2.5-7.2 6.5-12z" fill="currentColor"/></symbol>
+</svg>
+
+<div class="copy">
+  <div class="logo"><svg><use href="#logo"/></svg>apapachia</div>
+  <span class="from"><span class="mx"></span>Hecho en México</span>
+  <h1>Una llamada diaria para tus papás y tus abuelos</h1>
+  <p>Una IA les llama, platica con ellos y les recuerda sus medicinas. Tú ves en la app cómo están.</p>
+</div>
+
+<div class="field">
+  <div class="card">
+    <small>Jueves 3 de diciembre</small>
+    <h2>Hoy con Mamá</h2>
+    <div class="mood"><svg><use href="#mood"/></svg><span><small>Cómo está hoy</small><b>Contenta y tranquila</b></span></div>
+    <ul>
+      <li><i style="background:#fde9d9;color:#e0702a"><svg><use href="#p-pill"/></svg></i><span><b>Pastilla de la presión</b><small>8:30 · WhatsApp · <em>confirmó</em></small></span></li>
+      <li><i style="background:#fde3ee;color:#d81f6a"><svg><use href="#p-phone"/></svg></i><span><b>Llamada de la mañana</b><small>9:00 · 6 min</small></span></li>
+      <li><i style="background:#e2eafb;color:#2f5bd3"><svg><use href="#p-drop"/></svg></i><span><b>Tomar agua</b><small>11:00 · WhatsApp</small></span></li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

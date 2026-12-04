@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apapachia · Quiénes somos: carta o editorial</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: "Rubik"; font-weight: 300 900; font-display: swap; src: url("../../assets/fonts/rubik-latin.woff2") format("woff2"); }
+:root { --ink:#16181d; --rosa:#d81f6a; --rosa-d:#a3134e; --rosa-50:#fde8f0; --mut:#575c69; --line:#e4e6eb; --soft:#f4f5f7; --paper:#fff; }
+* { box-sizing: border-box; margin: 0; }
+body { font-family: "Rubik", system-ui, sans-serif; color: var(--ink); background: #eceef2; line-height: 1.5; padding: 56px max(20px, calc((100% - 1160px) / 2)) 96px; }
+h1 { font-size: clamp(32px, 4vw, 48px); font-weight: 600; letter-spacing: -.035em; line-height: 1.05; }
+.intro { color: var(--mut); font-size: 18px; max-width: 64ch; margin-top: 14px; }
+.opt { margin-top: 56px; }
+.opt__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-bottom: 14px; }
+.opt__head h2 { font-size: 24px; font-weight: 600; letter-spacing: -.02em; }
+.opt__head .from { font-size: 14px; color: var(--mut); }
+.opt__why { color: var(--mut); max-width: 70ch; margin: -4px 0 16px; }
+.stage { background: var(--paper); border-radius: 24px; padding: clamp(32px, 6vw, 80px); box-shadow: 0 1px 0 rgb(0 0 0 / .04); }
+.av { flex: none; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--rosa-50); color: var(--rosa); font-weight: 600; font-size: 18px; letter-spacing: -.02em; }
+.av--ink { background: var(--ink); color: #fff; }
+.tag { display: inline-flex; font-size: 14px; font-weight: 600; background: var(--soft); padding: 4px 12px; border-radius: 99px; }
+.todo { display: inline; background: #fff3c4; border-radius: 4px; padding: 0 4px; }
+
+/* A · carta */
+.letter { max-width: 640px; margin-inline: auto; }
+.letter__from { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--mut); }
+.letter__from .avs { display: flex; } .letter__from .av { width: 40px; height: 40px; font-size: 14px; box-shadow: 0 0 0 3px #fff; } .letter__from .av + .av { margin-left: -10px; }
+.letter__from b { display: block; color: var(--ink); font-size: 15px; font-weight: 600; }
+.letter h3 { margin-top: 28px; font-size: clamp(28px, 3.4vw, 40px); font-weight: 600; letter-spacing: -.03em; line-height: 1.1; }
+.letter p i { font-style: normal; font-weight: 600; color: var(--mut); font-size: 16px; white-space: nowrap; }
+.letter p { margin-top: 18px; font-size: 19px; line-height: 1.6; }
+.letter .sign { margin-top: 32px; display: flex; gap: 40px; flex-wrap: wrap; }
+.letter .sign span { font-size: 15px; color: var(--mut); } .letter .sign b { display: block; font-size: 17px; color: var(--ink); font-weight: 600; }
+
+/* B · misión y una frase */
+.mission .tag { margin-bottom: 22px; }
+.mission h3 { font-size: clamp(36px, 5.4vw, 68px); font-weight: 600; letter-spacing: -.04em; line-height: 1.02; max-width: 16ch; }
+.mission h3 em { font-style: normal; color: var(--rosa); }
+.mission p { margin-top: 26px; font-size: 20px; color: var(--mut); max-width: 56ch; }
+.mission p b { color: var(--ink); font-weight: 600; }
+
+/* C · editorial en dos columnas */
+.edit { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; align-items: start; }
+.edit h3 { font-size: clamp(32px, 4vw, 48px); font-weight: 600; letter-spacing: -.035em; line-height: 1.05; }
+.edit .big { font-size: clamp(20px, 2vw, 24px); line-height: 1.45; letter-spacing: -.01em; }
+.edit .people { margin-top: 32px; display: grid; gap: 0; border-top: 1.5px solid var(--ink); }
+.edit .people li { list-style: none; display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 16px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.edit .people b { font-size: 18px; font-weight: 600; }
+.edit .people span { grid-column: 1 / -1; color: var(--mut); font-size: 15px; max-width: 52ch; }
+.edit .people a { color: var(--ink); font-weight: 600; font-size: 15px; }
+.edit ul { padding: 0; }
+
+/* D · foto o video */
+.film { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 40px; align-items: end; }
+.film__media { aspect-ratio: 4 / 3; border-radius: 22px; background: repeating-linear-gradient(135deg, #f6f7f9 0 14px, #eef0f3 14px 28px); display: grid; place-items: center; text-align: center; color: var(--mut); font-size: 15px; position: relative; }
+.film__media .play { width: 72px; height: 72px; border-radius: 50%; background: var(--rosa); display: grid; place-items: center; margin: 0 auto 12px; }
+.film__media .play::after { content: ""; border-left: 20px solid #fff; border-top: 12px solid transparent; border-bottom: 12px solid transparent; margin-left: 5px; }
+.film h3 { font-size: clamp(28px, 3vw, 38px); font-weight: 600; letter-spacing: -.03em; line-height: 1.1; }
+.film p { margin-top: 14px; color: var(--mut); font-size: 17px; }
+.film .names { margin-top: 24px; display: grid; gap: 12px; }
+.film .names div { display: flex; gap: 12px; align-items: center; }
+.film .names .av { width: 44px; height: 44px; font-size: 15px; }
+.film .names b { display: block; font-weight: 600; } .film .names small { color: var(--mut); font-size: 14px; }
+
+.pick { margin-top: 64px; padding: 24px 28px; border-radius: 20px; background: var(--ink); color: #fff; }
+.pick b { font-weight: 600; } .pick p { color: #c9ccd4; margin-top: 6px; max-width: 72ch; }
+
+@media (max-width: 820px) { .edit, .film { grid-template-columns: 1fr; gap: 28px; } }
+</style>
+</head>
+<body>
+
+<h1>Quiénes somos: carta o editorial</h1>
+<p class="intro">Las dos opciones con sus historias reales, tal como se verían en la página. Elige una y la pongo en la landing.</p>
+
+<!-- A -->
+<section class="opt">
+  <div class="opt__head"><h2>A · Carta de los fundadores</h2><span class="from">Como la nota "From the desk of…" de PostHog</span></div>
+  <p class="opt__why">Se lee como una carta de ustedes dos, en primera persona. Es la más cálida y la que mejor cuenta por qué lo hacen.</p>
+  <div class="stage">
+    <div class="letter">
+      <div class="letter__from"><span class="avs"><span class="av">MF</span><span class="av av--ink">DS</span></span><span><b>De María Fernanda y Daniel</b>Co-founders de Apapachia</span></div>
+      <h3>Por qué hacemos Apapachia</h3>
+      <p>Mis abuelitos se enfermaron cuando no vivíamos con ellos. Mi abuelita tuvo Alzheimer y mi abuelito, cáncer. No podíamos ir a verlos todos los días, y cada día era la misma duda: ¿cómo estarán hoy? <i>— María Fernanda</i></p>
+      <p>Mi abuelita vive en la Ciudad de México y nosotros en Tabasco. Ella no se quiere mudar, y está bien: es su casa. Pero a mi papá le cuesta saber cómo está si no la ve. <i>— Daniel</i></p>
+      <p>Lo hemos vivido en nuestras familias y lo vemos en muchas otras. Por eso hacemos Apapachia con lo que sabemos hacer, tecnología e inteligencia artificial, para que la familia sepa cada día cómo están, aunque esté lejos.</p>
+      <div class="sign"><span><b>María Fernanda Morales</b>Co-founder · IA y datos en Wayakit</span><span><b>Daniel Sánchez García</b>Co-founder · Ingeniero de software</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- C -->
+<section class="opt">
+  <div class="opt__head"><h2>C · Editorial en dos columnas</h2><span class="from">Como "Meet the team" de Linear</span></div>
+  <p class="opt__why">Más corta y más ordenada. Una frase grande cuenta el por qué, y cada uno tiene su línea con su historia. Se ve más de empresa de tecnología.</p>
+  <div class="stage edit">
+    <h3>Quiénes hacen Apapachia</h3>
+    <div>
+      <p class="big">Somos dos ingenieros de software en México, y los dos hemos visto lo difícil que es cuidar a alguien que vive lejos. Hacemos Apapachia para que la familia sepa cada día cómo están.</p>
+      <ul class="people">
+        <li><b>María Fernanda Morales</b><a href="#">LinkedIn</a><span>Co-founder · IA y datos en Wayakit. Sus abuelitos vivieron con Alzheimer y cáncer, lejos de su familia.</span></li>
+        <li><b>Daniel Sánchez García</b><a href="#">LinkedIn</a><span>Co-founder · Ingeniero de software. Su abuelita vive en la Ciudad de México; su familia, en Tabasco.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

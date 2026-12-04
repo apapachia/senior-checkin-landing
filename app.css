@@ -1,0 +1,153 @@
+/* Prototipo J · la app del demo con el estilo "Línea limpia".
+   Solo cambia cómo se ve la app dentro de los iPhone. La página, el texto y la animación son los mismos.
+   Ideas: mucho aire y letra grande; bloques de color pastel sin bordes; un acento negro para lo importante;
+   pictogramas en pastel; la línea del día fina y rosa; barra de abajo negra y flotante. */
+
+.scr {
+  --p-rosa: #fde3ee; --p-nar: #fde9d9; --p-ver: #def3e7; --p-azu: #e2eafb; --p-ama: #fff1c7;
+  --gris: #f4f4f6; --mut2: #6b7080;
+  background: #fff;
+}
+.scr .app { padding: 4px 16px 0; font-size: 14px; }
+
+/* pictogramas en pastel: el fondo suave y el dibujo en color */
+.scr .tile { border-radius: 12px; }
+.scr .t-rosa { --bg: var(--p-rosa); color: var(--rosa); }
+.scr .t-nar { --bg: var(--p-nar); color: var(--nar); }
+.scr .t-ver { --bg: var(--p-ver); color: var(--ver); }
+.scr .t-azu { --bg: var(--p-azu); color: var(--azu); }
+.scr .t-ama { --bg: var(--p-ama); color: #9a6a00; }
+
+/* ---------- encabezado ---------- */
+.scr .app__top { gap: 11px; padding: 6px 0 12px; border-bottom: 0; }
+.scr .app__top b { font-size: 22px; font-weight: 600; letter-spacing: -.03em; line-height: 1.1; }
+.scr .app__top small { font-size: 12px; color: var(--mut2); }
+.scr .av { width: 40px; height: 40px; font-size: 16px; }
+.scr .av--m { background: var(--p-rosa); color: var(--rosa-d); }
+.scr .app__h { font-size: 24px; font-weight: 600; letter-spacing: -.03em; margin-top: 8px; }
+.scr .app__h--sm { font-size: 22px; }
+.scr .app__sub { font-size: 12px; color: var(--mut2); }
+.scr .people > span { font-size: 12px; font-weight: 500; padding: 7px 12px; background: var(--gris); color: var(--mut2); }
+.scr .people .is-on { background: var(--ink); color: #fff; }
+
+/* ánimo y números rápidos (portada) */
+.scr .moodc { display: flex; gap: 12px; align-items: center; margin-top: 12px; padding: 11px 14px; border-radius: 24px; background: var(--p-rosa); }
+.scr .moodc .face { width: 50px; height: 50px; color: var(--rosa); flex: none; }
+.scr .moodc small { display: block; font-size: 11.5px; color: var(--rosa-d); }
+.scr .moodc b { display: block; font-size: 17px; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; }
+.scr .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
+.scr .stats div { padding: 8px 10px; border-radius: 16px; background: var(--gris); }
+.scr .stats b { display: block; font-size: 14.5px; font-weight: 600; }
+.scr .stats small { font-size: 10.5px; color: var(--mut2); }
+
+/* ---------- barra de abajo: negra y flotante ---------- */
+.scr .tabbar { margin: 6px 14px 18px; padding: 6px; border: 0; border-radius: 26px; background: var(--ink); color: #9ca0ab; justify-content: space-between; font-size: 12px; }
+.scr .tabbar > span { display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; height: 40px; padding: 0 10px; border-radius: 18px; transition: background-color .25s, color .25s; }
+.scr .tabbar svg { width: 20px; height: 20px; }
+.scr .tabbar .cut { stroke: var(--ink); } .scr .tabbar rect.cut { fill: var(--ink); }
+.scr .tabbar > span:not(.is-on) [data-l] { display: none; }
+.scr .tabbar .is-on { background: #fff; color: var(--ink); padding: 0 14px; }
+.scr .tabbar .is-on .cut { stroke: #fff; } .scr .tabbar .is-on rect.cut { fill: #fff; }
+
+/* ---------- la línea del día (portada) ---------- */
+.scr .line { margin-top: 14px; gap: 2px; }
+.scr .line::before { left: 15px; width: 2px; border-radius: 2px; top: 16px; bottom: 30px; }
+.scr .line li { gap: 12px; padding: 5px 0; align-items: flex-start; }
+.scr .line .tile { width: 32px; height: 32px; border-radius: 50%; box-shadow: 0 0 0 3px #fff; }
+.scr .line .tile svg { width: 17px; height: 17px; }
+.scr .line li > span:last-child { flex: 1; min-width: 0; padding-top: 1px; }
+.scr .line b { font-size: 13.5px; font-weight: 600; }
+.scr .line small { font-size: 11.5px; color: var(--mut2); }
+.scr .line em { color: #156b3e; }
+.scr .line li.is-call > span:last-child { padding: 10px 12px; border-radius: 18px; background: var(--ink); color: #fff; }
+.scr .line li.is-call small { color: #b9bcc6; }
+.scr .line li.is-call q { background: none; padding: 0; margin-top: 6px; color: #ffc2d9; font-size: 12.5px; border-radius: 0; }
+
+/* ---------- pláticas ---------- */
+.scr .view { gap: 10px; padding-top: 2px; }
+.scr .callcard { padding: 10px 12px; border-radius: 20px; background: var(--ink); color: #fff; box-shadow: none; }
+.scr .callcard.is-on { background: var(--ink); box-shadow: none; }
+.scr .callcard .tile { width: 36px; height: 36px; border-radius: 50%; }
+.scr .callcard b { font-size: 14px; } .scr .callcard small { color: #b9bcc6; font-size: 11.5px; }
+.scr .thread { gap: 8px; }
+.scr .b { max-width: 86%; padding: 9px 13px 10px; border-radius: 20px; font-size: 13.5px; line-height: 1.42; }
+.scr .b--ai { background: var(--gris); border-bottom-left-radius: 6px; }
+.scr .b--me { background: var(--p-rosa); border-bottom-right-radius: 6px; }
+.scr .b .who { font-size: 11px; font-weight: 600; color: var(--mut2); }
+.scr .b--me .who { color: var(--rosa-d); }
+.scr .tr { color: var(--mut2); }
+.scr .chips { gap: 6px; }
+.scr .chip { font-size: 12px; font-weight: 500; padding: 6px 11px; border-radius: 99px; background: var(--gris); }
+.scr .chip--ok { background: var(--p-ver); color: #135f37; }
+.scr .chip--warn { background: var(--p-ama); color: #6e4a00; }
+.scr .note { background: var(--p-rosa); color: var(--ink); border-radius: 20px; padding: 12px 14px; }
+.scr .note small { font-size: 11px; color: var(--rosa-d); font-weight: 500; }
+.scr .note p { font-size: 14px; font-weight: 500; }
+
+/* ---------- tareas ---------- */
+.scr .tbar { font-size: 12px; }
+.scr .tbar .muted { color: var(--mut2); }
+.scr .mini { font-size: 12.5px; padding: 8px 13px; box-shadow: none; background: var(--gris); color: var(--ink); }
+.scr .mini--solid { background: var(--ink); color: #fff; }
+.scr .mini--wide { padding: 13px; font-size: 14.5px; border-radius: 99px; }
+.scr .tasks { gap: 6px; }
+.scr .task { padding: 9px 12px 9px 9px; border-radius: 18px; background: var(--gris); box-shadow: none; }
+.scr .task .tile { width: 34px; height: 34px; border-radius: 50%; }
+.scr .task b { font-size: 13px; } .scr .task small { font-size: 11.5px; color: var(--mut2); }
+.scr .task.cx-flash { animation: flash-p 1.6s var(--ease); }
+@keyframes flash-p { 0%, 40% { background: var(--p-ver); } }
+.scr .form-sheet { background: var(--gris); border-radius: 22px; padding: 14px; gap: 10px; }
+.scr .form-sheet label { font-size: 11.5px; color: var(--mut2); font-weight: 500; }
+.scr .cx-input { min-height: 38px; padding: 9px 12px; border-radius: 14px; background: #fff; box-shadow: none; font-size: 13.5px; }
+.scr .seg { background: #fff; border-radius: 99px; padding: 4px; }
+.scr .seg > span { border-radius: 99px; padding: 7px; font-size: 12.5px; }
+.scr .seg > .is-on { background: var(--ink); color: #fff; }
+.scr .toast { border-radius: 18px; background: var(--ink); padding: 12px 14px; }
+
+/* ---------- llamar ahora ---------- */
+.scr .chips--pick .chip { background: #fff; box-shadow: inset 0 0 0 1px #e4e6eb; }
+.scr .box { min-height: 84px; padding: 13px 14px; border-radius: 20px; background: var(--gris); box-shadow: none; font-size: 14px; }
+.scr .dial { padding: 13px; border-radius: 20px; background: var(--gris); }
+.scr .dial__row b { font-size: 14px; }
+.scr .result p { font-size: 13px; }
+
+/* ---------- programar la llamada ---------- */
+.scr .scene.app { gap: 12px; }
+.scr .days { gap: 5px; }
+.scr .days span { border-radius: 50%; background: var(--ink); font-size: 12.5px; }
+.cx-js .scr .days span:not(.is-in) { background: var(--gris); color: var(--mut2); }
+.scr .time { padding: 10px 14px; border-radius: 20px; background: var(--p-rosa); }
+.scr .time strong { font-size: 40px; }
+.scr .time .muted { color: var(--rosa-d); }
+.scr .tgs { gap: 6px; }
+.scr .tg { padding: 8px 10px 8px 8px; border-radius: 18px; background: var(--gris); font-size: 13.5px; }
+.scr .tg .tile { width: 32px; height: 32px; border-radius: 50%; }
+.scr .sw { background: var(--rosa); }
+.cx-js .scr .cx-sw:not(.is-in) { background: #d5d7dd; }
+
+/* ---------- la llamada en el teléfono de Mamá: oscuro con pastel ---------- */
+.scr:has(.call:not([hidden])) { background: #121317; }
+.scr .call__who, .scr .call__t { color: #9ca0ab; }
+.scr .orb { width: 128px; height: 128px; border-radius: 50%; background: #ffc2d9; color: var(--ink); box-shadow: 0 0 0 0 rgb(255 194 217 / .3); }
+@keyframes talk { to { transform: scale(1.05); box-shadow: 0 0 0 18px rgb(255 194 217 / .12); } }
+.scr .call__sp { color: #ffc2d9; }
+.scr .call__sp.is-rosa { color: #ffe09a; }
+.scr .caption { font-size: 18px; font-weight: 500; }
+.scr .caption-tr { color: #9ca0ab; }
+.scr .log p { color: #6b7080; }
+
+/* ---------- pantalla de bloqueo ---------- */
+.scr:has(.lock:not([hidden])), .iphone--lock .scr {
+  background:
+    linear-gradient(90deg, transparent 0 calc(30% - 1px), rgb(255 255 255 / .45) calc(30% - 1px) calc(30% + 1px), transparent calc(30% + 1px)),
+    linear-gradient(180deg, #c0185d 0%, var(--rosa) 55%, #e8508a 100%); }
+.scr .notif, .scr .stack li { border-radius: 22px; padding: 12px 13px; background: rgb(255 255 255 / .92); box-shadow: 0 10px 24px -14px rgb(0 0 0 / .45); }
+.scr .sumcard { border-radius: 22px; padding: 14px; background: #fff; }
+.scr .sumcard > p { font-size: 13px; }
+
+/* ---------- temas ---------- */
+.scr .pinned { margin: 8px 0 14px; padding: 12px 14px; border-radius: 20px; background: var(--p-rosa); }
+.scr .pinned small { color: var(--rosa-d); }
+.scr .app--chat .thread { flex: 1; min-height: 0; }
+.scr .pinned { margin-top: auto; transition: opacity .3s; }
+.scr .pinned:has(p:empty) { opacity: 0; }

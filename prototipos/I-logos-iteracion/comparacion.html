@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apapachia · abrazo original contra abrazo con mano</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: "Rubik"; font-weight: 300 900; font-display: swap; src: url("../../assets/fonts/rubik-latin.woff2") format("woff2"); }
+:root { --ink:#16181d; --rosa:#d81f6a; --rosa-50:#fde8f0; --mut:#575c69; --line:#e4e6eb; --soft:#f4f5f7; }
+* { box-sizing: border-box; margin: 0; }
+body { font-family: "Rubik", system-ui, sans-serif; color: var(--ink); background: #fff; line-height: 1.5; padding: 56px max(24px, calc((100% - 1080px) / 2)) 96px; }
+h1 { font-size: clamp(32px, 4vw, 48px); font-weight: 600; letter-spacing: -.035em; line-height: 1.05; }
+.intro { color: var(--mut); font-size: 18px; max-width: 60ch; margin-top: 14px; }
+.cmp { display: grid; grid-template-columns: 150px 1fr 1fr; margin-top: 40px; border-top: 1.5px solid var(--ink); }
+.cmp > * { padding: 22px 16px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 16px; }
+.cmp .h { font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
+.cmp .h small { font-size: 13px; font-weight: 600; color: var(--rosa); background: var(--rosa-50); padding: 2px 9px; border-radius: 99px; margin-left: 8px; }
+.cmp .lbl { color: var(--mut); font-size: 15px; font-weight: 600; }
+.s240 { width: 240px; height: 240px; } .s96 { width: 96px; height: 96px; } .s48 { width: 48px; height: 48px; }
+.s32 { width: 32px; height: 32px; } .s16 { width: 16px; height: 16px; }
+.dark { background: var(--ink); border-radius: 18px; padding: 18px; }
+.lockup { display: flex; gap: 12px; align-items: center; }
+.lockup span { font-size: 30px; font-weight: 600; letter-spacing: -.04em; }
+.lockup--ink { background: var(--ink); color: #fff; padding: 14px 18px; border-radius: 16px; }
+.mono { color: var(--ink); } .mono--rosa { color: var(--rosa); }
+.note { margin-top: 28px; color: var(--mut); max-width: 64ch; }
+.note b { color: var(--ink); font-weight: 600; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="orig" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#d81f6a"/><circle cx="19" cy="15" r="6" fill="#fff"/><circle cx="31" cy="21.5" r="4.6" fill="#fff"/><path d="M10 29c3.5 9 18 12.5 27.5 3.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></symbol>
+  <!-- mismo dibujo, solo se agrega la mano al final del brazo -->
+  <symbol id="mano" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#d81f6a"/><circle cx="19" cy="15" r="6" fill="#fff"/><circle cx="31" cy="21.5" r="4.6" fill="#fff"/><path d="M10 29c3.5 9 18 12.5 27.5 3.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="38.4" cy="31.4" r="3.7" fill="#fff"/></symbol>
+  <!-- versiones de una tinta, sin fondo -->
+  <symbol id="orig-1" viewBox="0 0 48 48"><circle cx="19" cy="15" r="6" fill="currentColor"/><circle cx="31" cy="21.5" r="4.6" fill="currentColor"/><path d="M10 29c3.5 9 18 12.5 27.5 3.5" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+  <symbol id="mano-1" viewBox="0 0 48 48"><circle cx="19" cy="15" r="6" fill="currentColor"/><circle cx="31" cy="21.5" r="4.6" fill="currentColor"/><path d="M10 29c3.5 9 18 12.5 27.5 3.5" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="38.4" cy="31.4" r="3.7" fill="currentColor"/></symbol>
+</svg>
+
+<h1>Abrazo original contra abrazo con mano</h1>
+<p class="intro">El dibujo es el mismo: las mismas cabezas y el mismo brazo. Lo único nuevo es la mano al final del brazo. Abajo están los dos lado a lado, en cada tamaño y en cada fondo donde se va a usar.</p>
+
+<div class="cmp" id="cmp"></div>
+
+<p class="note"><b>Qué cambia con la mano.</b> La curva deja de ser solo una sonrisa y se lee como un brazo que termina en algo que agarra: el abrazo se entiende sin explicarlo. La carita sigue ahí. En 16 px la mano casi no se distingue, así que el favicon se ve prácticamente igual. En el tamaño de la app y en la página, la mano sí se nota.</p>
+
+<script>
+const ROWS = [
+  ['Grande', (id) => `<svg class="s240"><use href="#${id}"/></svg>`],
+  ['Ícono de app', (id) => `<svg class="s96"><use href="#${id}"/></svg><svg class="s48"><use href="#${id}"/></svg>`],
+  ['Favicon', (id) => `<svg class="s32"><use href="#${id}"/></svg><svg class="s16"><use href="#${id}"/></svg>`],
+  ['Fondo oscuro', (id) => `<div class="dark"><svg class="s48"><use href="#${id}"/></svg></div>`],
+  ['Con el nombre', (id) => `<div class="lockup"><svg class="s48"><use href="#${id}"/></svg><span>apapachia</span></div>`],
+  ['Una tinta', (id) => `<svg class="s48 mono"><use href="#${id}-1"/></svg><svg class="s48 mono--rosa"><use href="#${id}-1"/></svg>`],
+];
+const cmp = document.getElementById('cmp');
+cmp.innerHTML = '<div></div><div class="h">Original</div><div class="h">Con mano<small>nuevo</small></div>' +
+  ROWS.map(([lbl, f]) => `<div class="lbl">${lbl}</div><div>${f('orig')}</div><div>${f('mano')}</div>`).join('');
+</script>
+</body>
+</html>

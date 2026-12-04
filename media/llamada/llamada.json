@@ -1,14 +1,14 @@
 {
  "voices": {
-  "contigo": "ElevenLabs · Lucia (es-MX)",
+  "contigo": "ElevenLabs · Lucia (es-MX) · voz de Apapachia",
   "rosa": "ElevenLabs · Abuelita (es-MX)"
  },
  "lines": [
   {
    "who": "contigo",
    "src": "media/llamada/01.mp3",
-   "text": "¡Buenos días, doña Rosa! Soy Contigo. ¿Cómo amaneció hoy?",
-   "dur": 3.02,
+   "text": "¡Buenos días, doña Rosa! ¿Cómo amaneció hoy?",
+   "dur": 2.41,
    "words": [
     [
      "¡Buenos",
@@ -27,24 +27,16 @@
      0.88
     ],
     [
-     "Soy",
-     1.18
-    ],
-    [
-     "Contigo.",
-     1.37
-    ],
-    [
      "¿Cómo",
-     1.8
+     1.19
     ],
     [
      "amaneció",
-     2.03
+     1.42
     ],
     [
      "hoy?",
-     2.5
+     1.89
     ]
    ]
   },

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototipo C · Apapachia · Rebozo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--anil:#1f2457;--anil-2:#2c3270;--rosa:#e0567f;--ocre:#e2a53b;--hueso:#f6f1ea;--ink:#191b2e;--mut:#c9cbe6}
+*{box-sizing:border-box;margin:0}
+body{font-family:Figtree,system-ui,sans-serif;background:var(--anil);color:#fff;-webkit-font-smoothing:antialiased}
+.page{position:relative;min-height:900px;overflow:hidden}
+.stripe{position:absolute;top:-200px;bottom:-200px;left:58%;width:300px;rotate:14deg;display:flex;gap:10px}
+.stripe i{flex:1;background:repeating-linear-gradient(180deg,var(--c) 0 34px,transparent 34px 44px,var(--c) 44px 60px,transparent 60px 66px)}
+nav{position:relative;z-index:2;display:flex;align-items:center;gap:32px;padding:24px 56px}
+.logo{display:flex;align-items:center;gap:12px;font-family:"Young Serif";font-size:28px;color:#fff;text-decoration:none}
+.links{display:flex;gap:28px;margin-left:24px;font-size:16px}.links a{color:var(--mut);text-decoration:none}
+.right{margin-left:auto;display:flex;gap:16px;align-items:center}
+.lang{font-size:14px;font-weight:600;color:var(--mut)}.lang b{color:#fff}
+.btn{background:var(--ocre);color:var(--ink);border-radius:12px;padding:13px 22px;font-weight:600;text-decoration:none;border:0;font:inherit;font-weight:600}
+.copy{position:relative;z-index:2;padding:110px 56px 0;max-width:720px;display:flex;flex-direction:column;gap:26px}
+h1{font-family:"Young Serif";font-weight:400;font-size:80px;line-height:1.02;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--rosa)}
+.lead{font-size:21px;line-height:1.5;color:var(--mut);max-width:34ch}
+form{display:flex;gap:10px;max-width:500px}
+input{flex:1;font:inherit;font-size:18px;padding:16px 18px;border-radius:12px;border:0;background:var(--anil-2);color:#fff}
+.note{font-size:14px;color:var(--mut)}
+.phone{position:absolute;z-index:2;right:150px;top:120px;width:330px;height:690px;background:#0c0d16;border-radius:54px;padding:11px;box-shadow:0 50px 90px -30px rgb(0 0 0/.6)}
+.screen{background:var(--hueso);color:var(--ink);border-radius:44px;height:100%;overflow:hidden;position:relative}
+.island{position:absolute;top:12px;left:50%;translate:-50% 0;width:100px;height:29px;background:#0c0d16;border-radius:20px}
+.call{padding:110px 26px 0;text-align:center}
+.av{width:96px;height:96px;border-radius:50%;margin:0 auto;background:var(--rosa);display:grid;place-items:center;font-family:"Young Serif";font-size:40px;color:#fff}
+.call h2{font-family:"Young Serif";font-weight:400;font-size:28px;margin-top:18px}
+.call p{color:#666a80;margin-top:4px}
+.sub{margin:36px 4px 0;background:#fff;border-radius:18px;padding:16px;text-align:left;font-size:15.5px;line-height:1.45}
+.sub small{display:block;color:#8a5a1c;font-weight:600;margin-bottom:6px;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.end{position:absolute;bottom:60px;left:50%;translate:-50% 0;width:68px;height:68px;border-radius:50%;background:#d93a3a}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="stripe" aria-hidden="true"><i style="--c:var(--rosa)"></i><i style="--c:var(--ocre)"></i><i style="--c:var(--hueso)"></i><i style="--c:var(--rosa)"></i><i style="--c:var(--anil-2)"></i><i style="--c:var(--ocre)"></i></div>
+  <nav>
+    <a class="logo" href="#"><svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="12" fill="none" stroke="#e0567f" stroke-width="6"/><path d="M30 8 L30 34" stroke="#e2a53b" stroke-width="6" stroke-linecap="round" stroke-dasharray="7 4"/></svg>apapachia</a>
+    <div class="links"><a href="#">Cómo funciona</a><a href="#">La app</a><a href="#">Alertas</a><a href="#">Preguntas</a></div>
+    <div class="right"><span class="lang"><b>ES</b> / EN</span><a class="btn" href="#">Unirme a la lista</a></div>
+  </nav>
+  <section class="copy">
+    <h1>Que a tus papás y abuelos <em>no les falte</em> una plática al día</h1>
+    <p class="lead">Apapachia es una inteligencia artificial que les llama todos los días, les recuerda sus medicinas y te cuenta en tu teléfono cómo amanecieron.</p>
+    <form onsubmit="return false"><input type="email" placeholder="Tu correo" aria-label="Tu correo"><button class="btn">Unirme</button></form>
+    <p class="note">La voz es una inteligencia artificial y siempre lo dice.</p>
+  </section>
+  <div class="phone"><div class="screen">
+    <div class="island"></div>
+    <div class="call"><div class="av">R</div><h2>Doña Rosa</h2><p>Apapachia · 02:14</p>
+      <div class="sub"><small>Doña Rosa</small>Ay, buenos días, mija. Pues bien, nomás que me desvelé tantito con la novela.</div>
+    </div>
+    <div class="end"></div>
+  </div></div>
+</div>
+</body>
+</html>

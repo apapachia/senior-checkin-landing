@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apapachia · ideas para el diseño de la app del demo</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: "Rubik"; font-weight: 300 900; font-display: swap; src: url("../../assets/fonts/rubik-latin.woff2") format("woff2"); }
+@font-face { font-family: "Rubik"; font-weight: 300 900; font-display: swap; src: url("../../assets/fonts/rubik-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+1E00-1EFF; }
+:root { --ink:#16181d; --rosa:#d81f6a; --rosa-d:#a80f4e; --rosa-50:#fde8f0; --mut:#575c69; --line:#e4e6eb; --soft:#f4f5f7;
+  --nar:#e8731a; --ver:#1d8f53; --azu:#2457b5; --ama:#f2bf2a; }
+* { box-sizing: border-box; margin: 0; }
+body { font-family: "Rubik", system-ui, sans-serif; color: var(--ink); background: #fff; line-height: 1.5; padding: 56px max(24px, calc((100% - 1240px) / 2)) 96px; }
+h1 { font-size: clamp(34px, 4vw, 52px); font-weight: 600; letter-spacing: -.035em; line-height: 1.05; max-width: 20ch; }
+.intro { color: var(--mut); font-size: 18px; max-width: 66ch; margin-top: 16px; }
+.intro b { color: var(--ink); font-weight: 600; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 48px; }
+.dir { border: 1.5px solid var(--line); border-radius: 28px; padding: 28px; display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 28px; align-items: start; }
+.dir h2 { font-size: 26px; font-weight: 600; letter-spacing: -.03em; line-height: 1.1; }
+.dir h2 small { display: block; font-size: 14px; font-weight: 600; color: var(--rosa); letter-spacing: 0; margin-bottom: 6px; }
+.dir .feel { margin-top: 10px; font-size: 15px; color: var(--mut); }
+.dir h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--mut); margin-top: 20px; }
+.dir ul { list-style: none; padding: 0; display: grid; gap: 6px; margin-top: 8px; font-size: 15px; line-height: 1.4; }
+.dir li { padding-left: 18px; position: relative; }
+.dir li::before { position: absolute; left: 0; font-weight: 700; }
+.dir li.p::before { content: "+"; color: #156b3e; } .dir li.m::before { content: "–"; color: #b3261e; } .dir li.i::before { content: "·"; color: var(--rosa); }
+.rec { margin-top: 48px; padding: 28px 32px; border-radius: 24px; background: var(--soft); max-width: 860px; }
+.rec h2 { font-size: 24px; letter-spacing: -.02em; }
+.rec p { margin-top: 10px; color: var(--mut); }
+.rec b { color: var(--ink); }
+@media (max-width: 1180px) { .grid { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .dir { grid-template-columns: 1fr; justify-items: center; } }
+
+/* ---------- el teléfono ---------- */
+.ph { width: 300px; height: 636px; padding: 10px; border-radius: 52px; background: #0e0f13; box-shadow: inset 0 0 0 1.5px #3a3d46, 0 30px 60px -30px rgb(22 24 29 / .55); }
+.s { position: relative; height: 100%; border-radius: 42px; overflow: hidden; display: flex; flex-direction: column; font-size: 13.5px; line-height: 1.4; }
+.isl { position: absolute; z-index: 9; top: 10px; left: 50%; translate: -50% 0; width: 92px; height: 27px; border-radius: 20px; background: #0e0f13; }
+.sb { flex: none; height: 44px; display: flex; justify-content: space-between; align-items: center; padding: 12px 26px 0 30px; font-size: 13px; font-weight: 600; position: relative; z-index: 3; }
+.sb i { width: 40px; height: 9px; border-radius: 2px; background: currentColor; opacity: .55; -webkit-mask: linear-gradient(90deg, #000 0 40%, transparent 40% 55%, #000 55%); mask: linear-gradient(90deg, #000 0 40%, transparent 40% 55%, #000 55%); }
+.ico { width: 18px; height: 18px; flex: none; }
+.t { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; color: #fff; flex: none; }
+.t svg { width: 18px; height: 18px; }
+.t-rosa { background: var(--rosa); } .t-nar { background: var(--nar); } .t-ver { background: var(--ver); } .t-azu { background: var(--azu); } .t-ama { background: var(--ama); color: var(--ink); }
+.tab { flex: none; display: flex; justify-content: space-around; font-size: 10px; font-weight: 600; }
+.tab span { display: grid; justify-items: center; gap: 2px; }
+.tab svg { width: 20px; height: 20px; }
+
+/* 1 · Cálida */
+.d1 { background: #fbf5ef; --sh: 0 1px 2px rgb(74 40 20 / .06), 0 8px 20px -12px rgb(74 40 20 / .22); }
+.d1 .top { display: flex; gap: 10px; align-items: center; padding: 4px 16px 10px; }
+.d1 .av { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; background: radial-gradient(circle at 30% 25%, #ffb27a, var(--nar) 45%, var(--rosa)); box-shadow: 0 0 0 3px #fff, 0 0 0 4.5px #f6c6d8; }
+.d1 .top b { display: block; font-size: 23px; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; }
+.d1 .top small { font-size: 11.5px; color: #6d6259; }
+.d1 .body { flex: 1; padding: 0 14px; display: grid; gap: 9px; align-content: start; overflow: hidden; }
+.d1 .call { display: flex; gap: 10px; align-items: center; padding: 11px; border-radius: 18px; color: #fff; background: linear-gradient(135deg, var(--rosa), #e2477e); box-shadow: 0 12px 24px -14px rgb(216 31 106 / .8); }
+.d1 .call .t { background: rgb(255 255 255 / .22); }
+.d1 .call small { display: block; opacity: .85; font-size: 11.5px; }
+.d1 .b { max-width: 84%; padding: 8px 12px; border-radius: 18px; font-size: 13px; }
+.d1 .b small { display: block; font-size: 10px; font-weight: 700; color: var(--rosa-d); }
+.d1 .ai { position: relative; margin-left: 28px; background: #fff; border-bottom-left-radius: 6px; box-shadow: var(--sh); }
+.d1 .ai::before { content: ""; position: absolute; left: -28px; bottom: 0; width: 22px; height: 22px; border-radius: 7px; background: var(--rosa) center / 16px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='19' cy='15' r='6' fill='%23fff'/%3E%3Ccircle cx='31' cy='21.5' r='4.6' fill='%23fff'/%3E%3Cpath d='M10 29c3.5 9 18 12.5 27.5 3.5' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.d1 .me { margin-left: auto; background: var(--rosa); color: #fff; border-bottom-right-radius: 6px; }
+.d1 .me small { color: rgb(255 255 255 / .8); }
+.d1 .chips { display: flex; flex-wrap: wrap; gap: 5px; padding: 9px; border-radius: 16px; background: #fff; box-shadow: var(--sh); }
+.d1 .chip { font-size: 11.5px; font-weight: 600; padding: 5px 8px; border-radius: 9px; background: #f6efe8; }
+.d1 .ok { background: #e4f4ea; color: #135f37; } .d1 .wr { background: #fff0cc; color: #6e4a00; }
+.d1 .note { position: relative; padding: 10px 12px 11px 34px; border-radius: 16px; background: #fff8e6; box-shadow: var(--sh), inset 0 0 0 1px #f5e3b5; font-weight: 500; }
+.d1 .note::before { content: "“"; position: absolute; left: 10px; top: 0; font-size: 38px; font-weight: 700; color: var(--rosa); line-height: 1; }
+.d1 .note small { display: block; font-size: 10.5px; font-weight: 700; color: #9a6a00; }
+.d1 .tab { margin: 6px 12px 18px; padding: 7px 4px; border-radius: 22px; background: rgb(255 255 255 / .9); box-shadow: 0 10px 24px -12px rgb(74 40 20 / .35), 0 0 0 1px #f0e6dc; color: #8a7f76; }
+.d1 .tab span { padding: 4px 9px; border-radius: 14px; }
+.d1 .tab .on { background: var(--rosa-50); color: var(--rosa-d); }
+
+/* 2 · Línea del día */
+.d2 { background: #fff; }
+.d2 .top { padding: 4px 18px 6px; }
+.d2 .people { display: flex; gap: 5px; }
+.d2 .people span { font-size: 11px; font-weight: 600; padding: 4px 9px; border-radius: 99px; background: var(--soft); color: var(--mut); }
+.d2 .people .on { background: var(--ink); color: #fff; }
+.d2 .top b { display: block; font-size: 26px; font-weight: 700; letter-spacing: -.035em; margin-top: 8px; line-height: 1.05; }
+.d2 .top small { color: var(--mut); font-size: 12px; }
+.d2 .line { flex: 1; position: relative; padding: 8px 16px 0 14px; display: grid; gap: 8px; align-content: start; overflow: hidden; }
+.d2 .line::before { content: ""; position: absolute; left: 29px; top: 18px; bottom: 0; width: 6px; border-radius: 3px; background: var(--rosa); }
+.d2 .st { position: relative; display: grid; grid-template-columns: 36px 1fr; gap: 10px; align-items: start; }
+.d2 .st .t { box-shadow: 0 0 0 3px #fff; position: relative; z-index: 1; }
+.d2 .st b { display: block; font-size: 13.5px; }
+.d2 .st small { font-size: 11px; color: var(--mut); }
+.d2 .st small em { font-style: normal; color: #156b3e; font-weight: 600; }
+.d2 .big { border: 2px solid var(--ink); border-radius: 18px; padding: 9px 10px 10px; }
+.d2 .mini { margin-top: 7px; display: grid; gap: 5px; }
+.d2 .mini p { font-size: 12px; padding: 6px 9px; border-radius: 12px; background: var(--soft); max-width: 92%; }
+.d2 .mini p.me { background: var(--rosa); color: #fff; margin-left: auto; }
+.d2 .marks { margin-top: 7px; display: flex; flex-wrap: wrap; gap: 4px; }
+.d2 .marks span { font-size: 10.5px; font-weight: 700; padding: 3px 7px; border-radius: 6px; color: #fff; }
+.d2 .heart b { color: var(--rosa-d); }
+.d2 .heart p { font-size: 13px; font-weight: 600; margin-top: 2px; }
+.d2 .tab { padding: 9px 6px 20px; border-top: 1.5px solid var(--ink); color: #6b7080; background: #fff; }
+.d2 .tab .on { color: var(--rosa); }
+
+/* 3 · Como un chat */
+.d3 { background: #f3ece6; }
+.d3 .head { flex: none; background: var(--rosa); color: #fff; margin-top: -44px; padding: 52px 14px 10px; display: flex; gap: 10px; align-items: center; }
+.d3 .head .av { width: 38px; height: 38px; border-radius: 50%; background: #fff; color: var(--rosa); display: grid; place-items: center; font-weight: 700; }
+.d3 .head b { display: block; font-size: 16px; }
+.d3 .head small { font-size: 11.5px; opacity: .9; }
+.d3 .sbw { color: #fff; }
+.d3 .wall { flex: 1; padding: 10px 12px; display: grid; gap: 7px; align-content: start; overflow: hidden;
+  background-image: radial-gradient(rgb(216 31 106 / .08) 1.2px, transparent 1.3px); background-size: 14px 14px; }
+.d3 .day { justify-self: center; font-size: 10.5px; font-weight: 600; padding: 3px 10px; border-radius: 8px; background: #fff; color: var(--mut); box-shadow: 0 1px 1px rgb(0 0 0 / .08); }
+.d3 .b { position: relative; max-width: 82%; padding: 6px 10px 5px; border-radius: 12px; font-size: 13px; background: #fff; box-shadow: 0 1px 1px rgb(0 0 0 / .1); }
+.d3 .b small { display: block; font-size: 10.5px; font-weight: 700; color: var(--rosa-d); }
+.d3 .b .tm { display: block; text-align: right; font-size: 9.5px; color: #8a8f99; margin-top: 1px; }
+.d3 .b.in { border-top-left-radius: 3px; }
+.d3 .b.out { margin-left: auto; background: #ffdbe8; border-top-right-radius: 3px; }
+.d3 .voice { display: flex; gap: 8px; align-items: center; }
+.d3 .voice .play { width: 30px; height: 30px; border-radius: 50%; background: var(--rosa); display: grid; place-items: center; flex: none; }
+.d3 .voice .play::after { content: ""; border-left: 9px solid #fff; border-top: 6px solid transparent; border-bottom: 6px solid transparent; margin-left: 2px; }
+.d3 .wave { display: flex; gap: 2px; align-items: center; height: 22px; }
+.d3 .wave i { width: 2.5px; border-radius: 2px; background: var(--rosa); opacity: .7; }
+.d3 .sum { background: #fff; border-radius: 12px; padding: 8px 10px; box-shadow: 0 1px 1px rgb(0 0 0 / .1); font-size: 12px; display: grid; gap: 3px; }
+.d3 .sum b { font-size: 11px; color: var(--rosa-d); text-transform: uppercase; letter-spacing: .04em; }
+.d3 .sum p { display: flex; gap: 6px; } .d3 .sum p::before { content: "✓"; color: var(--ver); font-weight: 700; }
+.d3 .sum p.w::before { content: "!"; color: #b07800; }
+.d3 .bar { flex: none; display: flex; gap: 8px; align-items: center; padding: 8px 10px 22px; background: #f3ece6; }
+.d3 .bar span { flex: 1; padding: 9px 12px; border-radius: 20px; background: #fff; color: #8a8f99; font-size: 12.5px; }
+.d3 .bar i { width: 36px; height: 36px; border-radius: 50%; background: var(--rosa); display: grid; place-items: center; color: #fff; }
+.d3 .bar i svg { width: 17px; height: 17px; }
+
+/* 4 · Tarjetas de bienestar */
+.d4 { background: #f2f3f6; }
+.d4 .top { padding: 2px 16px 10px; }
+.d4 .top small { font-size: 11.5px; color: var(--mut); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+.d4 .top b { display: flex; gap: 8px; align-items: center; font-size: 24px; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; margin-top: 2px; }
+.d4 .top b::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: #2fb36d; box-shadow: 0 0 0 4px #d6f1e2; flex: none; }
+.d4 .cards { flex: 1; padding: 0 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-content: start; overflow: hidden; }
+.d4 .c { background: #fff; border-radius: 18px; padding: 11px 12px; display: grid; gap: 4px; align-content: start; }
+.d4 .c > small { display: flex; gap: 5px; align-items: center; font-size: 11px; font-weight: 700; }
+.d4 .c > small svg { width: 13px; height: 13px; }
+.d4 .c strong { font-size: 22px; font-weight: 700; letter-spacing: -.03em; line-height: 1.05; }
+.d4 .c span { font-size: 11px; color: var(--mut); }
+.d4 .mood { display: flex; gap: 3px; margin-top: 4px; }
+.d4 .mood i { flex: 1; height: 6px; border-radius: 3px; background: #eceef2; }
+.d4 .mood i.on { background: var(--rosa); }
+.d4 .ring { width: 44px; height: 44px; border-radius: 50%; background: conic-gradient(var(--nar) 100%, #eceef2 0); display: grid; place-items: center; margin-top: 2px; }
+.d4 .ring::after { content: "1/1"; width: 34px; height: 34px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 11px; font-weight: 700; }
+.d4 .wide { grid-column: 1 / -1; }
+.d4 .quote { background: var(--rosa); color: #fff; }
+.d4 .quote > small { color: rgb(255 255 255 / .85); }
+.d4 .quote p { font-size: 14px; font-weight: 600; line-height: 1.35; }
+.d4 .tab { padding: 9px 6px 20px; background: rgb(255 255 255 / .92); color: #8a8f99; box-shadow: 0 -1px 0 #e4e6eb; }
+.d4 .tab .on { color: var(--rosa); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="pill" viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="8" rx="4" fill="currentColor"/><rect x="12" y="8" width="9.5" height="8" rx="4" fill="#fff" opacity=".45"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M6.5 3h3.6l1.8 4.6-2.7 1.8a11 11 0 0 0 5.4 5.4l1.8-2.7L21 13.9v3.6A2.6 2.6 0 0 1 18.4 20 16.4 16.4 0 0 1 4 5.6 2.6 2.6 0 0 1 6.5 3z" fill="currentColor"/></symbol>
+  <symbol id="plant" viewBox="0 0 24 24"><path d="M12 21.5V11" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M12 12C12 7.2 8.6 4.3 4 4.3c0 4.8 3.3 7.7 8 7.7zm0 2c0-4 2.8-6.6 7.5-6.6 0 4-2.8 6.6-7.5 6.6z" fill="currentColor"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M12 3.5c5 0 9 3.4 9 7.6s-4 7.6-9 7.6c-.9 0-1.8-.1-2.6-.3L4.5 20.5l1.3-4.1C4.1 15 3 13.1 3 11.1 3 6.9 7 3.5 12 3.5z" fill="currentColor"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="currentColor"/><path d="M12 7v5.4l3.4 2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20.5C6 16.6 3 13.3 3 9.6A4.6 4.6 0 0 1 12 7.4a4.6 4.6 0 0 1 9 2.2c0 3.7-3 7-9 10.9z" fill="currentColor"/></symbol>
+  <symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V4m0 1h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="currentColor"/><circle cx="9" cy="10" r="1.3" fill="#fff"/><circle cx="15" cy="10" r="1.3" fill="#fff"/><path d="M8.5 14c2 2 5 2 7 0" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</svg>
+
+<h1>Ideas para el diseño de la app en el demo</h1>
+<p class="intro">Las cuatro muestran <b>exactamente lo mismo</b>: la pantalla de Pláticas, con la llamada de hoy a Mamá, lo que platicaron, lo que quedó anotado y su mensaje para la familia. Solo cambia el diseño. Elige una y la aplico a todas las pantallas del demo (pláticas, tareas, llamar, programar, la llamada y los avisos), sin tocar el resto de la página.</p>
+
+<div class="grid">
+
+  <!-- 1 · Cálida -->
+  <article class="dir">
+    <div class="ph"><div class="s d1">
+      <span class="isl"></span><div class="sb"><span>9:41</span><i></i></div>
+      <div class="top"><span class="av">M</span><span><b>Pláticas</b><small>Mamá · llamada diaria 9:00</small></span></div>
+      <div class="body">
+        <div class="call"><span class="t"><svg><use href="#phone"/></svg></span><span><b>Hoy · 9:00</b><small>6 min · medicinas, la novela, la cita</small></span></div>
+        <div class="b ai"><small>Apapachia · IA</small>¡Buenos días, doña Rosa! ¿Cómo amaneció hoy?</div>
+        <div class="b me"><small>Mamá</small>Pues bien, nomás que me desvelé tantito con la novela.</div>
+        <div class="chips"><span class="chip ok">✓ Tomó su pastilla</span><span class="chip">Ánimo: contenta</span><span class="chip wr">Cita jueves 11:00</span></div>
+        <div class="note"><small>Mensaje de Mamá para la familia</small>Diles que los quiero mucho, y que el domingo hay tamales.</div>
+      </div>
+      <div class="tab"><span><svg><use href="#clock"/></svg>Hoy</span><span class="on"><svg><use href="#chat"/></svg>Pláticas</span><span><svg><use href="#pill"/></svg>Tareas</span><span><svg><use href="#phone"/></svg>Llamar</span></div>
+    </div></div>
+    <div>
+      <h2><small>Idea 1</small>Cálida</h2>
+      <p class="feel">Se siente como una carta de casa: suave, tranquila, cercana.</p>
+      <h3>Qué la hace distinta</h3>
+      <ul><li class="i">Fondo crema en lugar de blanco y tarjetas con sombra suave.</li><li class="i">Mamá habla en rosa; Apapachia, con su logo al lado.</li><li class="i">El mensaje para la familia es una notita de papel.</li><li class="i">Barra de pestañas flotante.</li></ul>
+      <h3>Pros y contras</h3>
+      <ul><li class="p">La más cálida a primera vista.</li><li class="p">Letra más grande y pantallas llenas, sin huecos.</li><li class="m">Se parece a muchas apps “bonitas”; no es tan propia de la marca.</li></ul>
+    </div>
+  </article>
+
+  <!-- 2 · Línea del día -->
+  <article class="dir">
+    <div class="ph"><div class="s d2">
+      <span class="isl"></span><div class="sb"><span>9:41</span><i></i></div>
+      <div class="top"><div class="people"><span class="on">Mamá</span><span>Papá</span><span>Abuela Rosa</span></div><b>Hoy con Mamá</b><small>Jueves 3 de diciembre</small></div>
+      <div class="line">
+        <div class="st"><span class="t t-nar"><svg><use href="#pill"/></svg></span><span><b>Pastilla de la presión</b><small>8:30 · WhatsApp · <em>confirmó</em></small></span></div>
+        <div class="st"><span class="t t-rosa"><svg><use href="#phone"/></svg></span><div class="big"><b>Llamada · 9:00</b><small>6 min · medicinas, la novela, la cita</small>
+          <div class="mini"><p>¡Buenos días, doña Rosa! ¿Cómo amaneció?</p><p class="me">Bien, nomás me desvelé con la novela.</p></div>
+          <div class="marks"><span class="t-ver">Tomó su pastilla</span><span class="t-azu">Contenta</span><span class="t-ama">Cita jue 11:00</span></div></div></div>
+        <div class="st heart"><span class="t t-rosa"><svg><use href="#heart"/></svg></span><span><b>Mensaje para la familia</b><p>“Diles que los quiero mucho, y que el domingo hay tamales.”</p></span></div>
+        <div class="st"><span class="t t-ver"><svg><use href="#plant"/></svg></span><span><b>Regar sus plantas</b><small>18:30 · WhatsApp</small></span></div>
+      </div>
+      <div class="tab"><span class="on"><svg><use href="#clock"/></svg>Hoy</span><span><svg><use href="#chat"/></svg>Pláticas</span><span><svg><use href="#pill"/></svg>Tareas</span><span><svg><use href="#phone"/></svg>Llamar</span></div>
+    </div></div>
+    <div>
+      <h2><small>Idea 2</small>Línea del día</h2>
+      <p class="feel">Se siente como la página: el día de Mamá es una línea de metro con estaciones.</p>
+      <h3>Qué la hace distinta</h3>
+      <ul><li class="i">Todo vive en una sola línea rosa: pastilla, llamada, mensaje, plantas.</li><li class="i">La llamada es la estación grande, con la plática y lo anotado adentro.</li><li class="i">Pictogramas de colores, como la señalética del metro.</li></ul>
+      <h3>Pros y contras</h3>
+      <ul><li class="p">La más propia de Apapachia: nadie más se ve así.</li><li class="p">Une la app con la página y con el logo.</li><li class="m">Más información en una sola pantalla; hay que cuidar que no se vea llena.</li></ul>
+    </div>
+  </article>
+
+  <!-- 3 · Como un chat -->
+  <article class="dir">
+    <div class="ph"><div class="s d3">
+      <span class="isl"></span><div class="sb sbw"><span>9:41</span><i></i></div>
+      <div class="head"><span class="av">M</span><span><b>Mamá</b><small>Apapachia le llamó hoy a las 9:00</small></span></div>
+      <div class="wall">
+        <span class="day">Hoy</span>
+        <div class="b in"><small>Llamada de las 9:00</small><div class="voice"><span class="play"></span><span class="wave"><i style="height:8px"></i><i style="height:14px"></i><i style="height:20px"></i><i style="height:11px"></i><i style="height:17px"></i><i style="height:9px"></i><i style="height:15px"></i><i style="height:19px"></i><i style="height:10px"></i><i style="height:13px"></i><i style="height:7px"></i><i style="height:16px"></i><i style="height:12px"></i><i style="height:8px"></i></span><span style="font-size:11px;color:#8a8f99">6:02</span></div></div>
+        <div class="b in"><small>Apapachia · IA</small>¡Buenos días, doña Rosa! ¿Cómo amaneció hoy?<span class="tm">9:00</span></div>
+        <div class="b out"><small>Mamá</small>Pues bien, nomás que me desvelé tantito con la novela.<span class="tm">9:01</span></div>
+        <div class="sum"><b>Lo que quedó anotado</b><p>Tomó su pastilla</p><p>Ánimo: contenta</p><p class="w">Cita jueves 11:00</p></div>
+        <div class="b out"><small>Mensaje de Mamá para la familia</small>Diles que los quiero mucho, y que el domingo hay tamales. ❤️<span class="tm">9:06</span></div>
+      </div>
+      <div class="bar"><span>Pídele a Apapachia que le llame…</span><i><svg><use href="#phone"/></svg></i></div>
+    </div></div>
+    <div>
+      <h2><small>Idea 3</small>Como un chat</h2>
+      <p class="feel">Se siente como la conversación con Mamá que ya tienes en tu celular.</p>
+      <h3>Qué la hace distinta</h3>
+      <ul><li class="i">Cada persona es un chat: encabezado rosa, fondo con patrón suave, burbujas con hora.</li><li class="i">La llamada aparece como nota de voz que puedes escuchar.</li><li class="i">Abajo, en lugar de escribir, le pides a Apapachia que le llame.</li></ul>
+      <h3>Pros y contras</h3>
+      <ul><li class="p">La más fácil de entender: todo el mundo sabe usar un chat.</li><li class="p">La grabación de la llamada se entiende sola.</li><li class="m">Se parece a WhatsApp; puede confundir, porque a la familia no le llega nada por WhatsApp.</li></ul>
+    </div>
+  </article>
+
+  <!-- 4 · Tarjetas de bienestar -->
+  <article class="dir">
+    <div class="ph"><div class="s d4">
+      <span class="isl"></span><div class="sb"><span>9:41</span><i></i></div>
+      <div class="top"><small>Jueves · Mamá</small><b>Mamá está bien hoy</b></div>
+      <div class="cards">
+        <div class="c"><small style="color:var(--rosa)"><svg><use href="#smile"/></svg>Ánimo</small><strong>Contenta</strong><div class="mood"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+        <div class="c"><small style="color:var(--nar)"><svg><use href="#pill"/></svg>Medicinas</small><div class="ring"></div><span>Tomó su pastilla</span></div>
+        <div class="c"><small style="color:var(--azu)"><svg><use href="#phone"/></svg>Llamada</small><strong>6 min</strong><span>Hoy a las 9:00</span></div>
+        <div class="c"><small style="color:#9a6a00"><svg><use href="#flag"/></svg>Próxima cita</small><strong>Jue 11:00</strong><span>Cardiólogo</span></div>
+        <div class="c wide"><small style="color:var(--mut)"><svg><use href="#chat"/></svg>De qué platicaron</small><span style="font-size:12.5px;color:var(--ink)">De sus medicinas, la novela que vio anoche y su cita del jueves: la lleva su hijo.</span></div>
+        <div class="c wide quote"><small><svg><use href="#heart"/></svg>Mensaje para la familia</small><p>“Diles que los quiero mucho, y que el domingo hay tamales.”</p></div>
+      </div>
+      <div class="tab"><span class="on"><svg><use href="#clock"/></svg>Hoy</span><span><svg><use href="#chat"/></svg>Pláticas</span><span><svg><use href="#pill"/></svg>Tareas</span><span><svg><use href="#phone"/></svg>Llamar</span></div>
+    </div></div>
+    <div>
+      <h2><small>Idea 4</small>Tarjetas de bienestar</h2>
+      <p class="feel">Se siente como una app de salud: seria, ordenada, de confianza.</p>
+      <h3>Qué la hace distinta</h3>
+      <ul><li class="i">Lo primero que ves es la respuesta: “Mamá está bien hoy”.</li><li class="i">Tarjetas con lo importante: ánimo, medicinas, llamada, próxima cita.</li><li class="i">La plática completa queda a un toque, no en la primera pantalla.</li></ul>
+      <h3>Pros y contras</h3>
+      <ul><li class="p">La que más confianza transmite; se lee en dos segundos.</li><li class="p">Muestra el valor sin tener que leer la plática.</li><li class="m">La menos cálida; se pierde la voz de Mamá en la primera vista.</li></ul>
+    </div>
+  </article>
+
+</div>
+
+<section class="rec">
+  <h2>Mi recomendación</h2>
+  <p><b>Combinar 2 y 1:</b> la <b>Línea del día</b> como estructura, porque es lo que hace única a Apapachia y conecta con la página, vestida con la <b>calidez</b> de la idea 1 (fondo crema, Mamá en rosa, la notita de papel). Si prefieren algo más directo, la <b>4</b> es la que mejor vende confianza en pocos segundos.</p>
+</section>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apapachia · ¿cuál abrazo se siente más cálido?</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: "Rubik"; font-weight: 300 900; font-display: swap; src: url("../../assets/fonts/rubik-latin.woff2") format("woff2"); }
+:root { --ink:#16181d; --rosa:#d81f6a; --rosa-50:#fde8f0; --mut:#575c69; --line:#e4e6eb; --soft:#f4f5f7; --ver:#156b3e; --roj:#b3261e; }
+* { box-sizing: border-box; margin: 0; }
+body { font-family: "Rubik", system-ui, sans-serif; color: var(--ink); background: #fff; line-height: 1.5; padding: 56px max(24px, calc((100% - 1180px) / 2)) 96px; }
+h1 { font-size: clamp(32px, 4vw, 48px); font-weight: 600; letter-spacing: -.035em; line-height: 1.05; max-width: 22ch; }
+h2 { font-size: 26px; font-weight: 600; letter-spacing: -.025em; margin-top: 64px; }
+.intro, .txt { color: var(--mut); font-size: 17px; max-width: 66ch; margin-top: 14px; }
+.txt b, .intro b { color: var(--ink); font-weight: 600; }
+.row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+.c { border: 1.5px solid var(--line); border-radius: 22px; padding: 18px; display: grid; gap: 14px; align-content: start; }
+.c.is-pick { border: 2px solid var(--ink); }
+.c h3 { font-size: 17px; font-weight: 600; letter-spacing: -.01em; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+.c h3 small { font-size: 12px; font-weight: 600; color: var(--rosa); background: var(--rosa-50); padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+.c .big { width: 100%; height: auto; aspect-ratio: 1; }
+.sizes { display: flex; gap: 10px; align-items: center; }
+.sizes svg:nth-child(1) { width: 48px; height: 48px; } .sizes svg:nth-child(2) { width: 32px; height: 32px; } .sizes svg:nth-child(3) { width: 16px; height: 16px; }
+.sizes .dark { background: var(--ink); border-radius: 12px; padding: 8px; margin-left: auto; } .sizes .dark svg { width: 32px; height: 32px; }
+.c ul { list-style: none; padding: 0; display: grid; gap: 6px; font-size: 14px; color: var(--mut); line-height: 1.4; }
+.c li { padding-left: 18px; position: relative; }
+.c li::before { position: absolute; left: 0; font-weight: 700; }
+.c li.p::before { content: "+"; color: var(--ver); } .c li.m::before { content: "–"; color: var(--roj); }
+.first { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+.first div { display: grid; justify-items: center; gap: 8px; padding: 22px 0; border-radius: 18px; background: var(--soft); font-size: 13px; color: var(--mut); }
+.first svg { width: 72px; height: 72px; }
+table { width: 100%; border-collapse: collapse; margin-top: 24px; font-size: 15px; }
+th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; } thead th { border-bottom: 1.5px solid var(--ink); }
+td.n { font-variant-numeric: tabular-nums; text-align: center; font-weight: 600; }
+td.best { background: var(--rosa-50); }
+.steps { margin-top: 18px; padding-left: 22px; color: var(--mut); max-width: 66ch; display: grid; gap: 8px; }
+.steps b { color: var(--ink); font-weight: 600; }
+@media (max-width: 1000px) { .row, .first { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- A · original -->
+  <symbol id="A" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#d81f6a"/><circle cx="19" cy="15" r="6" fill="#fff"/><circle cx="31" cy="21.5" r="4.6" fill="#fff"/><path d="M10 29c3.5 9 18 12.5 27.5 3.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></symbol>
+  <!-- B · con mano -->
+  <symbol id="B" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#d81f6a"/><circle cx="19" cy="15" r="6" fill="#fff"/><circle cx="31" cy="21.5" r="4.6" fill="#fff"/><path d="M10 29c3.5 9 18 12.5 27.5 3.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="38.4" cy="31.4" r="3.7" fill="#fff"/></symbol>
+  <!-- C · brazo con peso: grueso al centro y delgado en las puntas, como trazo de pincel -->
+  <symbol id="C" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#d81f6a"/><circle cx="19" cy="15.5" r="6.2" fill="#fff"/><circle cx="30.6" cy="20.8" r="4.8" fill="#fff"/><path d="M8.3 28.4C11.4 40.6 30.4 44.6 39.2 31.4a1.9 1.9 0 0 0-3-2.3C28.4 37.4 16 36 11.9 27.3a1.9 1.9 0 0 0-3.6 1.1z" fill="#fff"/></symbol>
+  <!-- D · cabezas juntas e inclinadas + brazo con peso -->
+  <symbol id="D" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#d81f6a"/><circle cx="19.2" cy="16.6" r="5.9" fill="#fff"/><circle cx="30.2" cy="19.8" r="6.8" fill="#d81f6a"/><circle cx="30.2" cy="19.8" r="5.4" fill="#fff"/><path d="M8.3 28.4C11.4 40.6 30.4 44.6 39.2 31.4a1.9 1.9 0 0 0-3-2.3C28.4 37.4 16 36 11.9 27.3a1.9 1.9 0 0 0-3.6 1.1z" fill="#fff"/></symbol>
+  <!-- E · el brazo sube y pasa por detrás de la cabeza chica -->
+  <symbol id="E" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#d81f6a"/><path d="M8.3 28.6C11 40 27.4 44 36.4 35.6c3.4-3.2 4.6-7.6 3.6-12.2a1.9 1.9 0 0 0-3.7.8c.6 3.4-.3 6.4-2.6 8.6-7 6.2-18.6 4.8-22.1-5.4a1.9 1.9 0 0 0-3.3 1z" fill="#fff"/><circle cx="19.2" cy="15.6" r="6.2" fill="#fff"/><circle cx="31" cy="21.6" r="6.3" fill="#d81f6a"/><circle cx="31" cy="21.6" r="4.9" fill="#fff"/></symbol>
+</svg>
+
+<h1>¿Cuál abrazo se siente más cálido?</h1>
+<p class="intro">Volví a ver el original y el de la mano como diseñador gráfico, y encontré por qué los dos pueden sentirse <b>un poco raros</b>. Con eso dibujé tres versiones más que corrigen esos detalles sin perder lo que les gusta.</p>
+
+<h2>Por qué se pueden ver raros</h2>
+<p class="txt"><b>El ojo lee primero una cara, no un abrazo.</b> Dos círculos arriba y una curva abajo son el patrón visual más fuerte que existe: el cerebro ve una cara antes que cualquier otra cosa. Eso está bien, porque una cara sonriente es cálida. Pero en el original <b>los “ojos” tienen tamaños distintos y están a alturas distintas</b>. Como cara, eso se lee como un guiño torcido o una mirada bizca. Ahí está lo “raro”: no es un abrazo raro, es una cara chueca.</p>
+<p class="txt"><b>La mano agrega un tercer punto.</b> Una bolita al final de la línea no se lee como mano a esa escala. Se lee como un hoyuelo, un cachete inflado o un punto de más. La cara se vuelve más chueca, no más cálida.</p>
+<p class="txt"><b>La línea pareja se siente de máquina.</b> El brazo tiene el mismo grosor de punta a punta, como una línea de un programa de dibujo. Los trazos que son más gruesos al centro y más delgados en las puntas se sienten hechos a mano, y eso el ojo lo lee como calidez.</p>
+<p class="txt"><b>Patrón de mercado.</b> Hay muchos logos de carita sonriente: apps de bienestar, emojis y la flecha-sonrisa de una tienda en línea muy conocida. Mientras más se parezca a un emoji, más difícil es que la gente lo recuerde como <i>Apapachia</i> y más difícil es registrarlo. Lo que lo hace nuestro es el abrazo: dos personas de distinto tamaño, una cuidando a la otra.</p>
+
+<h2>Las cinco, lado a lado</h2>
+<div class="row" id="row"></div>
+
+<h2>Primera impresión</h2>
+<p class="txt">Míralas un segundo cada una, sin leer nada, y fíjate cuál te da ganas de sonreír. Así las va a ver la gente la primera vez: chiquitas, en una notificación o en la pantalla del celular.</p>
+<div class="first" id="first"></div>
+
+<h2>Calificación</h2>
+<p class="txt">Del 1 al 5, mi criterio como diseñador. No es una prueba con usuarios; esa va abajo.</p>
+<table>
+  <thead><tr><th>Criterio</th><th>A · Original</th><th>B · Con mano</th><th>C · Brazo con peso</th><th>D · Cabezas juntas</th><th>E · Brazo que rodea</th></tr></thead>
+  <tbody id="tb"></tbody>
+</table>
+
+<h2>Mi recomendación</h2>
+<p class="txt"><b>D · Cabezas juntas.</b> Es el original que ya les gusta, con tres cambios que lo vuelven más cálido. Las cabezas se tocan, una recargada en la otra, y eso es lo primero que el ojo lee como cariño. Las dos cabezas son casi del mismo tamaño, así que la cara ya no se ve chueca. Y el brazo tiene peso, como trazo de pincel, así que se siente hecho a mano. Sigue siendo simple y se reconoce igual de rápido.</p>
+<p class="txt"><b>E · Brazo que rodea</b> es la segunda opción. Cuenta mejor el abrazo, porque el brazo pasa por detrás de la cabeza chica, pero tiene un detalle más y en 16 px se parece más a la D.</p>
+<p class="txt">La <b>B · Con mano</b> la descartaría: lo que agrega se lee como un punto de más, no como una mano.</p>
+
+<h2>Cómo saberlo de verdad: prueba de 5 segundos</h2>
+<p class="txt">Mi opinión no reemplaza a la gente. Esta prueba cuesta casi nada y se hace en un día:</p>
+<ol class="steps">
+  <li>Busca de <b>8 a 10 personas</b> parecidas a quien va a pagar: hijas e hijos de 35 a 55 años, en México y en Estados Unidos.</li>
+  <li>Enséñales <b>un solo logo por 5 segundos</b>, en el tamaño de un ícono de app. A cada quien uno distinto, para que no comparen.</li>
+  <li>Pregúntales: <b>“¿Qué viste?”</b> y <b>“¿Qué te hizo sentir, en una palabra?”</b>. No les digas qué es Apapachia antes.</li>
+  <li>Gana el que más gente describa como <b>abrazo, cariño o familia</b>. Si dicen “emoji” o “carita”, el abrazo no se está leyendo.</li>
+</ol>
+
+<script>
+const D = [
+  ['A', 'A · Original', '', ['p:Simple, se reconoce rápido.', 'p:La sonrisa da calidez inmediata.', 'm:Ojos de distinto tamaño y altura: la cara se ve chueca.', 'm:Primero se lee como emoji y después como abrazo.']],
+  ['B', 'B · Con mano', '', ['p:Intenta decir “abrazo” de forma explícita.', 'm:La mano se lee como un punto de más o un cachete.', 'm:La cara queda todavía más chueca.', 'm:En 16 px la mano desaparece.']],
+  ['C', 'C · Brazo con peso', '', ['p:El brazo parece trazo de pincel: más humano.', 'p:Mismo dibujo que el original, muy fácil de adoptar.', 'm:Las cabezas siguen separadas: se lee más cara que abrazo.']],
+  ['D', 'D · Cabezas juntas', 'recomendado', ['p:Las cabezas se tocan: cariño a primera vista.', 'p:Cabezas casi iguales: la cara ya no se ve chueca.', 'p:Brazo con peso, se siente hecho a mano.', 'm:La línea entre las cabezas pide buen tamaño de impresión.']],
+  ['E', 'E · Brazo que rodea', '', ['p:El abrazo se cuenta mejor: el brazo pasa por detrás.', 'p:Más distinto de un emoji, más fácil de registrar.', 'm:Un detalle más; en chico se parece a la D.']],
+];
+const row = document.getElementById('row'), first = document.getElementById('first');
+for (const [id, name, tag, pc] of D) {
+  row.insertAdjacentHTML('beforeend', `<article class="c${tag ? ' is-pick' : ''}"><h3>${name}${tag ? `<small>${tag}</small>` : ''}</h3><svg class="big"><use href="#${id}"/></svg><div class="sizes"><svg><use href="#${id}"/></svg><svg><use href="#${id}"/></svg><svg><use href="#${id}"/></svg><span class="dark"><svg><use href="#${id}"/></svg></span></div><ul>${pc.map((x) => `<li class="${x[0]}">${x.slice(2)}</li>`).join('')}</ul></article>`);
+  first.insertAdjacentHTML('beforeend', `<div><svg><use href="#${id}"/></svg>${id}</div>`);
+}
+const T = [
+  ['Calidez a primera vista', [3, 2, 4, 5, 4]],
+  ['Se lee el abrazo', [2, 3, 2, 4, 5]],
+  ['No parece emoji', [2, 2, 2, 3, 4]],
+  ['Se reconoce en 16 px', [5, 4, 5, 4, 4]],
+  ['Fácil de recordar', [4, 3, 4, 5, 4]],
+  ['Fácil de registrar como marca', [2, 2, 3, 4, 4]],
+];
+const tb = document.getElementById('tb');
+let tot = [0, 0, 0, 0, 0];
+for (const [k, v] of T) {
+  const mx = Math.max(...v); v.forEach((x, i) => tot[i] += x);
+  tb.insertAdjacentHTML('beforeend', `<tr><th>${k}</th>${v.map((x) => `<td class="n${x === mx ? ' best' : ''}">${x}</td>`).join('')}</tr>`);
+}
+const mt = Math.max(...tot);
+tb.insertAdjacentHTML('beforeend', `<tr><th>Total</th>${tot.map((x) => `<td class="n${x === mt ? ' best' : ''}">${x}</td>`).join('')}</tr>`);
+</script>
+</body>
+</html>

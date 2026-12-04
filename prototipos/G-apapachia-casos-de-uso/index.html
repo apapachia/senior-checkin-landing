@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apapachia: una llamada diaria con IA para tus papás y tus abuelos</title>
+<meta name="description" content="Apapachia es una inteligencia artificial que les llama todos los días a tus papás o a tus abuelos en México, platica con ellos y les recuerda sus medicinas. Tú ves en la app cómo están.">
+<meta property="og:title" content="Apapachia: una llamada diaria para tus papás y tus abuelos">
+<meta property="og:description" content="Una IA les llama todos los días, platica con ellos y les recuerda sus medicinas. Tú ves en la app cómo están. Piloto en México.">
+<meta property="og:image" content="share.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#d81f6a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<!-- <link rel="canonical" href="https://apapachia.com/"> activar cuando el dominio apunte a Vercel -->
+<link rel="preload" href="../../assets/fonts/rubik-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=7">
+<script>
+  /* idioma: ?lang= > elección guardada > idioma del navegador */
+  (function () {
+    var q = new URLSearchParams(location.search).get('lang');
+    var s = null; try { s = localStorage.getItem('apapachia-lang'); } catch (e) {}
+    var n = (navigator.languages && navigator.languages[0]) || navigator.language || 'es';
+    var l = q === 'en' || q === 'es' ? q : s || (/^es/i.test(n) ? 'es' : 'en');
+    document.documentElement.dataset.lang = l; document.documentElement.lang = l;
+  })();
+</script>
+<script src="i18n.js?v=3" defer></script>
+<script src="demo.js?v=2" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#d81f6a"/><circle cx="19" cy="15" r="6" fill="#fff"/><circle cx="31" cy="21.5" r="4.6" fill="#fff"/><path d="M10 29c3.5 9 18 12.5 27.5 3.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></symbol>
+  <symbol id="hug" viewBox="0 0 48 48"><circle cx="19" cy="15" r="6" fill="currentColor"/><circle cx="31" cy="21.5" r="4.6" fill="currentColor"/><path d="M10 29c3.5 9 18 12.5 27.5 3.5" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+  <symbol id="p-pill" viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="8" rx="4" fill="currentColor"/><rect x="12" y="8" width="9.5" height="8" rx="4" fill="currentColor" opacity=".55"/></symbol>
+  <symbol id="p-phone" viewBox="0 0 24 24"><path d="M6.5 3h3.6l1.8 4.6-2.7 1.8a11 11 0 0 0 5.4 5.4l1.8-2.7L21 13.9v3.6A2.6 2.6 0 0 1 18.4 20 16.4 16.4 0 0 1 4 5.6 2.6 2.6 0 0 1 6.5 3z" fill="currentColor"/></symbol>
+  <symbol id="p-drop" viewBox="0 0 24 24"><path d="M12 2.5c4 4.8 6.5 8.5 6.5 12a6.5 6.5 0 0 1-13 0c0-3.5 2.5-7.2 6.5-12z" fill="currentColor"/></symbol>
+  <symbol id="p-plant" viewBox="0 0 24 24"><path d="M12 21.5V11" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M12 12C12 7.2 8.6 4.3 4 4.3c0 4.8 3.3 7.7 8 7.7zm0 2c0-4 2.8-6.6 7.5-6.6 0 4-2.8 6.6-7.5 6.6z" fill="currentColor"/></symbol>
+  <symbol id="p-chat" viewBox="0 0 24 24"><path d="M12 3.5c5 0 9 3.4 9 7.6s-4 7.6-9 7.6c-.9 0-1.8-.1-2.6-.3L4.5 20.5l1.3-4.1C4.1 15 3 13.1 3 11.1 3 6.9 7 3.5 12 3.5z" fill="currentColor"/></symbol>
+  <symbol id="p-bell" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 1 6 6v4.5l1.8 2.7a.8.8 0 0 1-.7 1.3H4.9a.8.8 0 0 1-.7-1.3L6 13.5V9a6 6 0 0 1 6-6zm-2.6 16h5.2a2.6 2.6 0 0 1-5.2 0z" fill="currentColor"/></symbol>
+  <symbol id="p-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="currentColor"/><path d="M12 7v5.4l3.4 2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="p-mobile" viewBox="0 0 24 24"><rect x="5.5" y="2" width="13" height="20" rx="3.2" fill="currentColor"/><rect x="9.5" y="18" width="5" height="1.8" rx=".9" fill="#fff" class="cut"/></symbol>
+  <symbol id="p-ask" viewBox="0 0 24 24"><path d="M8.6 8.4a3.6 3.6 0 1 1 5.3 3.2c-1.2.7-1.9 1.4-1.9 2.9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="19.2" r="1.9" fill="currentColor"/></symbol>
+  <symbol id="p-work" viewBox="0 0 24 24"><path d="M9 6V4.6A1.6 1.6 0 0 1 10.6 3h2.8A1.6 1.6 0 0 1 15 4.6V6" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="2.5" y="6" width="19" height="14" rx="3" fill="currentColor"/><rect x="2.5" y="11.5" width="19" height="2" fill="#fff" class="cut"/></symbol>
+  <symbol id="p-pin" viewBox="0 0 24 24"><path d="M12 2.5a7 7 0 0 1 7 7c0 5-7 12-7 12s-7-7-7-12a7 7 0 0 1 7-7z" fill="currentColor"/><circle cx="12" cy="9.5" r="2.6" fill="#fff" class="cut"/></symbol>
+  <symbol id="p-plane" viewBox="0 0 24 24"><path d="M21.5 4.2c.6.6.2 1.8-.7 2.7l-3.6 3.6 2 9.3-2.2 2.2-4.1-7.3-3.6 3.6.5 3-1.6 1.6-1.9-3.9-3.9-1.9 1.6-1.6 3 .5 3.6-3.6L3.3 6.3l2.2-2.2 9.3 2 3.6-3.6c.9-.9 2.1-1.3 2.7-.7z" fill="currentColor"/></symbol>
+  <symbol id="p-home" viewBox="0 0 24 24"><path d="M3 11 12 3.5 21 11v8.5A1.5 1.5 0 0 1 19.5 21H4.5A1.5 1.5 0 0 1 3 19.5z" fill="currentColor"/><rect x="9.5" y="13.5" width="5" height="7.5" rx="1.2" fill="#fff" class="cut"/></symbol>
+  <symbol id="p-people" viewBox="0 0 24 24"><circle cx="8" cy="7.5" r="3.5" fill="currentColor"/><circle cx="16.5" cy="9" r="3" fill="currentColor"/><path d="M1.5 20c0-4 2.9-7 6.5-7s6.5 3 6.5 7z" fill="currentColor"/><path d="M15.5 20c0-2.4-.7-4.4-1.9-5.8.8-.5 1.8-.7 2.9-.7 3.1 0 6 2.6 6 6.5z" fill="currentColor"/></symbol>
+  <symbol id="p-band" viewBox="0 0 24 24"><path d="M8.5 2h7l.8 4.5h-8.6zM7.7 17.5h8.6l-.8 4.5h-7z" fill="currentColor" opacity=".6"/><rect x="5.5" y="5.5" width="13" height="13" rx="4.5" fill="currentColor"/><path d="M8.5 12h1.8l1.2-2.6 2 5.2 1.2-2.6h.8" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="p-base" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="6.5" fill="currentColor"/><circle cx="9" cy="12.5" r="1.2" fill="#fff" class="cut"/><circle cx="12" cy="12.5" r="1.2" fill="#fff" class="cut"/><circle cx="15" cy="12.5" r="1.2" fill="#fff" class="cut"/><path d="M8 3.5c2.4-1.3 5.6-1.3 8 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="sb" viewBox="0 0 64 12"><rect x="0" y="7" width="3" height="5" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/><rect x="38" y="1" width="22" height="10" rx="3" fill="none" stroke="currentColor" stroke-opacity=".45"/><rect x="40" y="3" width="18" height="6" rx="1.6" fill="currentColor"/><rect x="61" y="4" width="2" height="4" rx="1" fill="currentColor" fill-opacity=".45"/></symbol>
+</svg>
+
+<a class="skip" href="#main"><span data-l="es">Ir al contenido</span><span data-l="en">Skip to content</span></a>
+
+<header class="nav">
+  <div class="nav__in">
+    <a class="logo" href="#top" aria-label="Apapachia"><svg class="logo__mark" aria-hidden="true"><use href="#logo"/></svg><span>apapachia</span></a>
+    <nav class="nav__links" aria-label="Principal" data-es-aria-label="Principal" data-en-aria-label="Main">
+      <a href="#casos"><span data-l="es">Para quién</span><span data-l="en">Who it's for</span></a>
+      <a href="#app"><span data-l="es">La app</span><span data-l="en">The app</span></a>
+      <a href="#como"><span data-l="es">Cómo funciona</span><span data-l="en">How it works</span></a>
+      <a href="#alertas"><span data-l="es">Avisos</span><span data-l="en">Alerts</span></a>
+      <a href="#preguntas"><span data-l="es">Preguntas</span><span data-l="en">FAQ</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-set-lang="es" aria-pressed="true" lang="es">ES</button>
+      <button type="button" data-set-lang="en" aria-pressed="false" lang="en">EN</button>
+    </div>
+    <a class="btn btn--ink nav__cta" href="#lista"><span data-l="es">Unirme a la lista</span><span data-l="en">Join the waitlist</span></a>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top" aria-labelledby="hero-h">
+    <div class="hero__copy">
+      <h1 id="hero-h"><span data-l="es">Una llamada diaria para tus papás y tus abuelos</span><span data-l="en">A daily call for your parents and grandparents</span></h1>
+      <p class="hero__lead"><span data-l="es">Apapachia es una inteligencia artificial que les llama todos los días, platica con ellos y les recuerda sus medicinas. Tú ves en tu teléfono cómo están.</span><span data-l="en">Apapachia is an AI that calls them every day, chats with them in Spanish and reminds them of their medicine. You see how they're doing on your phone.</span></p>
+      <form class="quick" data-quick novalidate>
+        <label class="sr" for="q-email"><span data-l="es">Tu correo</span><span data-l="en">Your email</span></label>
+        <input id="q-email" type="email" autocomplete="email" inputmode="email" placeholder="Tu correo" data-es-placeholder="Tu correo" data-en-placeholder="Your email">
+        <button class="btn btn--rosa" type="submit"><span data-l="es">Unirme</span><span data-l="en">Join</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </form>
+      <p class="hero__meta"><span data-l="es">Piloto en México · lista de espera abierta. La voz es una IA y lo dice al empezar cada llamada.</span><span data-l="en">Pilot in Mexico · waitlist open. The voice is an AI and says so at the start of every call.</span></p>
+    </div>
+    <div class="hero__field">
+      <div class="iphone iphone--hero" role="img" aria-label="La app de Apapachia: el día de hoy de Mamá como una línea con estaciones" data-es-aria-label="La app de Apapachia: el día de hoy de Mamá como una línea con estaciones" data-en-aria-label="The Apapachia app: Mom's day today as a line with stops">
+        <div class="scr" aria-hidden="true">
+          <span class="island"></span>
+          <div class="sbar"><span>9:41</span><svg><use href="#sb"/></svg></div>
+          <div class="app">
+            <div class="people"><span class="is-on">Mamá</span><span>Papá</span><span><span data-l="es">Abuela Rosa</span><span data-l="en">Grandma Rosa</span></span></div>
+            <p class="app__h"><span data-l="es">Hoy con Mamá</span><span data-l="en">Today with Mom</span></p>
+            <p class="app__sub"><span data-l="es">Jueves 3 de diciembre</span><span data-l="en">Thursday, December 3</span></p>
+            <ol class="line">
+              <li style="--i:0"><span class="tile t-nar"><svg><use href="#p-pill"/></svg></span><span><b><span data-l="es">Pastilla de la presión</span><span data-l="en">Blood pressure pill</span></b><small>8:30 · WhatsApp · <em class="ok"><span data-l="es">confirmó</span><span data-l="en">confirmed</span></em></small></span></li>
+              <li style="--i:1"><span class="tile t-rosa"><svg><use href="#p-phone"/></svg></span><span><b><span data-l="es">Llamada de la mañana</span><span data-l="en">Morning call</span></b><small>9:00 · 6 min</small><q><span data-l="es">Diles que los quiero mucho, y que el domingo hay tamales.</span><span data-l="en">Tell them I love them very much, and that there are tamales on Sunday.</span></q></span></li>
+              <li style="--i:2"><span class="tile t-azu"><svg><use href="#p-drop"/></svg></span><span><b><span data-l="es">Tomar agua</span><span data-l="en">Drink water</span></b><small>11:00 · WhatsApp</small></span></li>
+              <li style="--i:3"><span class="tile t-ver"><svg><use href="#p-plant"/></svg></span><span><b><span data-l="es">Regar sus plantas</span><span data-l="en">Water her plants</span></b><small>18:30 · WhatsApp</small></span></li>
+            </ol>
+          </div>
+          <div class="tabbar"><span class="is-on"><svg><use href="#p-clock"/></svg><span data-l="es">Hoy</span><span data-l="en">Today</span></span><span><svg><use href="#p-chat"/></svg><span data-l="es">Pláticas</span><span data-l="en">Calls</span></span><span><svg><use href="#p-pill"/></svg><span data-l="es">Tareas</span><span data-l="en">Tasks</span></span><span><svg><use href="#p-phone"/></svg><span data-l="es">Llamar</span><span data-l="en">Call</span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="metro">
+  <!-- ============ PARA QUIÉN ============ -->
+  <section class="sec" id="casos" aria-labelledby="casos-h">
+    <span class="stop t-rosa" aria-hidden="true"><svg><use href="#p-people"/></svg></span>
+    <div class="sec__in">
+      <h2 id="casos-h"><span data-l="es">Para los días en que no puedes estar ahí</span><span data-l="en">For the days you can't be there</span></h2>
+      <p class="lead"><span data-l="es">Casi nunca es falta de cariño. Es el trabajo, la distancia o la frontera.</span><span data-l="en">It's rarely a lack of love. It's work, distance or a border.</span></p>
+      <ul class="cases">
+        <li class="case">
+          <span class="tile t-nar" aria-hidden="true"><svg><use href="#p-work"/></svg></span>
+          <div class="case__pain"><h3><span data-l="es">Trabajas todo el día</span><span data-l="en">You work all day</span></h3><p><span data-l="es">Quieres marcarle a tu mamá en la mañana, pero entre juntas se te va el día y le hablas hasta la noche, ya sin ganas de platicar.</span><span data-l="en">You mean to call your mom in the morning, but meetings eat the day and you call her at night, too tired to really talk.</span></p></div>
+          <p class="case__fix"><span data-l="es">Apapachia le llama a la hora que ella prefiere. Tú lees cómo le fue cuando tengas cinco minutos.</span><span data-l="en">Apapachia calls her at the time she likes. You read how it went when you have five minutes.</span></p>
+        </li>
+        <li class="case">
+          <span class="tile t-azu" aria-hidden="true"><svg><use href="#p-pin"/></svg></span>
+          <div class="case__pain"><h3><span data-l="es">Viven en otra ciudad</span><span data-l="en">They live in another city</span></h3><p><span data-l="es">Ellos en Puebla, tú en Monterrey. Te enteras de las cosas una semana después, cuando ya pasaron.</span><span data-l="en">They're in Puebla, you're in Monterrey. You hear about things a week later, after they've happened.</span></p></div>
+          <p class="case__fix"><span data-l="es">Cada día sabes cómo amanecieron, si comieron y si salieron. Si algo cambia, lo ves en la app ese mismo día.</span><span data-l="en">Every day you know how they woke up, whether they ate and if they went out. If something changes, you see it in the app that day.</span></p>
+        </li>
+        <li class="case">
+          <span class="tile t-rosa" aria-hidden="true"><svg><use href="#p-plane"/></svg></span>
+          <div class="case__pain"><h3><span data-l="es">Tú en Estados Unidos, ellos en México</span><span data-l="en">You in the US, them in Mexico</span></h3><p><span data-l="es">Vives en Houston. Entre el horario y el trabajo, hay semanas en que no hablas con tu papá.</span><span data-l="en">You live in Houston. Between the hours and the job, some weeks you don't talk to your dad at all.</span></p></div>
+          <p class="case__fix"><span data-l="es">Tú usas la app en inglés o en español. A él le llaman en español a su teléfono de México y le llegan los recordatorios a su WhatsApp.</span><span data-l="en">You use the app in English or Spanish. He gets a call in Spanish on his Mexican phone, and reminders on his WhatsApp.</span></p>
+        </li>
+        <li class="case">
+          <span class="tile t-ver" aria-hidden="true"><svg><use href="#p-home"/></svg></span>
+          <div class="case__pain"><h3><span data-l="es">Vive sola, vive solo</span><span data-l="en">They live alone</span></h3><p><span data-l="es">Tu abuela vive sola desde que murió tu abuelo. Se le olvidan las pastillas y no quiere molestar a nadie.</span><span data-l="en">Your grandma has lived alone since your grandpa died. She forgets her pills and doesn't want to bother anyone.</span></p></div>
+          <p class="case__fix"><span data-l="es">Le recuerda sus medicinas por WhatsApp y tú ves si las tomó. Si un día no contesta, te avisa a ti y a quien elijas.</span><span data-l="en">It reminds her of her medicine on WhatsApp and you see whether she took it. If one day she doesn’t answer, it alerts you and anyone you choose.</span></p>
+        </li>
+        <li class="case">
+          <span class="tile t-ama" aria-hidden="true"><svg><use href="#p-people"/></svg></span>
+          <div class="case__pain"><h3><span data-l="es">Siempre te toca a ti</span><span data-l="en">It always falls on you</span></h3><p><span data-l="es">Son cuatro hermanos y siempre eres tú quien está al pendiente de llamar, preguntar y recordar.</span><span data-l="en">There are four of you, and you're always the one who calls, asks and remembers.</span></p></div>
+          <p class="case__fix"><span data-l="es">La app se comparte entre hermanos. Todos ven lo mismo y los avisos llegan a quien acuerden.</span><span data-l="en">Siblings share the app. Everyone sees the same thing, and alerts go to whoever you agree on.</span></p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ LA APP ============ -->
+  <section class="sec" id="app" aria-labelledby="app-h">
+    <span class="stop t-rosa" aria-hidden="true"><svg><use href="#p-mobile"/></svg></span>
+    <div class="sec__in split" data-cx-app>
+      <div class="split__copy">
+        <h2 id="app-h"><span data-l="es">La app para la familia</span><span data-l="en">The app for the family</span></h2>
+        <p class="lead"><span data-l="es">Lees cada plática, programas lo que Apapachia les recuerda y, si algo no puede esperar, le pides que les llame ahora mismo.</span><span data-l="en">Read every conversation, schedule what Apapachia reminds them of and, if something can't wait, ask it to call them right now.</span></p>
+        <div class="cx">
+          <div class="tabs" role="tablist" aria-label="Secciones de la app" data-es-aria-label="Secciones de la app" data-en-aria-label="App sections">
+            <button class="tab" role="tab" aria-selected="true" data-tab="conv"><span class="tile t-rosa"><svg><use href="#p-chat"/></svg></span><span><b><span data-l="es">Pláticas</span><span data-l="en">Calls</span></b><small><span data-l="es">Cada llamada, con lo que quedó anotado.</span><span data-l="en">Every call, with what was noted.</span></small></span><i class="cx-prog"></i></button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="tareas"><span class="tile t-nar"><svg><use href="#p-pill"/></svg></span><span><b><span data-l="es">Tareas</span><span data-l="en">Tasks</span></b><small><span data-l="es">Recordatorios por llamada o WhatsApp.</span><span data-l="en">Reminders by call or WhatsApp.</span></small></span><i class="cx-prog"></i></button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="llamar"><span class="tile t-azu"><svg><use href="#p-phone"/></svg></span><span><b><span data-l="es">Llamar ahora</span><span data-l="en">Call now</span></b><small><span data-l="es">Le dices de qué hablarles y les marca.</span><span data-l="en">Tell it what to talk about and it calls.</span></small></span><i class="cx-prog"></i></button>
+            <button class="cx-pp" type="button" aria-pressed="false" aria-label="Pausar la demo"><svg class="cx-pause" viewBox="0 0 12 12"><rect x="2" y="1.5" width="3" height="9" rx="1"/><rect x="7" y="1.5" width="3" height="9" rx="1"/></svg><svg class="cx-play" viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="split__stage">
+        <div class="iphone">
+          <div class="scr" data-tap-host>
+            <span class="island" aria-hidden="true"></span>
+            <div class="sbar" aria-hidden="true"><span>9:41</span><svg><use href="#sb"/></svg></div>
+            <div class="app app--tabs">
+              <div class="app__top"><span class="av av--m">M</span><span><b class="app__name" data-title></b><small>Mamá · <span data-l="es">llamada diaria 9:00</span><span data-l="en">daily call 9:00</span></small></span></div>
+
+              <div class="view cx-scroll" data-view="conv" data-title-es="Pláticas" data-title-en="Calls">
+                <div class="callcard is-on" data-k="call"><span class="tile t-rosa"><svg><use href="#p-phone"/></svg></span><span><b><span data-l="es">Hoy · 9:00</span><span data-l="en">Today · 9:00</span></b><small><span data-l="es">6 min · medicinas, la novela, la cita</span><span data-l="en">6 min · medicine, her show, the appointment</span></small></span></div>
+                <div class="thread">
+                  <div class="b b--ai" data-step><span class="who">Apapachia · IA</span>¡Buenos días, doña Rosa! ¿Cómo amaneció hoy?<span class="tr" data-l="en">Good morning, Doña Rosa! How are you feeling today?</span></div>
+                  <div class="b b--me" data-step><span class="who">Mamá</span>Pues bien, nomás que me desvelé tantito con la novela.<span class="tr" data-l="en">Fine, I just stayed up a bit late with my telenovela.</span></div>
+                  <div class="b b--ai" data-step><span class="who">Apapachia · IA</span>Le recuerdo que el jueves a las once tiene su cita con el cardiólogo.<span class="tr" data-l="en">A reminder: Thursday at eleven you see the cardiologist.</span></div>
+                  <div class="b b--me" data-step><span class="who">Mamá</span>Mi hijo dijo que él pasa por mí.<span class="tr" data-l="en">My son said he'll pick me up.</span></div>
+                </div>
+                <div class="chips">
+                  <span class="chip chip--ok" data-step><svg class="ic"><use href="#i-check"/></svg><span data-l="es">Tomó su pastilla</span><span data-l="en">Took her pill</span></span>
+                  <span class="chip" data-step><span data-l="es">Ánimo: contenta</span><span data-l="en">Mood: happy</span></span>
+                  <span class="chip chip--warn" data-step><svg class="ic"><use href="#i-flag"/></svg><span data-l="es">Cita jueves 11:00</span><span data-l="en">Appt. Thu 11:00</span></span>
+                </div>
+                <div class="note" data-step><small><span data-l="es">Mensaje de Mamá para la familia</span><span data-l="en">Mom's message for the family</span></small><p><span data-l="es">“Diles que los quiero mucho, y que el domingo hay tamales.”</span><span data-l="en">“Tell them I love them very much, and that there are tamales on Sunday.”</span></p></div>
+              </div>
+
+              <div class="view cx-scroll" data-view="tareas" data-title-es="Tareas" data-title-en="Tasks" hidden>
+                <div class="tbar"><span class="muted"><span data-l="es">Lo que Apapachia le recuerda</span><span data-l="en">What Apapachia reminds her of</span></span><span class="mini" data-k="add"><svg class="ic"><use href="#i-plus"/></svg><span data-l="es">Nueva</span><span data-l="en">New</span></span></div>
+                <div class="form-sheet" data-step data-k="form">
+                  <label><span data-l="es">Qué le recuerda</span><span data-l="en">Reminder</span><span class="cx-input" data-type="Regar sus plantas" data-type-en="Water her plants"></span></label>
+                  <label><span data-l="es">Cuándo</span><span data-l="en">When</span><span class="cx-input" data-type="Todos los días · 18:30" data-type-en="Every day · 6:30 pm"></span></label>
+                  <span class="seg"><span data-k="segcall"><svg class="ic"><use href="#p-phone"/></svg><span data-l="es">Llamada</span><span data-l="en">Call</span></span><span data-k="segwa"><img class="wa" src="../../assets/icons/whatsapp.svg" alt="">WhatsApp</span></span>
+                  <span class="mini mini--solid" data-k="save"><span data-l="es">Guardar</span><span data-l="en">Save</span></span>
+                </div>
+                <div class="tasks">
+                  <div class="task" data-step data-k="newtask"><span class="tile t-ver"><svg><use href="#p-plant"/></svg></span><span><b><span data-l="es">Regar sus plantas</span><span data-l="en">Water her plants</span></b><small><span data-l="es">Todos los días · 18:30</span><span data-l="en">Every day · 6:30 pm</span></small></span><img class="wa" src="../../assets/icons/whatsapp.svg" alt="WhatsApp"></div>
+                  <div class="task"><span class="tile t-nar"><svg><use href="#p-pill"/></svg></span><span><b><span data-l="es">Pastilla de la presión</span><span data-l="en">Blood pressure pill</span></b><small><span data-l="es">Todos los días · 8:30</span><span data-l="en">Every day · 8:30 am</span></small></span><img class="wa" src="../../assets/icons/whatsapp.svg" alt="WhatsApp"></div>
+                  <div class="task"><span class="tile t-rosa"><svg><use href="#p-phone"/></svg></span><span><b><span data-l="es">Llamada de la mañana</span><span data-l="en">Morning call</span></b><small><span data-l="es">Todos los días · 9:00</span><span data-l="en">Every day · 9:00 am</span></small></span><svg class="ic ic--call" aria-label="Llamada"><use href="#p-phone"/></svg></div>
+                  <div class="task"><span class="tile t-ama"><svg><use href="#i-flag"/></svg></span><span><b><span data-l="es">Recordar la cita del cardiólogo</span><span data-l="en">Cardiologist reminder</span></b><small><span data-l="es">Miércoles · 18:00</span><span data-l="en">Wednesday · 6:00 pm</span></small></span><svg class="ic ic--call" aria-label="Llamada"><use href="#p-phone"/></svg></div>
+                  <div class="task"><span class="tile t-azu"><svg><use href="#p-drop"/></svg></span><span><b><span data-l="es">Tomar agua</span><span data-l="en">Drink water</span></b><small>11:00 · 15:00 · 18:00</small></span><img class="wa" src="../../assets/icons/whatsapp.svg" alt="WhatsApp"></div>
+                </div>
+                <div class="toast" data-step data-k="toast"><svg class="ic"><use href="#i-check"/></svg><span data-l="es">Tarea programada: le escribe a las 18:30</span><span data-l="en">Task scheduled: it messages her at 6:30 pm</span></div>
+              </div>
+
+              <div class="view cx-scroll" data-view="llamar" data-title-es="Llamar ahora" data-title-en="Call now" hidden>
+                <div class="chips chips--pick"><span class="chip"><span data-l="es">Recordarle algo</span><span data-l="en">Remind her</span></span><span class="chip"><span data-l="es">Preguntar cómo está</span><span data-l="en">Check in</span></span><span class="chip"><span data-l="es">Darle una noticia</span><span data-l="en">Share news</span></span></div>
+                <p class="box" data-k="box" data-type="Recuérdale que pida la receta de su pastilla y pregúntale si ya está lista para el jueves." data-type-en="Remind her to ask for her pill prescription and ask if she's ready for Thursday."><span data-l="es">Recuérdale que pida la receta de su pastilla y pregúntale si ya está lista para el jueves.</span><span data-l="en">Remind her to ask for her pill prescription and ask if she's ready for Thursday.</span></p>
+                <span class="mini mini--solid mini--wide" data-k="call"><svg class="ic"><use href="#p-phone"/></svg><span data-l="es">Llamar ahora</span><span data-l="en">Call now</span></span>
+                <div class="dial" data-step data-k="status">
+                  <div class="dial__row"><span class="av av--m">M</span><span><b>Mamá</b><small class="muted" data-k="state"></small></span><span class="wave" data-k="wave" aria-hidden="true"><i style="--h:6"></i><i style="--h:12"></i><i style="--h:18"></i><i style="--h:10"></i><i style="--h:15"></i><i style="--h:7"></i><i style="--h:13"></i></span><span class="timer" data-k="timer">02:14</span></div>
+                  <div class="result" data-step data-k="result">
+                    <p><svg class="ic"><use href="#i-check"/></svg><span data-l="es">Ya pidió la receta en la farmacia.</span><span data-l="en">She already asked the pharmacy for the prescription.</span></p>
+                    <p><svg class="ic"><use href="#i-check"/></svg><span data-l="es">Está lista para el jueves: su hijo pasa a las 10:30.</span><span data-l="en">She's ready for Thursday: her son picks her up at 10:30.</span></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="tabbar" aria-hidden="true" data-mirror><span data-for="hoy"><svg><use href="#p-clock"/></svg><span data-l="es">Hoy</span><span data-l="en">Today</span></span><span data-for="conv"><svg><use href="#p-chat"/></svg><span data-l="es">Pláticas</span><span data-l="en">Calls</span></span><span data-for="tareas"><svg><use href="#p-pill"/></svg><span data-l="es">Tareas</span><span data-l="en">Tasks</span></span><span data-for="llamar"><svg><use href="#p-phone"/></svg><span data-l="es">Llamar</span><span data-l="en">Call</span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CÓMO FUNCIONA ============ -->
+  <section class="sec" id="como" aria-labelledby="como-h">
+    <span class="stop t-nar" aria-hidden="true"><svg><use href="#p-clock"/></svg></span>
+    <div class="sec__in split split--flip" data-cx-steps>
+      <div class="split__copy">
+        <h2 id="como-h"><span data-l="es">Cómo funciona, en tres pasos</span><span data-l="en">How it works, in three steps</span></h2>
+        <div class="cx">
+          <div class="tabs" role="tablist" aria-label="Pasos" data-es-aria-label="Pasos" data-en-aria-label="Steps">
+            <button class="tab" role="tab" aria-selected="true" data-tab="programa"><span class="tile t-ink">1</span><span><b><span data-l="es">Programas la llamada</span><span data-l="en">You schedule the call</span></b><small><span data-l="es">Días, hora y de qué platicar, desde tu app.</span><span data-l="en">Days, time and topics, from your app.</span></small></span><i class="cx-prog"></i></button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="llamada"><span class="tile t-ink">2</span><span><b><span data-l="es">Apapachia les llama y platica</span><span data-l="en">Apapachia calls and chats</span></b><small><span data-l="es">Una llamada normal a su teléfono. Solo contestan.</span><span data-l="en">A regular call to their phone. They just answer.</span></small></span><i class="cx-prog"></i></button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="resumen"><span class="tile t-ink">3</span><span><b><span data-l="es">Te llega el resumen</span><span data-l="en">You get the summary</span></b><small><span data-l="es">Al colgar, lo ves en tu teléfono.</span><span data-l="en">When they hang up, it's on your phone.</span></small></span><i class="cx-prog"></i></button>
+            <button class="cx-pp" type="button" aria-pressed="false" aria-label="Pausar la demo"><svg class="cx-pause" viewBox="0 0 12 12"><rect x="2" y="1.5" width="3" height="9" rx="1"/><rect x="7" y="1.5" width="3" height="9" rx="1"/></svg><svg class="cx-play" viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z"/></svg></button>
+          </div>
+          <button class="btn btn--line sound" type="button" data-k="sound" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-sound"/></svg><span data-k="soundlabel"></span></button>
+        </div>
+      </div>
+      <div class="split__stage">
+        <p class="whose" data-k="whose"></p>
+        <div class="iphone">
+          <div class="scr cx-stage" data-tap-host>
+            <span class="island" aria-hidden="true"></span>
+            <div class="sbar" aria-hidden="true"><span>8:52</span><svg><use href="#sb"/></svg></div>
+
+            <div class="scene app" data-view="programa">
+              <p class="app__h app__h--sm"><span data-l="es">Llamada diaria de Mamá</span><span data-l="en">Mom's daily call</span></p>
+              <div class="days"><span data-step>L</span><span data-step>M</span><span data-step>M</span><span data-step>J</span><span data-step>V</span><span data-step>S</span><span data-step>D</span></div>
+              <div class="time"><strong>9:00</strong><span class="muted"><span data-l="es">a su teléfono de casa</span><span data-l="en">to her home phone</span></span></div>
+              <div class="tgs">
+                <div class="tg"><span class="tile t-nar"><svg><use href="#p-pill"/></svg></span><span><span data-l="es">Recordar la pastilla</span><span data-l="en">Remind her pill</span></span><span class="sw cx-sw" data-step></span></div>
+                <div class="tg"><span class="tile t-azu"><svg><use href="#p-clock"/></svg></span><span><span data-l="es">Preguntar cómo durmió</span><span data-l="en">Ask how she slept</span></span><span class="sw cx-sw" data-step></span></div>
+                <div class="tg"><span class="tile t-rosa"><svg><use href="#p-chat"/></svg></span><span><span data-l="es">Platicar de la novela</span><span data-l="en">Chat about her show</span></span><span class="sw cx-sw" data-step></span></div>
+              </div>
+              <span class="mini mini--solid mini--wide" data-k="save"><span data-l="es">Guardar</span><span data-l="en">Save</span></span>
+              <div class="toast" data-step data-k="toast"><svg class="ic"><use href="#i-check"/></svg><span data-l="es">Listo: le llama diario a las 9:00</span><span data-l="en">Done: it calls her daily at 9:00</span></div>
+            </div>
+
+            <div class="scene call" data-view="llamada" hidden>
+              <p class="call__who">Apapachia · <span data-l="es">asistente de IA</span><span data-l="en">AI assistant</span></p>
+              <p class="call__t" data-k="timer">00:00</p>
+              <div class="orb" data-k="orb" aria-hidden="true"><svg><use href="#hug"/></svg></div>
+              <p class="call__sp" data-k="speaker">Apapachia</p>
+              <p class="caption" data-k="caption" aria-live="off">¡Buenos días, doña Rosa! ¿Cómo amaneció hoy?</p>
+              <p class="caption-tr" data-k="trans" data-l="en">Good morning, Doña Rosa! How are you feeling today?</p>
+              <div class="log" data-k="log" aria-hidden="true"></div>
+              <div class="call__end" aria-hidden="true"><svg><use href="#p-phone"/></svg></div>
+            </div>
+
+            <div class="scene lock" data-view="resumen" hidden>
+              <p class="lock__d"><span data-l="es">jueves 3 de diciembre</span><span data-l="en">Thursday, December 3</span></p>
+              <p class="lock__t">9:06</p>
+              <div class="notif" data-step data-k="toast"><svg class="notif__ic"><use href="#logo"/></svg><span><b>Apapachia</b><span data-l="es">Nuevo resumen de Mamá</span><span data-l="en">New summary from Mom</span></span><small><span data-l="es">ahora</span><span data-l="en">now</span></small></div>
+              <div class="sumcard">
+                <p data-step><svg class="ic"><use href="#i-check"/></svg><span data-l="es">Tomó la pastilla de la presión.</span><span data-l="en">She took her blood pressure pill.</span></p>
+                <p data-step><svg class="ic"><use href="#i-check"/></svg><span data-l="es">Se desveló con la novela; está contenta.</span><span data-l="en">Stayed up with her show; she's happy.</span></p>
+                <p data-step><svg class="ic"><use href="#i-flag"/></svg><span data-l="es">Cardiólogo jueves 11:00: la lleva su hijo.</span><span data-l="en">Cardiologist Thu 11:00: her son takes her.</span></p>
+                <div class="note" data-step><small><span data-l="es">Mensaje para la familia</span><span data-l="en">Message for the family</span></small><p><span data-l="es">“Los quiero mucho. El domingo hay tamales.”</span><span data-l="en">“I love you all. Tamales on Sunday.”</span></p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TEMAS ============ -->
+  <section class="sec" id="temas" aria-labelledby="temas-h">
+    <span class="stop t-ver" aria-hidden="true"><svg><use href="#p-chat"/></svg></span>
+    <div class="sec__in split" data-cx-topics>
+      <div class="split__copy">
+        <h2 id="temas-h"><span data-l="es">De qué platica con ellos</span><span data-l="en">What it talks with them about</span></h2>
+        <p class="lead"><span data-l="es">Además de las medicinas, Apapachia platica de lo que a ellos les importa. Elige un tema para ver la plática y lo que queda anotado en la app.</span><span data-l="en">Beyond medicine, Apapachia talks about what matters to them. Pick a topic to see the conversation and what gets noted in the app.</span></p>
+        <div class="cx">
+          <div class="topics" role="tablist" aria-label="Temas" data-es-aria-label="Temas" data-en-aria-label="Topics" data-k="chips"></div>
+          <button class="cx-pp" type="button" aria-pressed="false" aria-label="Pausar la demo"><svg class="cx-pause" viewBox="0 0 12 12"><rect x="2" y="1.5" width="3" height="9" rx="1"/><rect x="7" y="1.5" width="3" height="9" rx="1"/></svg><svg class="cx-play" viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z"/></svg></button>
+        </div>
+      </div>
+      <div class="split__stage">
+        <div class="iphone">
+          <div class="scr cx-topic-stage">
+            <span class="island" aria-hidden="true"></span>
+            <div class="sbar" aria-hidden="true"><span>9:41</span><svg><use href="#sb"/></svg></div>
+            <div class="app app--chat">
+              <div class="app__top"><span class="av av--m">M</span><span><b>Mamá</b><small data-k="topicname"></small></span></div>
+              <div class="thread cx-scroll" data-k="thread" tabindex="0" aria-label="Plática de ejemplo" data-es-aria-label="Plática de ejemplo" data-en-aria-label="Sample conversation"></div>
+              <div class="pinned"><small><span data-l="es">Queda en la app</span><span data-l="en">Saved in the app</span></small><p data-k="note"></p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AVISOS ============ -->
+  <section class="sec" id="alertas" aria-labelledby="alertas-h">
+    <span class="stop t-ama" aria-hidden="true"><svg><use href="#p-bell"/></svg></span>
+    <div class="sec__in split split--flip">
+      <div class="split__copy">
+        <h2 id="alertas-h"><span data-l="es">Si no contestan, te avisa</span><span data-l="en">If they don't answer, you'll know</span></h2>
+        <p class="lead"><span data-l="es">Apapachia vuelve a llamar. Si siguen sin contestar, les escribe por WhatsApp y te avisa en la app a ti y a quien elijas: un hermano, una vecina.</span><span data-l="en">Apapachia calls again. If there's still no answer, it messages them on WhatsApp and alerts you in the app, plus anyone you choose: a sibling, a neighbor.</span></p>
+        <ul class="facts">
+          <li><span data-l="es">Tú decides a quién avisar y en qué orden.</span><span data-l="en">You decide who gets alerted, and in what order.</span></li>
+          <li><span data-l="es">A la familia nunca le llega nada por WhatsApp: todo está en la app.</span><span data-l="en">Family alerts never go by WhatsApp: everything is in the app.</span></li>
+          <li><span data-l="es">No es un servicio de emergencias. En una emergencia, llama al 911.</span><span data-l="en">It is not an emergency service. In an emergency, call 911.</span></li>
+        </ul>
+      </div>
+      <div class="split__stage">
+        <p class="whose"><span data-l="es">Tu teléfono</span><span data-l="en">Your phone</span></p>
+        <div class="iphone iphone--lock" data-cx-alert role="group" aria-label="Ejemplo: Mamá no contesta y Apapachia avisa a la familia" data-es-aria-label="Ejemplo: Mamá no contesta y Apapachia avisa a la familia" data-en-aria-label="Example: Mom doesn't answer and Apapachia alerts the family">
+          <div class="scr">
+            <span class="island" aria-hidden="true"></span>
+            <div class="sbar" aria-hidden="true"><span></span><svg><use href="#sb"/></svg></div>
+            <p class="lock__d"><span data-l="es">jueves 3 de diciembre</span><span data-l="en">Thursday, December 3</span></p>
+            <p class="lock__t">9:34</p>
+            <ol class="stack">
+              <li data-step><svg class="notif__ic" aria-hidden="true"><use href="#logo"/></svg><span><b><span data-l="es">Mamá no contestó</span><span data-l="en">Mom didn't answer</span></b><span data-l="es">Le volvemos a llamar a las 9:20.</span><span data-l="en">We'll call her again at 9:20.</span></span><small>9:00</small></li>
+              <li data-step><svg class="notif__ic" aria-hidden="true"><use href="#logo"/></svg><span><b><span data-l="es">Tampoco contestó a las 9:20</span><span data-l="en">No answer at 9:20 either</span></b><span data-l="es">Le escribimos por WhatsApp: “Doña Rosa, ¿todo bien?”</span><span data-l="en">We sent her a WhatsApp: “Doña Rosa, is everything ok?”</span></span><small>9:20</small></li>
+              <li data-step class="is-warn"><svg class="notif__ic" aria-hidden="true"><use href="#logo"/></svg><span><b><span data-l="es">Aviso para ti y tu hermano</span><span data-l="en">Alert for you and your brother</span></b><span data-l="es">Mamá no ha contestado. Si puedes, márcale tú.</span><span data-l="en">Mom hasn't answered yet. If you can, give her a call.</span></span><small>9:21</small></li>
+              <li data-step class="is-ok"><svg class="notif__ic" aria-hidden="true"><use href="#logo"/></svg><span><b><span data-l="es">Mamá contestó</span><span data-l="en">Mom answered</span></b><span>“Ay, mija, andaba en el mercado. Todo bien.”<span data-l="en"> (I was at the market. All good.)</span></span></span><small>9:34</small></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PREGUNTAS ============ -->
+  <section class="sec" id="preguntas" aria-labelledby="preguntas-h">
+    <span class="stop t-azu" aria-hidden="true"><svg><use href="#p-ask"/></svg></span>
+    <div class="sec__in faqwrap">
+      <h2 id="preguntas-h"><span data-l="es">Preguntas</span><span data-l="en">Questions</span></h2>
+      <div class="faq">
+        <details open><summary><span data-l="es">¿Mis papás necesitan smartphone?</span><span data-l="en">Do my parents need a smartphone?</span></summary><p><span data-l="es">No. Apapachia hace una llamada normal a su teléfono, fijo o celular. Solo contestan. El WhatsApp es opcional para los recordatorios.</span><span data-l="en">No. Apapachia makes a regular call to their phone, landline or mobile. They just answer. WhatsApp is optional, for reminders.</span></p></details>
+        <details><summary><span data-l="es">¿Saben que hablan con una IA?</span><span data-l="en">Do they know they're talking to an AI?</span></summary><p><span data-l="es">Sí. Apapachia dice que es una inteligencia artificial al empezar cada llamada, y solo llama a quien aceptó recibirla.</span><span data-l="en">Yes. Apapachia says it's an artificial intelligence at the start of every call, and only calls people who agreed to it.</span></p></details>
+        <details><summary><span data-l="es">¿Sirve para mi papá o mis abuelos?</span><span data-l="en">Does it work for my dad or my grandparents?</span></summary><p><span data-l="es">Sí. Una familia puede tener a varias personas en la app, cada una con su hora y sus recordatorios.</span><span data-l="en">Yes. One family can add several people to the app, each with their own call time and reminders.</span></p></details>
+        <details><summary><span data-l="es">¿Qué pasa si no contestan?</span><span data-l="en">What if they don't answer?</span></summary><p><span data-l="es">Vuelve a llamar, les escribe por WhatsApp y, si siguen sin contestar, avisa en la app a las personas que elegiste.</span><span data-l="en">It calls again, sends them a WhatsApp and, if there's still no answer, alerts the people you chose in the app.</span></p></details>
+        <details><summary><span data-l="es">¿Cuánto cuesta?</span><span data-l="en">How much does it cost?</span></summary><p><span data-l="es">Definimos el precio durante el piloto. Las familias de la lista lo conocen primero.</span><span data-l="en">We'll set the price during the pilot. Families on the waitlist hear it first.</span></p></details>
+        <details><summary><span data-l="es">¿Puedo usarlo si vivo en Estados Unidos?</span><span data-l="en">Can I use it if I live in the US?</span></summary><p><span data-l="es">Sí. Usas la app desde donde vivas y Apapachia les llama a tus papás o abuelos en México.</span><span data-l="en">Yes. You use the app wherever you live, and Apapachia calls your parents or grandparents in Mexico.</span></p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LO QUE VIENE ============ -->
+  <section class="sec" id="viene" aria-labelledby="viene-h">
+    <span class="stop t-ink" aria-hidden="true"><svg><use href="#p-band"/></svg></span>
+    <div class="sec__in next">
+      <div>
+        <p class="next__tag"><span data-l="es">Lo que viene · en diseño</span><span data-l="en">What's next · in design</span></p>
+        <h2 id="viene-h"><span data-l="es">Apapachia también en la casa</span><span data-l="en">Apapachia at home, too</span></h2>
+        <p class="lead"><span data-l="es">Estamos diseñando una pulsera y una base para su casa. La pulsera tiene sensores que notan si se mueven durante el día. La base trae su propia señal de celular, sin wifi, y se conecta con sensores en la puerta o en los cuartos. Si algo en la rutina se ve distinto, Apapachia les llama para ver cómo están.</span><span data-l="en">We're designing a wristband and a base for their home. The band has sensors that notice whether they're moving during the day. The base has its own cellular signal, no wifi needed, and connects to sensors on the door or in the rooms. If something in the routine looks different, Apapachia calls to check on them.</span></p>
+        <p class="next__fine"><span data-l="es">Todavía no existen. Primero las probaremos en unas pocas casas de la lista. Están pensadas para la rutina del día, no para emergencias.</span><span data-l="en">They don't exist yet. We'll test them first in a few homes from the waitlist. They're meant for daily routine, not emergencies.</span></p>
+      </div>
+      <ol class="next__steps">
+        <li class="is-now"><span class="tile t-rosa" aria-hidden="true"><svg><use href="#p-phone"/></svg></span><span><b><span data-l="es">Hoy</span><span data-l="en">Now</span></b><span data-l="es">Llamada diaria, WhatsApp para ellos y la app para ti.</span><span data-l="en">Daily call, WhatsApp for them and the app for you.</span></span></li>
+        <li><span class="tile t-ink" aria-hidden="true"><svg><use href="#p-band"/></svg></span><span><b><span data-l="es">Después</span><span data-l="en">Next</span></b><span data-l="es">Pulsera y base en su casa, con sensores de movimiento, puerta y cuartos.</span><span data-l="en">A wristband and a base at home, with motion, door and room sensors.</span></span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ LISTA ============ -->
+  <section class="sec sec--end" id="lista" aria-labelledby="lista-h">
+    <span class="stop stop--end" aria-hidden="true"><svg><use href="#logo"/></svg></span>
+    <div class="sec__in signup">
+      <div>
+        <h2 id="lista-h"><span data-l="es">Únete al piloto</span><span data-l="en">Join the pilot</span></h2>
+        <p class="lead"><span data-l="es">Empezamos con pocas familias en México para afinar las llamadas. Te avisamos cuando haya lugar para la tuya.</span><span data-l="en">We're starting with a few families in Mexico to fine-tune the calls. We'll let you know when there's room for yours.</span></p>
+        <p class="muted"><span data-l="es">Puedes apuntarte desde México o desde Estados Unidos; las llamadas son a México.</span><span data-l="en">Sign up from Mexico or the US; the calls go to Mexico.</span></p>
+      </div>
+      <form class="form" id="form" data-endpoint="" novalidate>
+        <div class="field"><label for="f-name"><span data-l="es">Tu nombre</span><span data-l="en">Your name</span></label><input id="f-name" name="nombre" type="text" autocomplete="name" required><p class="err" hidden><span data-l="es">Escribe tu nombre.</span><span data-l="en">Please enter your name.</span></p></div>
+        <div class="field"><label for="f-email"><span data-l="es">Correo</span><span data-l="en">Email</span></label><input id="f-email" name="correo" type="email" autocomplete="email" inputmode="email" required><p class="err" hidden><span data-l="es">Escribe un correo con @, como nombre@ejemplo.com.</span><span data-l="en">Enter an email with @, like name@example.com.</span></p></div>
+        <div class="field"><label for="f-wa"><span data-l="es">WhatsApp (opcional)</span><span data-l="en">WhatsApp (optional)</span></label><input id="f-wa" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel"></div>
+        <div class="field"><label for="f-city"><span data-l="es">Ciudad de tu familiar</span><span data-l="en">Your relative's city</span></label><input id="f-city" name="ciudad" type="text" required><p class="err" hidden><span data-l="es">Escribe la ciudad donde vive.</span><span data-l="en">Enter the city where they live.</span></p></div>
+        <fieldset class="field"><legend><span data-l="es">¿Para quién es?</span><span data-l="en">Who is it for?</span></legend>
+          <div class="opts">
+            <label><input type="checkbox" name="para" value="mama"><span data-l="es">Mamá</span><span data-l="en">Mom</span></label>
+            <label><input type="checkbox" name="para" value="papa"><span data-l="es">Papá</span><span data-l="en">Dad</span></label>
+            <label><input type="checkbox" name="para" value="abuela"><span data-l="es">Abuela</span><span data-l="en">Grandma</span></label>
+            <label><input type="checkbox" name="para" value="abuelo"><span data-l="es">Abuelo</span><span data-l="en">Grandpa</span></label>
+            <label><input type="checkbox" name="para" value="otro"><span data-l="es">Otra persona</span><span data-l="en">Someone else</span></label>
+          </div>
+        </fieldset>
+        <div class="field"><div class="opts"><label><input type="checkbox" name="base" value="si"><span data-l="es">Me interesa probar la pulsera y la base</span><span data-l="en">I'd like to try the wristband and base</span></label></div></div>
+        <button class="btn btn--rosa btn--big" type="submit"><span data-l="es">Unirme a la lista</span><span data-l="en">Join the waitlist</span></button>
+        <p class="status" role="status" data-status></p>
+        <p class="muted small"><span data-l="es">Solo te escribimos sobre el piloto.</span><span data-l="en">We'll only write to you about the pilot.</span></p>
+      </form>
+    </div>
+  </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="foot__in">
+    <div class="foot__brand">
+      <a class="logo logo--inv" href="#top" aria-label="Apapachia"><svg class="logo__mark" aria-hidden="true"><use href="#logo"/></svg><span>apapachia</span></a>
+      <p><span data-l="es">Una llamada diaria con IA para adultos mayores en México, y una app para su familia.</span><span data-l="en">A daily AI call for older adults in Mexico, and an app for their family.</span></p>
+    </div>
+    <nav class="foot__links" aria-label="Pie" data-es-aria-label="Pie de página" data-en-aria-label="Footer">
+      <a href="#app"><span data-l="es">La app</span><span data-l="en">The app</span></a>
+      <a href="#como"><span data-l="es">Cómo funciona</span><span data-l="en">How it works</span></a>
+      <a href="#temas"><span data-l="es">Temas</span><span data-l="en">Topics</span></a>
+      <a href="#alertas"><span data-l="es">Avisos</span><span data-l="en">Alerts</span></a>
+      <a href="#preguntas"><span data-l="es">Preguntas</span><span data-l="en">FAQ</span></a>
+      <a href="mailto:hola@apapachia.com">hola@apapachia.com</a>
+    </nav>
+    <p class="foot__legal">© 2026 Apapachia · <span data-l="es">No es un servicio de emergencias.</span><span data-l="en">Not an emergency service.</span></p>
+  </div>
+</footer>
+</body>
+</html>

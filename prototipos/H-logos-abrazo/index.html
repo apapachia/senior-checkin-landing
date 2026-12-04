@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apapachia · logos, segunda ronda</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: "Rubik"; font-weight: 300 900; font-display: swap; src: url("../../assets/fonts/rubik-latin.woff2") format("woff2"); }
+:root { --ink:#16181d; --rosa:#d81f6a; --rosa-50:#fde8f0; --mut:#575c69; --line:#e4e6eb; --soft:#f4f5f7; }
+* { box-sizing: border-box; margin: 0; }
+body { font-family: "Rubik", system-ui, sans-serif; color: var(--ink); background: #fff; line-height: 1.5; padding: 56px max(24px, calc((100% - 1180px) / 2)) 96px; }
+h1 { font-size: clamp(34px, 4vw, 52px); font-weight: 600; letter-spacing: -.035em; line-height: 1.05; }
+.intro { color: var(--mut); font-size: 18px; max-width: 64ch; margin-top: 14px; }
+.intro b { color: var(--ink); font-weight: 600; }
+h3 { font-size: 15px; font-weight: 600; color: var(--mut); text-transform: uppercase; letter-spacing: .06em; margin-top: 52px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; margin-top: 18px; }
+.opt { border: 1.5px solid var(--line); border-radius: 24px; padding: 24px; display: grid; gap: 20px; align-content: start; }
+.opt.is-ref { background: var(--soft); border-color: transparent; }
+.opt h2 { font-size: 21px; font-weight: 600; letter-spacing: -.02em; display: flex; gap: 10px; align-items: baseline; }
+.opt h2 small { font-size: 13px; font-weight: 600; color: var(--rosa); background: var(--rosa-50); padding: 2px 9px; border-radius: 99px; }
+.opt p { color: var(--mut); font-size: 15px; }
+.opt p b { color: var(--ink); font-weight: 600; }
+.row { display: flex; gap: 14px; align-items: center; }
+.big { width: 112px; height: 112px; }
+.on { border-radius: 18px; padding: 16px; display: grid; place-items: center; }
+.on--ink { background: var(--ink); } .on--soft { background: var(--soft); }
+.is-ref .on--soft { background: #fff; }
+.on svg { width: 48px; height: 48px; }
+.fav { display: flex; gap: 8px; align-items: center; color: var(--mut); font-size: 13px; }
+.fav svg { width: 16px; height: 16px; } .fav svg + svg { width: 32px; height: 32px; }
+.lockup { display: flex; gap: 12px; align-items: center; padding: 16px 18px; border-radius: 16px; background: var(--soft); }
+.is-ref .lockup { background: #fff; }
+.lockup svg { width: 40px; height: 40px; }
+.lockup span { font-size: 28px; font-weight: 600; letter-spacing: -.04em; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- referencias de la ronda anterior -->
+  <symbol id="r1" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#d81f6a"/><circle cx="19" cy="15" r="6" fill="#fff"/><circle cx="31" cy="21.5" r="4.6" fill="#fff"/><path d="M10 29c3.5 9 18 12.5 27.5 3.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></symbol>
+  <symbol id="r6" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#d81f6a"/><path d="M9.5 21.5 24 10l14.5 11.5" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="25" r="4.4" fill="#fff"/><circle cx="29.5" cy="27.5" r="3.5" fill="#fff"/><path d="M13 33c3 5.8 15 7.6 22.5 1.8" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/></symbol>
+
+  <!-- 7 · Abrazo que envuelve: el brazo rodea a la cabeza chica casi por completo -->
+  <symbol id="m7" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#d81f6a"/><circle cx="16.5" cy="15.5" r="6.2" fill="#fff"/><circle cx="28" cy="27.5" r="4.8" fill="#fff"/><path d="M14.6 26.4A11.5 11.5 0 1 0 22.4 17.2" fill="none" stroke="#fff" stroke-width="4.8" stroke-linecap="round"/></symbol>
+
+  <!-- 8 · Cabeza con cabeza: dos perfiles que se recargan uno en el otro -->
+  <symbol id="m8" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#d81f6a"/><circle cx="18" cy="16" r="6.4" fill="#fff"/><circle cx="29.6" cy="18.6" r="5" fill="#fff" stroke="#d81f6a" stroke-width="2.2"/><path d="M7.5 39c0-8 4.6-13.6 10.5-13.6 4 0 7 2.2 8.8 5.6" fill="none" stroke="#fff" stroke-width="4.8" stroke-linecap="round"/><path d="M22.5 39c0-6.4 3.2-10.8 7.1-10.8S36.7 32.6 36.7 39" fill="#fff"/><path d="M14 33.5c5 3.2 13.5 3.6 23.5-2.6" fill="none" stroke="#d81f6a" stroke-width="7.5" stroke-linecap="round"/><path d="M14 33.5c5 3.2 13.5 3.6 23.5-2.6" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/></symbol>
+
+  <!-- 9 · Dos que hacen un corazón -->
+  <symbol id="m9" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#d81f6a"/><path d="M13.2 18.5C8.5 25 13.5 32.5 24 38.5 34.5 32.5 39.5 25 34.8 18.5" fill="none" stroke="#fff" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17.2" cy="14.2" r="5.6" fill="#fff"/><circle cx="30.8" cy="14.2" r="5.6" fill="#fff"/><path d="M19 26.5c3.4 2.4 6.6 2.4 10 0" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/></symbol>
+
+  <!-- 10 · Casa que abraza: las paredes de la casa son los brazos -->
+  <symbol id="m10" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#d81f6a"/><path d="M11 30V21.5L24 11l13 10.5V29c0 5.2-4.6 9-11 9H20" fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20.5" cy="25" r="4.4" fill="#fff"/><circle cx="29" cy="28" r="3.4" fill="#fff"/></symbol>
+
+  <!-- 11 · Cobijo: un brazo hecho techo sobre la cabeza chica -->
+  <symbol id="m11" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#d81f6a"/><path d="M14 23.5 24 12l10 11.5" fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="28" r="4.6" fill="#fff"/><circle cx="31" cy="28" r="4.6" fill="#fff"/><path d="M9.5 39c0-4 3.4-6.6 7.5-6.6s7.5 2.6 7.5 6.6M23.5 39c0-4 3.4-6.6 7.5-6.6s7.5 2.6 7.5 6.6" fill="#fff"/></symbol>
+
+  <!-- 12 · Casa con ventana encendida: alguien está en casa y alguien está al pendiente -->
+  <symbol id="m12" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#d81f6a"/><path d="M9.5 22 24 10.5 38.5 22" fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 21v14.5a2.5 2.5 0 0 0 2.5 2.5h15a2.5 2.5 0 0 0 2.5-2.5V21" fill="#fff"/><path d="M24 34.6c-4-2.7-6.3-4.9-6.3-7.4a3.3 3.3 0 0 1 6.3-1.4 3.3 3.3 0 0 1 6.3 1.4c0 2.5-2.3 4.7-6.3 7.4z" fill="#d81f6a"/></symbol>
+
+  <!-- 13 · Abrazo en "a": el abrazo dibuja la inicial -->
+  <symbol id="m13" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#d81f6a"/><path d="M29.5 27.5a9 9 0 1 0-2.6 6.4" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M29.5 24v11.5c0 2.2 1.3 3.5 3.5 3.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="29.5" cy="13.5" r="5" fill="#fff"/></symbol>
+</svg>
+
+<h1>Logos, segunda ronda: abrazo y casa</h1>
+<p class="intro">Todas salen de lo que te gustó: <b>el abrazo</b> y <b>la casa</b>. La idea de marca que buscan transmitir es <b>apapachar</b>: abrazar con cariño y cuidar. No “cuidamos adultos mayores”. Arriba, para comparar, están las dos de la ronda pasada.</p>
+
+<h3>Ronda pasada</h3>
+<div class="grid" id="ref"></div>
+<h3>Variantes del abrazo</h3>
+<div class="grid" id="hug"></div>
+<h3>Variantes de la casa</h3>
+<div class="grid" id="home"></div>
+
+<template id="tpl">
+  <article class="opt">
+    <h2></h2>
+    <div class="row">
+      <svg class="big"><use/></svg>
+      <div class="on on--ink"><svg><use/></svg></div>
+      <div class="on on--soft"><svg><use/></svg></div>
+    </div>
+    <div class="fav"><svg><use/></svg><svg><use/></svg><span>favicon</span></div>
+    <div class="lockup"><svg><use/></svg><span>apapachia</span></div>
+    <p></p>
+  </article>
+</template>
+
+<script>
+const GROUPS = {
+  ref: [
+    ['r1', '1 · Abrazo', 'Dos cabezas y un brazo. Cálido, pero en chico se lee como carita sonriente.', 1],
+    ['r6', '6 · Casa', 'El abrazo bajo un techo. Le falta algo: el techo y el abrazo están separados, no cuentan una sola idea.', 1],
+  ],
+  hug: [
+    ['m7', '7 · Abrazo que envuelve', 'El brazo rodea casi por completo a la cabeza chica. <b>Mensaje: aquí estás protegido.</b> Ya no parece carita.'],
+    ['m8', '8 · Cabeza con cabeza', 'Dos personas recargadas una en la otra, con el brazo por encima del hombro. <b>Mensaje: no estás solo.</b> Es la más humana; tiene más detalle.'],
+    ['m9', '9 · Corazón de brazos', 'Las dos cabezas son las curvas de arriba del corazón y los brazos lo cierran abajo, abrazando. <b>Mensaje: el cariño es de los dos lados.</b>'],
+    ['m13', '13 · Abrazo en “a”', 'El palo de la “a” es una persona y la curva es su brazo, abierto para abrazar. <b>Mensaje: el nombre es el abrazo.</b> La más fácil de registrar.'],
+  ],
+  home: [
+    ['m10', '10 · Casa que abraza', 'Las paredes de la casa bajan y se cierran como un brazo alrededor de los dos. <b>Mensaje: el apapacho llega hasta su casa.</b> Es la 6 con una sola idea.'],
+    ['m11', '11 · Los dos hacen casa', 'Dos personas lado a lado y un techo sobre ellas. <b>Mensaje: la familia es la casa, aunque viva lejos.</b> Sobria y seria.'],
+    ['m12', '12 · Casa con corazón', 'Una casa con un corazón adentro. <b>Mensaje: alguien está al pendiente de los que están en casa.</b> Directa, pero menos original.'],
+  ],
+};
+const tpl = document.getElementById('tpl');
+for (const [gid, opts] of Object.entries(GROUPS)) {
+  const grid = document.getElementById(gid);
+  for (const [id, name, note, ref] of opts) {
+    const n = tpl.content.cloneNode(true);
+    n.querySelectorAll('use').forEach((u) => u.setAttribute('href', '#' + id));
+    n.querySelector('h2').textContent = name;
+    n.querySelector('p').innerHTML = note;
+    if (ref) n.querySelector('.opt').classList.add('is-ref');
+    grid.append(n);
+  }
+}
+</script>
+</body>
+</html>

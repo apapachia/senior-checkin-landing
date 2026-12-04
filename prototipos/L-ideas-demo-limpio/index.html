@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apapachia · ideas de app más limpias (línea del día + bienestar)</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: "Rubik"; font-weight: 300 900; font-display: swap; src: url("../../assets/fonts/rubik-latin.woff2") format("woff2"); }
+@font-face { font-family: "Rubik"; font-weight: 300 900; font-display: swap; src: url("../../assets/fonts/rubik-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+1E00-1EFF; }
+:root { --ink:#16181d; --rosa:#d81f6a; --rosa-d:#a80f4e; --mut:#6b7080; --line:#e9eaee; --soft:#f5f5f7;
+  --nar:#e8731a; --ver:#1d8f53; --azu:#2457b5; --ama:#f2bf2a;
+  --p-rosa:#fde3ee; --p-nar:#fde9d9; --p-ver:#def3e7; --p-azu:#e2eafb; --p-ama:#fff1c7; }
+* { box-sizing: border-box; margin: 0; }
+body { font-family: "Rubik", system-ui, sans-serif; color: var(--ink); background: #fff; line-height: 1.5; padding: 56px max(24px, calc((100% - 1240px) / 2)) 96px; }
+h1 { font-size: clamp(34px, 4vw, 52px); font-weight: 600; letter-spacing: -.035em; line-height: 1.05; max-width: 22ch; }
+.intro { color: #575c69; font-size: 18px; max-width: 68ch; margin-top: 16px; }
+.intro b { color: var(--ink); font-weight: 600; }
+.learn { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 28px; }
+.learn div { padding: 16px 18px; border-radius: 18px; background: var(--soft); font-size: 15px; color: #575c69; }
+.learn b { display: block; color: var(--ink); font-size: 16px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 48px; }
+.dir { border: 1.5px solid var(--line); border-radius: 28px; padding: 28px; display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 28px; align-items: start; }
+.dir h2 { font-size: 26px; font-weight: 600; letter-spacing: -.03em; line-height: 1.1; }
+.dir h2 small { display: block; font-size: 14px; font-weight: 600; color: var(--rosa); letter-spacing: 0; margin-bottom: 6px; }
+.dir .feel { margin-top: 10px; font-size: 15px; color: #575c69; }
+.dir h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: #575c69; margin-top: 20px; }
+.dir ul { list-style: none; padding: 0; display: grid; gap: 6px; margin-top: 8px; font-size: 15px; line-height: 1.4; }
+.dir li { padding-left: 18px; position: relative; }
+.dir li::before { position: absolute; left: 0; font-weight: 700; }
+.dir li.p::before { content: "+"; color: #156b3e; } .dir li.m::before { content: "–"; color: #b3261e; } .dir li.i::before { content: "·"; color: var(--rosa); }
+.rec { margin-top: 48px; padding: 28px 32px; border-radius: 24px; background: var(--soft); max-width: 900px; }
+.rec h2 { font-size: 24px; letter-spacing: -.02em; } .rec p { margin-top: 10px; color: #575c69; } .rec b { color: var(--ink); }
+@media (max-width: 1180px) { .grid { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .dir { grid-template-columns: 1fr; justify-items: center; } }
+
+/* ---------- teléfono ---------- */
+.ph { width: 300px; height: 636px; padding: 10px; border-radius: 52px; background: #0e0f13; box-shadow: inset 0 0 0 1.5px #3a3d46, 0 30px 60px -30px rgb(22 24 29 / .55); }
+.s { position: relative; height: 100%; border-radius: 42px; overflow: hidden; display: flex; flex-direction: column; font-size: 13.5px; line-height: 1.4; background: #fff; }
+.isl { position: absolute; z-index: 9; top: 10px; left: 50%; translate: -50% 0; width: 92px; height: 27px; border-radius: 20px; background: #0e0f13; }
+.sb { flex: none; height: 44px; display: flex; justify-content: space-between; align-items: center; padding: 12px 26px 0 30px; font-size: 13px; font-weight: 600; }
+.sb i { width: 40px; height: 9px; border-radius: 2px; background: currentColor; opacity: .5; }
+.bd { flex: 1; min-height: 0; overflow: hidden; padding: 4px 16px 0; display: flex; flex-direction: column; gap: 12px; }
+.t { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; flex: none; }
+.t svg { width: 17px; height: 17px; }
+.c-rosa { color: var(--rosa); } .c-nar { color: var(--nar); } .c-ver { color: var(--ver); } .c-azu { color: var(--azu); }
+.bg-rosa { background: var(--p-rosa); } .bg-nar { background: var(--p-nar); } .bg-ver { background: var(--p-ver); } .bg-azu { background: var(--p-azu); } .bg-ama { background: var(--p-ama); }
+.nav { flex: none; margin: 8px 14px 18px; padding: 6px; border-radius: 26px; display: flex; justify-content: space-between; align-items: center; }
+.nav span { width: 44px; height: 40px; border-radius: 18px; display: grid; place-items: center; }
+.nav span svg { width: 20px; height: 20px; }
+.nav .on { width: auto; padding: 0 14px; display: flex; gap: 6px; font-size: 12px; font-weight: 600; }
+.hi { display: flex; justify-content: space-between; align-items: center; }
+.hi small { display: block; font-size: 12px; color: var(--mut); }
+.hi b { font-size: 22px; font-weight: 600; letter-spacing: -.03em; line-height: 1.1; }
+.who { display: flex; gap: 6px; }
+.who span { font-size: 12px; font-weight: 500; padding: 7px 12px; border-radius: 99px; background: var(--soft); color: var(--mut); }
+.who .on { background: var(--ink); color: #fff; }
+.face { flex: none; display: block; }
+.play { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+.play::after { content: ""; border-left: 8px solid currentColor; border-top: 5px solid transparent; border-bottom: 5px solid transparent; margin-left: 2px; }
+.bell { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--soft); }
+.bell svg { width: 18px; height: 18px; }
+em.ok { font-style: normal; color: #156b3e; font-weight: 600; }
+
+/* 1 · Línea limpia */
+.a .mood { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 26px; background: var(--p-rosa); }
+.a .mood b { display: block; font-size: 19px; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; }
+.a .mood small { font-size: 12px; color: var(--rosa-d); }
+.a .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.a .stats div { padding: 9px 10px; border-radius: 16px; background: var(--soft); }
+.a .stats b { display: block; font-size: 15px; font-weight: 600; }
+.a .stats small { font-size: 10.5px; color: var(--mut); }
+.a h4 { font-size: 15px; font-weight: 600; display: flex; justify-content: space-between; }
+.a h4 small { font-size: 12px; color: var(--mut); font-weight: 400; }
+.a .day { position: relative; display: grid; gap: 2px; }
+.a .day::before { content: ""; position: absolute; left: 51px; top: 14px; bottom: 14px; width: 2px; background: var(--rosa); border-radius: 2px; }
+.a .row { display: grid; grid-template-columns: 38px 14px 1fr; gap: 6px; align-items: start; padding: 5px 0; }
+.a .row time { font-size: 11.5px; color: var(--mut); padding-top: 2px; font-variant-numeric: tabular-nums; }
+.a .row .dot { width: 12px; height: 12px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 3px var(--rosa); margin-top: 3px; position: relative; z-index: 1; }
+.a .row .dot.done { background: var(--rosa); }
+.a .row b { display: block; font-size: 13.5px; font-weight: 600; }
+.a .row small { font-size: 11.5px; color: var(--mut); }
+.a .row .card { padding: 10px 12px; border-radius: 18px; background: var(--ink); color: #fff; }
+.a .row .card small { color: #b9bcc6; }
+.a .row .card q { display: block; quotes: none; margin-top: 6px; font-size: 12.5px; color: #ffd3e3; }
+.a .row .card .lis { display: flex; gap: 8px; align-items: center; margin-top: 8px; font-size: 11.5px; font-weight: 600; }
+.a .nav { background: var(--ink); color: #9ca0ab; }
+.a .nav .on { background: #fff; color: var(--ink); }
+
+/* 2 · Bento + línea horizontal */
+.b .bento { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.b .k { border-radius: 22px; padding: 12px; display: grid; gap: 4px; align-content: space-between; min-height: 112px; }
+.b .k small { font-size: 11.5px; font-weight: 500; opacity: .75; }
+.b .k b { font-size: 19px; font-weight: 600; letter-spacing: -.025em; line-height: 1.1; }
+.b .k.dark { background: var(--ink); color: #fff; }
+.b .k.dark .row2 { display: flex; justify-content: space-between; align-items: center; }
+.b .k.dark .chip { font-size: 10.5px; padding: 4px 8px; border-radius: 99px; background: #2e3038; }
+.b .k.dark .play { background: var(--rosa); color: #fff; }
+.b .k.big { grid-column: 1 / -1; min-height: 0; grid-template-columns: auto 1fr; align-items: center; gap: 12px; }
+.b .k.big b { font-size: 17px; }
+.b .k.big > span { display: grid; gap: 2px; }
+.b .hline { position: relative; display: flex; justify-content: space-between; padding: 0 4px; }
+.b .hline::before { content: ""; position: absolute; left: 18px; right: 18px; top: 15px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--rosa) 0 55%, #e9eaee 55%); }
+.b .hline div { position: relative; display: grid; justify-items: center; gap: 4px; font-size: 10.5px; color: var(--mut); width: 52px; text-align: center; line-height: 1.2; }
+.b .hline .t { width: 32px; height: 32px; border-radius: 50%; box-shadow: 0 0 0 3px #fff; }
+.b .hline .now .t { background: var(--rosa); color: #fff; box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--p-rosa); }
+.b .hline .now { color: var(--ink); font-weight: 600; }
+.b .msg { padding: 12px 14px; border-radius: 22px; background: var(--soft); font-size: 13px; }
+.b .msg small { display: block; font-size: 11px; color: var(--mut); }
+.b .msg p { font-size: 14px; font-weight: 500; margin-top: 2px; }
+.b .nav { background: #fff; box-shadow: 0 8px 24px -10px rgb(22 24 29 / .25), 0 0 0 1px var(--line); color: #9ca0ab; }
+.b .nav .on { background: var(--p-rosa); color: var(--rosa-d); }
+
+/* 3 · Modo noche */
+.c { background: #121317; color: #fff; }
+.c .hi small { color: #8e93a0; }
+.c .bell { background: #23252c; color: #fff; }
+.c .who span { background: #23252c; color: #b9bcc6; }
+.c .who .on { background: #ffc2d9; color: #4a0a26; }
+.c .moodc { border-radius: 28px; background: #ffc2d9; color: #2a0716; padding: 16px; display: grid; justify-items: center; gap: 6px; text-align: center; }
+.c .moodc b { font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
+.c .moodc small { font-size: 12px; opacity: .75; }
+.c .pills { display: flex; gap: 6px; justify-content: center; }
+.c .pills span { font-size: 11px; padding: 5px 10px; border-radius: 99px; background: rgb(42 7 22 / .08); }
+.c .pills .on { background: #2a0716; color: #ffc2d9; }
+.c .tl { position: relative; display: grid; gap: 8px; }
+.c .tl::before { content: ""; position: absolute; left: 15px; top: 10px; bottom: 10px; width: 2px; background: #ff7fb0; opacity: .6; }
+.c .tl div { position: relative; display: grid; grid-template-columns: 32px 1fr auto; gap: 10px; align-items: center; padding: 8px 10px 8px 0; }
+.c .tl .t { border-radius: 50%; color: #121317; }
+.c .tl b { display: block; font-size: 13px; font-weight: 500; } .c .tl small { font-size: 11px; color: #8e93a0; }
+.c .tl .tm { font-size: 11px; color: #8e93a0; }
+.c .tl .hl { background: #1e2026; border-radius: 18px; padding-left: 0; }
+.c .nav { background: #23252c; color: #8e93a0; }
+.c .nav .on { background: #fff; color: #121317; }
+
+/* 4 · Tarjetas en la línea */
+.d { background: #f7f7f9; }
+.d .sum { display: flex; gap: 6px; }
+.d .sum span { flex: 1; display: grid; justify-items: center; gap: 2px; padding: 9px 4px; border-radius: 16px; background: #fff; font-size: 10.5px; color: var(--mut); text-align: center; }
+.d .sum b { font-size: 14px; color: var(--ink); font-weight: 600; }
+.d .stack { position: relative; display: grid; gap: 8px; padding-left: 16px; }
+.d .stack::before { content: ""; position: absolute; left: 4px; top: 16px; bottom: 16px; width: 3px; border-radius: 2px; background: var(--rosa); }
+.d .cd { position: relative; border-radius: 22px; padding: 12px 13px; display: grid; gap: 3px; }
+.d .cd::before { content: ""; position: absolute; left: -17px; top: 16px; width: 11px; height: 11px; border-radius: 50%; background: var(--rosa); box-shadow: 0 0 0 3px #f7f7f9; }
+.d .cd .top { display: flex; justify-content: space-between; align-items: center; }
+.d .cd .top small { font-size: 11px; font-weight: 600; color: var(--mut); }
+.d .cd b { font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+.d .cd small.s2 { font-size: 11.5px; color: var(--mut); }
+.d .cd.call { background: #fff; box-shadow: 0 10px 24px -16px rgb(22 24 29 / .3); }
+.d .cd .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+.d .cd .tags span { font-size: 10.5px; font-weight: 600; padding: 4px 8px; border-radius: 99px; }
+.d .cd q { quotes: none; font-size: 13px; font-weight: 500; margin-top: 4px; padding: 8px 10px; border-radius: 14px; background: var(--p-rosa); color: var(--rosa-d); }
+.d .nav { background: #fff; box-shadow: 0 8px 24px -12px rgb(22 24 29 / .25); color: #9ca0ab; }
+.d .nav .on { background: var(--ink); color: #fff; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="pill" viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="8" rx="4" fill="currentColor"/><rect x="12" y="8" width="9.5" height="8" rx="4" fill="#fff" opacity=".45"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M6.5 3h3.6l1.8 4.6-2.7 1.8a11 11 0 0 0 5.4 5.4l1.8-2.7L21 13.9v3.6A2.6 2.6 0 0 1 18.4 20 16.4 16.4 0 0 1 4 5.6 2.6 2.6 0 0 1 6.5 3z" fill="currentColor"/></symbol>
+  <symbol id="plant" viewBox="0 0 24 24"><path d="M12 21.5V11" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M12 12C12 7.2 8.6 4.3 4 4.3c0 4.8 3.3 7.7 8 7.7zm0 2c0-4 2.8-6.6 7.5-6.6 0 4-2.8 6.6-7.5 6.6z" fill="currentColor"/></symbol>
+  <symbol id="drop" viewBox="0 0 24 24"><path d="M12 2.5c4 4.8 6.5 8.5 6.5 12a6.5 6.5 0 0 1-13 0c0-3.5 2.5-7.2 6.5-12z" fill="currentColor"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M12 3.5c5 0 9 3.4 9 7.6s-4 7.6-9 7.6c-.9 0-1.8-.1-2.6-.3L4.5 20.5l1.3-4.1C4.1 15 3 13.1 3 11.1 3 6.9 7 3.5 12 3.5z" fill="currentColor"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7v8.5a1.5 1.5 0 0 1-1.5 1.5h-4v-6h-6v6H5a1.5 1.5 0 0 1-1.5-1.5z" fill="currentColor"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M8 6.5h12M8 12h12M8 17.5h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="4" cy="6.5" r="1.5" fill="currentColor"/><circle cx="4" cy="12" r="1.5" fill="currentColor"/><circle cx="4" cy="17.5" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 1 6 6v4.5l1.8 2.7a.8.8 0 0 1-.7 1.3H4.9a.8.8 0 0 1-.7-1.3L6 13.5V9a6 6 0 0 1 6-6zm-2.6 16h5.2a2.6 2.6 0 0 1-5.2 0z" fill="currentColor"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20.5C6 16.6 3 13.3 3 9.6A4.6 4.6 0 0 1 12 7.4a4.6 4.6 0 0 1 9 2.2c0 3.7-3 7-9 10.9z" fill="currentColor"/></symbol>
+  <!-- carita de ánimo: la misma cara del logo, dibujada a línea -->
+  <symbol id="mood" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="currentColor"/><circle cx="25" cy="25" r="4" fill="#16181d"/><circle cx="40" cy="28" r="3.2" fill="#16181d"/><path d="M17 36c4 11 22 14 31 4" fill="none" stroke="#16181d" stroke-width="3.4" stroke-linecap="round"/></symbol>
+</svg>
+
+<h1>Ideas de app más limpias: línea del día y bienestar</h1>
+<p class="intro">Las cuatro tienen <b>la línea del día como idea central</b> y le suman <b>tarjetas de bienestar</b>, con el estilo de las referencias que mandaste. Muestran lo mismo: el día de Mamá, la llamada de las 9:00, cómo está, sus medicinas y su mensaje para la familia.</p>
+
+<div class="learn">
+  <div><b>Mucho aire</b>Pocas cosas por pantalla, letra grande y espacio entre bloques.</div>
+  <div><b>Bloques de color suave</b>Colores pastel en tarjetas grandes y redondas, sin bordes ni sombras pesadas.</div>
+  <div><b>Un acento oscuro</b>Una tarjeta o barra negra para lo más importante, como en las referencias.</div>
+  <div><b>Una carita de ánimo</b>Como la carita de las referencias, pero es la misma cara del logo de Apapachia.</div>
+</div>
+
+<div class="grid">
+
+  <!-- 1 -->
+  <article class="dir">
+    <div class="ph"><div class="s a">
+      <span class="isl"></span><div class="sb"><span>9:41</span><i></i></div>
+      <div class="bd">
+        <div class="hi"><span><small>Jueves 3 de diciembre</small><b>Hoy con Mamá</b></span><span class="bell"><svg><use href="#bell"/></svg></span></div>
+        <div class="mood"><svg class="face c-rosa" width="56" height="56"><use href="#mood"/></svg><span><small>Cómo está hoy</small><b>Contenta y tranquila</b></span></div>
+        <div class="stats"><div><b>1/1</b><small>Medicinas</small></div><div><b>6 min</b><small>Llamada</small></div><div><b>Jue 11</b><small>Cita</small></div></div>
+        <h4>Su día <small>3 de 4</small></h4>
+        <div class="day">
+          <div class="row"><time>8:30</time><span class="dot done"></span><span><b>Pastilla de la presión</b><small>WhatsApp · <em class="ok">confirmó</em></small></span></div>
+          <div class="row"><time>9:00</time><span class="dot done"></span><div class="card"><b>Llamada de la mañana</b><small>6 min · medicinas, la novela, la cita</small><q>“Diles que los quiero mucho, y que el domingo hay tamales.”</q><span class="lis"><span class="play" style="background:var(--rosa);color:#fff"></span>Escuchar la plática</span></div></div>
+          <div class="row"><time>18:30</time><span class="dot"></span><span><b>Regar sus plantas</b><small>WhatsApp · pendiente</small></span></div>
+        </div>
+      </div>
+      <div class="nav"><span class="on"><svg><use href="#home"/></svg>Hoy</span><span><svg><use href="#chat"/></svg></span><span><svg><use href="#list"/></svg></span><span><svg><use href="#phone"/></svg></span></div>
+    </div></div>
+    <div>
+      <h2><small>Idea 1</small>Línea limpia</h2>
+      <p class="feel">Arriba, cómo está Mamá. Abajo, su día en una línea fina con horas.</p>
+      <h3>Cómo se organiza</h3>
+      <ul><li class="i">Tarjeta rosa con la carita y “Contenta y tranquila”.</li><li class="i">Tres números rápidos: medicinas, llamada, cita.</li><li class="i">La línea del día con la hora a la izquierda; la llamada resalta en negro.</li><li class="i">Barra de abajo negra, como en las referencias.</li></ul>
+      <h3>Pros y contras</h3>
+      <ul><li class="p">La más fácil de leer: de arriba abajo, sin saltos.</li><li class="p">Muy cercana a la línea del día que ya tenemos.</li><li class="m">Menos “wow” que las otras.</li></ul>
+    </div>
+  </article>
+
+  <!-- 2 -->
+  <article class="dir">
+    <div class="ph"><div class="s b">
+      <span class="isl"></span><div class="sb"><span>9:41</span><i></i></div>
+      <div class="bd">
+        <div class="hi"><span><small>Buenos días</small><b>Hoy con Mamá</b></span><span class="bell"><svg><use href="#bell"/></svg></span></div>
+        <div class="hline">
+          <div><span class="t bg-nar c-nar"><svg><use href="#pill"/></svg></span>8:30</div>
+          <div class="now"><span class="t"><svg><use href="#phone"/></svg></span>9:00</div>
+          <div><span class="t bg-azu c-azu"><svg><use href="#drop"/></svg></span>11:00</div>
+          <div><span class="t bg-ver c-ver"><svg><use href="#plant"/></svg></span>18:30</div>
+        </div>
+        <div class="bento">
+          <div class="k big bg-rosa"><svg class="face c-rosa" width="52" height="52" style="color:#fff"><use href="#mood"/></svg><span><small>Ánimo de hoy</small><b>Contenta y tranquila</b></span></div>
+          <div class="k dark"><small>Llamada · 9:00</small><b>6 min de plática</b><span class="row2"><span class="chip">la novela</span><span class="play"></span></span></div>
+          <div class="k bg-nar"><small>Medicinas</small><b>Tomó su pastilla</b><small>8:30 · confirmó</small></div>
+          <div class="k bg-ama" style="grid-column:1/-1;min-height:0"><small>Próxima cita</small><b>Cardiólogo · jueves 11:00</b></div>
+        </div>
+        <div class="msg"><small>Mensaje de Mamá</small><p>“Diles que los quiero mucho, y que el domingo hay tamales.”</p></div>
+      </div>
+      <div class="nav"><span class="on"><svg><use href="#home"/></svg>Hoy</span><span><svg><use href="#chat"/></svg></span><span><svg><use href="#list"/></svg></span><span><svg><use href="#phone"/></svg></span></div>
+    </div></div>
+    <div>
+      <h2><small>Idea 2</small>Bento con línea arriba</h2>
+      <p class="feel">La línea del día corre de lado, arriba. Debajo, bloques de color como en las referencias.</p>
+      <h3>Cómo se organiza</h3>
+      <ul><li class="i">Línea horizontal con estaciones: lo que ya pasó, en rosa; lo que falta, en gris.</li><li class="i">Bloques de bienestar: ánimo, llamada (negra, con botón para escuchar), medicinas y cita.</li><li class="i">El mensaje de Mamá al final, sencillo.</li></ul>
+      <h3>Pros y contras</h3>
+      <ul><li class="p">La más moderna y la más parecida a tus referencias.</li><li class="p">Bienestar y línea del día al mismo nivel.</li><li class="m">La línea horizontal cabe solo 4 o 5 estaciones; las demás se deslizan de lado.</li></ul>
+    </div>
+  </article>
+
+  <!-- 3 -->
+  <article class="dir">
+    <div class="ph"><div class="s c">
+      <span class="isl"></span><div class="sb"><span>9:41</span><i></i></div>
+      <div class="bd">
+        <div class="hi"><span><small>Jueves 3 de diciembre</small><b>Hoy con Mamá</b></span><span class="bell"><svg><use href="#bell"/></svg></span></div>
+        <div class="moodc"><svg class="face" width="76" height="76" style="color:#fff"><use href="#mood"/></svg><b>Contenta y tranquila</b><small>Así la sintió Apapachia en la llamada</small><div class="pills"><span>Triste</span><span>Cansada</span><span class="on">Contenta</span></div></div>
+        <div class="tl">
+          <div><span class="t" style="background:#ffd2b0"><svg><use href="#pill"/></svg></span><span><b>Pastilla de la presión</b><small>confirmó por WhatsApp</small></span><span class="tm">8:30</span></div>
+          <div class="hl"><span class="t" style="background:#ffc2d9"><svg><use href="#phone"/></svg></span><span><b>Llamada · 6 min</b><small>“…el domingo hay tamales”</small></span><span class="play" style="background:#ff7fb0;color:#121317"></span></div>
+          <div><span class="t" style="background:#bfe9d1"><svg><use href="#plant"/></svg></span><span><b>Regar sus plantas</b><small>pendiente</small></span><span class="tm">18:30</span></div>
+        </div>
+      </div>
+      <div class="nav"><span class="on"><svg><use href="#home"/></svg>Hoy</span><span><svg><use href="#chat"/></svg></span><span><svg><use href="#list"/></svg></span><span><svg><use href="#phone"/></svg></span></div>
+    </div></div>
+    <div>
+      <h2><small>Idea 3</small>Modo noche</h2>
+      <p class="feel">Fondo oscuro con colores pastel, como las referencias en negro. Se siente premium.</p>
+      <h3>Cómo se organiza</h3>
+      <ul><li class="i">La carita de ánimo en grande, como protagonista.</li><li class="i">Debajo, la línea del día corta, con lo importante.</li><li class="i">La llamada con botón para escuchar.</li></ul>
+      <h3>Pros y contras</h3>
+      <ul><li class="p">La más llamativa en la página: resalta sobre el fondo blanco.</li><li class="p">La carita conecta directo con el logo.</li><li class="m">El modo oscuro es menos cómodo para leer mucho texto y para gente con vista cansada.</li></ul>
+    </div>
+  </article>
+
+  <!-- 4 -->
+  <article class="dir">
+    <div class="ph"><div class="s d">
+      <span class="isl"></span><div class="sb"><span>9:41</span><i></i></div>
+      <div class="bd">
+        <div class="hi"><span><small>Jueves 3 de diciembre</small><b>Hoy con Mamá</b></span><svg class="face c-rosa" width="40" height="40"><use href="#mood"/></svg></div>
+        <div class="sum"><span><b>Contenta</b>Ánimo</span><span><b>1/1</b>Medicinas</span><span><b>6 min</b>Llamada</span></div>
+        <div class="stack">
+          <div class="cd bg-nar"><div class="top"><small>8:30 · WhatsApp</small><span class="t c-nar" style="width:26px;height:26px;background:#fff"><svg><use href="#pill"/></svg></span></div><b>Tomó su pastilla</b></div>
+          <div class="cd call"><div class="top"><small>9:00 · Llamada de 6 min</small><span class="play" style="background:var(--ink);color:#fff;width:26px;height:26px"></span></div><b>Platicaron de la novela y su cita</b><div class="tags"><span class="bg-ver" style="color:#135f37">Tomó su pastilla</span><span class="bg-ama" style="color:#6e4a00">Cita jue 11:00</span></div><q>“Diles que los quiero mucho, y que el domingo hay tamales.”</q></div>
+          <div class="cd bg-ver"><div class="top"><small>18:30 · pendiente</small><span class="t c-ver" style="width:26px;height:26px;background:#fff"><svg><use href="#plant"/></svg></span></div><b>Regar sus plantas</b></div>
+        </div>
+      </div>
+      <div class="nav"><span class="on"><svg><use href="#home"/></svg>Hoy</span><span><svg><use href="#chat"/></svg></span><span><svg><use href="#list"/></svg></span><span><svg><use href="#phone"/></svg></span></div>
+    </div></div>
+    <div>
+      <h2><small>Idea 4</small>Tarjetas en la línea</h2>
+      <p class="feel">Cada momento del día es una tarjeta de color, colgada de la línea rosa.</p>
+      <h3>Cómo se organiza</h3>
+      <ul><li class="i">Arriba, un resumen de bienestar en tres cajitas.</li><li class="i">La línea rosa a la izquierda y cada evento como tarjeta pastel.</li><li class="i">La llamada es la tarjeta blanca, con lo anotado y el mensaje de Mamá adentro.</li></ul>
+      <h3>Pros y contras</h3>
+      <ul><li class="p">Une las dos ideas que te gustaron casi por partes iguales.</li><li class="p">Las tarjetas grandes son fáciles de tocar y de leer.</li><li class="m">Con muchos eventos en el día, la lista se hace larga.</li></ul>
+    </div>
+  </article>
+
+</div>
+
+<section class="rec">
+  <h2>Mi recomendación</h2>
+  <p><b>La idea 1, Línea limpia</b>, si lo que más importa es que se entienda al instante: se lee de arriba abajo, es la más fiel a la línea del día y ya trae bienestar arriba. <b>La idea 2, Bento</b>, si quieren que se vea lo más moderno posible, como en tus referencias. Las dos usan la carita del logo para el ánimo, así la app y la marca se sienten una sola cosa.</p>
+</section>
+</body>
+</html>
