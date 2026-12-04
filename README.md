@@ -45,9 +45,7 @@ O importa el repo en vercel.com/new (Framework: Other, sin build command).
 
 ## Pendiente
 
-- Formulario: hoy no guarda nada. Poner la URL en `data-endpoint` del `<form id="form">`.
-- Cuando `apapachia.com` apunte a Vercel: activar el `canonical` comentado en `index.html` y cambiar `og:image` a `https://apapachia.com/share.jpg`.
-- Crear el correo `hola@apapachia.com`.
+- Formulario: sin `data-endpoint`, abre el correo de la persona con los datos para `hola@apapachia.com` (correo en Cloudflare). Para guardar los registros sin depender de eso, poner la URL de un servicio (Formspree, Tally o una Vercel Function) en `data-endpoint` del `<form id="form">`.
 - Aviso de privacidad (LFPDPPP) antes del piloto.
 
 ## Diseño con Claude Code
