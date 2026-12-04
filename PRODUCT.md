@@ -54,7 +54,7 @@ Solo software, sin pulsera ni aparato: usa el teléfono y el WhatsApp que el adu
 
 ## Evidence on Hand
 
-- Audios reales de una llamada de ejemplo (voces de ElevenLabs) en `media/llamada/01–10.mp3` con tiempos por palabra en `llamada.json`. La línea 01 hay que regenerarla para que diga que es una IA (lo hace Daniel).
+- Audios reales de una llamada de ejemplo (voces de ElevenLabs) en `media/llamada/01–10.mp3` (español) y `media/llamada/en/` (inglés), con tiempos por palabra en `llamada.json` y `llamada.en.json`. En la línea 01 la IA ya dice que es una inteligencia artificial.
 - Cifras INEGI verificadas: 17.7 millones de personas de 60 años o más en México; la fecundidad bajó de 1.9 a 1.2 entre 2019 y 2024.
 - **No existen:** clientes, testimonios, precios, logos de prensa ni métricas de uso. No se inventan.
 

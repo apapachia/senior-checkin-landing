@@ -19,13 +19,21 @@ Abre http://localhost:8080 (`?lang=en` para inglés).
 | `index.html` | Toda la página. Cada texto va dos veces: `<span data-l="es">` y `<span data-l="en">`. |
 | `site.css` | Estilos de la página. |
 | `app.css` | Estilo "Línea limpia" de la app dentro de los iPhone del demo. |
-| `demo.js` | Animaciones del demo y audio de la llamada (`media/llamada/`). |
+| `demo.js` | Animaciones del demo y audio de la llamada (`media/llamada/`, inglés en `media/llamada/en/`). |
 | `i18n.js` | Cambio de idioma y envío del formulario. |
 | `share.jpg` | Imagen para compartir (1200×630). Se genera desde [docs/share-card.html](docs/share-card.html). |
 | `prototipos/` | Opciones de diseño A–M que se compararon; no se publican como parte de la página. |
 | `assets/` | Fuentes e íconos del kit. No se editan. |
 
-Si cambias `site.css`, `app.css` o un `.js`, sube su `?v=` en `index.html` para que el navegador no use la versión vieja.
+Si cambias `site.css`, `app.css` o un `.js`, sube su `?v=` en `index.html` para que el navegador no use la versión vieja. Si cambias un audio de la llamada o su `.json`, sube `MEDIA_V` en `demo.js`; si no, la transcripción puede no coincidir con el audio.
+
+## Secciones de la página
+
+Para quién (`#casos`) · La app (`#app`) · Cómo funciona (`#como`) · De qué platica (`#temas`) · Si no contestan (`#alertas`) · Más que una llamada (`#mas`) · Hecho para México (`#mexico`) · Privacidad (`#privacidad`) · Lo que viene (`#viene`) · Por qué hacemos Apapachia (`#equipo`) · Preguntas (`#preguntas`) · Únete al piloto (`#lista`).
+
+En los demos, lo que pasa en el teléfono de la mamá se ve como WhatsApp (el chat de Temas y la llamada del paso 2). Lo de la familia se ve en su app. La transcripción de la llamada va fuera del teléfono, como subtítulos.
+
+"Lo que viene" describe los sensores en general a propósito: el detalle del hardware va solo en la aplicación a Vercel X.
 
 ## Desplegar en Vercel
 
@@ -40,8 +48,6 @@ O importa el repo en vercel.com/new (Framework: Other, sin build command).
 - Formulario: hoy no guarda nada. Poner la URL en `data-endpoint` del `<form id="form">`.
 - Cuando `apapachia.com` apunte a Vercel: activar el `canonical` comentado en `index.html` y cambiar `og:image` a `https://apapachia.com/share.jpg`.
 - Crear el correo `hola@apapachia.com`.
-- Fotos de los fundadores, historia de Daniel aprobada y su LinkedIn (sección `#equipo`).
-- Regenerar `media/llamada/01.mp3` para que la IA diga que es una IA.
 - Aviso de privacidad (LFPDPPP) antes del piloto.
 
 ## Diseño con Claude Code
