@@ -489,7 +489,6 @@ h2 { font-size: clamp(36px, 4.2vw, 58px); line-height: 1.02; letter-spacing: -.0
 
 /* quiénes somos: carta de los fundadores */
 .letter { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 72px; align-items: start; }
-.letter__head { position: sticky; top: 110px; }
 .letter__from { display: flex; align-items: center; gap: 14px; color: var(--mut); font-size: 15px; }
 .letter__from b { display: block; color: var(--ink); font-weight: 600; font-size: 16px; }
 .letter__from > span:last-child > span { display: block; }
