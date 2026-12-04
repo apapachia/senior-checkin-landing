@@ -170,3 +170,7 @@
 .wchat__bar { flex: none; display: flex; align-items: center; gap: 10px; padding: 8px 12px 14px; color: #008069; }
 .wchat__bar svg { width: 22px; height: 22px; flex: none; }
 .wchat__bar > span { flex: 1; padding: 7px 12px; border-radius: 18px; background: #fff; border: 1px solid #e3e1dd; color: #8696a0; font-size: 13px; }
+/* botón de respuesta rápida dentro del globo, como en WhatsApp */
+.wchat .wbtn { display: block; margin: 7px -9px -7px; padding: 8px 9px; border-top: 1px solid #e9edef; text-align: center; font-weight: 600; color: #027eb5; transition: background-color .2s, color .2s; }
+.wchat .wbtn.is-press { background: #f0f2f5; }
+.wchat .wbtn.is-done { color: #8696a0; }

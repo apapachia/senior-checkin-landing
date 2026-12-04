@@ -564,3 +564,35 @@ h2 { font-size: clamp(36px, 4.2vw, 58px); line-height: 1.02; letter-spacing: -.0
   #como .split__stage { margin-top: 40px; }
   #como .callcap { order: 1; margin: 20px auto 0; width: min(100%, 460px); }
 }
+
+/* Más que una llamada: cuatro funciones con ícono, sin caja */
+.feats { list-style: none; padding: 0; margin-top: 44px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 28px; }
+.feats .tile { margin-bottom: 18px; }
+.feats b { display: block; font-size: 19px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25; margin-bottom: 8px; }
+.feats li > span:last-child { color: var(--mut); display: block; }
+@media (max-width: 1100px) { .feats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .feats { grid-template-columns: 1fr; } }
+
+/* Hecho para México: editorial en dos columnas, con líneas */
+.mxed { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; }
+.mxed__list { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--ink); counter-reset: mx; }
+.mxed__list li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 12px; padding: 20px 0; border-bottom: 1px solid var(--line); counter-increment: mx; }
+.mxed__list li::before { content: counter(mx, decimal-leading-zero); grid-row: span 2; font-size: 14px; font-weight: 600; color: var(--nar); padding-top: 4px; }
+.mxed__list b { font-size: 19px; font-weight: 600; letter-spacing: -.015em; }
+.mxed__list li > span { color: var(--mut); }
+@media (max-width: 960px) { .mxed { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+
+/* Para quién: tarjetas compactas (3 arriba, 2 abajo); en celular, carrusel de lado */
+.cases { margin-top: 36px; border-top: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.case { grid-column: span 2; display: flex; flex-direction: column; gap: 10px; padding: 20px 22px 22px; border: 1.5px solid var(--line); border-radius: 20px; }
+.case:nth-child(n+4) { grid-column: span 3; }
+.case .tile { width: 36px; height: 36px; border-radius: 11px; } .case .tile svg { width: 20px; height: 20px; }
+.case h3 { font-size: 19px; }
+.case__pain p { margin-top: 6px; font-size: 16px; }
+.case__fix { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); padding-left: 0; font-size: 15px; }
+.case__fix::before { display: none; }
+@media (max-width: 960px) {
+  .cases { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; margin-right: calc(-1 * var(--pad, 18px)); padding: 0 var(--pad, 18px) 6px 0; scrollbar-width: none; }
+  .cases::-webkit-scrollbar { display: none; }
+  .case { flex: 0 0 min(82%, 320px); scroll-snap-align: start; }
+}

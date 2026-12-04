@@ -31,6 +31,11 @@ Solo software, sin pulsera ni aparato: usa el teléfono y el WhatsApp que el adu
 - Llamada de voz diaria a la hora que elige la familia.
 - WhatsApp **solo al adulto mayor**. A la familia nunca le llega el resumen por WhatsApp: resúmenes, tareas y alertas viven en la app de la familia.
 - En la app la familia: lee cada conversación, programa tareas (recordatorios por llamada o WhatsApp) y pide "llámale ahora y háblale de esto".
+- El adulto mayor también puede llamarle a Apapachia por WhatsApp cuando quiera.
+- Los recordatorios por WhatsApp traen un botón para confirmar ("Ya me la tomé"); si no confirma, se avisa en la app.
+- Resumen de cada llamada y uno semanal (llamadas contestadas, ánimo, medicinas que se pasaron).
+- Varios cuidadores en la app; cada quien elige qué avisos recibe.
+- Siguiente fase (en diseño): sensores en su casa que notan cambios en la rutina. En la landing se describe en general; el detalle va solo en la aplicación a Vercel X.
 - No es un servicio de emergencias: en una emergencia, el 911.
 
 ## Capabilities and Constraints

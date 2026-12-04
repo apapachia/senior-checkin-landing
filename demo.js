@@ -336,7 +336,7 @@
 
   /* ---------- #temas: de qué platica ---------- */
   const TOPICS = [
-    [['Medicinas', 'Medicine'], [['c', '¿Ya se tomó la pastilla de la presión, doña Rosa?', 'Did you take your blood pressure pill, Doña Rosa?'], ['m', 'Sí, mija, con el desayuno.', 'Yes, dear, with breakfast.'], ['c', 'Muy bien. Ya le quedan pocas, ¿quiere que le avise a su hija para la receta?', "Very good. You're running low. Should I tell your daughter about the prescription?"], ['m', 'Ándale, sí, dile.', 'Yes, please, tell her.']], ['Tomó su medicina · pedir la receta', 'Took her medicine · refill the prescription']],
+    [['Medicinas', 'Medicine'], [['c', 'Doña Rosa, son las 8:30: es hora de su pastilla de la presión.', "Doña Rosa, it's 8:30: time for your blood pressure pill.", 'Ya me la tomé'], ['m', 'Ya me la tomé', 'I took it'], ['c', 'Muy bien. Ya le quedan pocas, ¿quiere que le avise a su hija para la receta?', "Very good. You're running low. Should I tell your daughter about the prescription?"], ['m', 'Ándale, sí, dile.', 'Yes, please, tell her.']], ['Confirmó su pastilla con un toque · pedir la receta', 'Confirmed her pill with one tap · refill the prescription']],
     [['La presión', 'Blood pressure'], [['c', '¿Se tomó la presión esta mañana?', 'Did you check your blood pressure this morning?'], ['m', 'Sí, salió en 130 y 80.', 'Yes, it was 130 over 80.'], ['c', 'Va muy bien, igual que ayer. Lo dejo anotado para su doctor.', "That's good, same as yesterday. I'll note it for your doctor."], ['m', 'Ay, qué bueno.', 'Oh, good.']], ['Presión 130/80 · estable', 'Blood pressure 130/80 · stable']],
     [['Citas médicas', 'Appointments'], [['c', 'El jueves a las once tiene cita con el cardiólogo. ¿Ya sabe quién la lleva?', 'Thursday at eleven you see the cardiologist. Do you know who is taking you?'], ['m', 'Mi hijo dijo que pasa por mí.', "My son said he'll pick me up."], ['c', 'Perfecto. El miércoles en la tarde se lo vuelvo a recordar.', "Perfect. I'll remind you again on Wednesday afternoon."], ['m', 'Gracias, mija, se me olvida todo.', 'Thank you, dear, I forget everything.']], ['Cita jueves 11:00 · la lleva su hijo', 'Appointment Thu 11:00 · her son takes her']],
     [['Cómo durmió', 'Sleep'], [['c', '¿Cómo durmió anoche?', 'How did you sleep last night?'], ['m', 'Mal, me dolió la rodilla toda la noche.', 'Badly, my knee hurt all night.'], ['c', 'Lo siento mucho. ¿Le había pasado antes?', "I'm so sorry. Has that happened before?"], ['m', 'Desde el lunes, pero no quise decir nada.', "Since Monday, but I didn't want to say anything."]], ['Durmió mal · dolor de rodilla desde el lunes', 'Slept badly · knee pain since Monday']],
@@ -352,10 +352,11 @@
     const chips = k(topics, 'chips'), thread = k(topics, 'thread'), note = k(topics, 'note'), tname = k(topics, 'topicname');
     note.dataset.step = '';
     chips.innerHTML = TOPICS.map(([name], i) => `<button class="topic" type="button" role="tab" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}" data-tab="t${i}">${bi(...name)}<i class="cx-prog"></i></button>`).join('');
-    const bubble = ([who, es, en]) => {
+    /* un 4.º dato en la línea = botón de respuesta rápida de WhatsApp (siempre en español: es el teléfono de Mamá) */
+    const bubble = ([who, es, en, btn]) => {
       const row = document.createElement('div');
       row.className = 'b ' + (who === 'c' ? 'b--ai' : 'b--me');
-      row.innerHTML = `${esc(es)}<span class="tr" data-l="en">${esc(en)}</span>`;
+      row.innerHTML = `${esc(es)}<span class="tr" data-l="en">${esc(en)}</span>` + (btn ? `<span class="wbtn">${esc(btn)}</span>` : '');
       return row;
     };
     const label = (i) => { tname.innerHTML = bi(...TOPICS[i][0]); note.innerHTML = bi(...TOPICS[i][2]); };
@@ -368,12 +369,16 @@
         async run(_, c) {
           thread.replaceChildren(); c.hide(note); label(i);
           await c.wait(400);
+          let tapped = false;
           for (const line of lines) {
+            if (tapped) { tapped = false; const b = bubble(line); thread.append(b); follow(b); await c.wait(line[1].length * 22); continue; }
             const dots = document.createElement('div');
             dots.className = 'b is-dots ' + (line[0] === 'c' ? 'b--ai' : 'b--me');
             dots.innerHTML = '<i></i><i></i><i></i>';
             thread.append(dots); follow(dots); await c.wait(700);
             const b = bubble(line); dots.replaceWith(b); follow(b); await c.wait(line[1].length * 22);
+            const btn = $(b, '.wbtn');
+            if (btn) { await c.wait(500); await c.click(btn); c.away(); btn.classList.add('is-done'); tapped = true; }
           }
           c.show(note); await c.wait(2800);
         },
@@ -383,7 +388,7 @@
     const stage = $(topics, '.cx-topic-stage');
     stage.dataset.view = 't0';
     player(topics, {
-      scenes,
+      scenes, tapHost: stage,
       onSelect: (key) => { stage.dataset.view = key; stage.hidden = false; if (RM) still(+key.slice(1))(); },
     });
   }

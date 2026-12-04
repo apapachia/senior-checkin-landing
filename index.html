@@ -16,8 +16,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <!-- <link rel="canonical" href="https://apapachia.com/"> activar cuando el dominio apunte a Vercel -->
 <link rel="preload" href="assets/fonts/rubik-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=23">
-<link rel="stylesheet" href="app.css?v=7">
+<link rel="stylesheet" href="site.css?v=25">
+<link rel="stylesheet" href="app.css?v=8">
 <script>
   /* idioma: ?lang= > elección guardada > idioma del navegador */
   (function () {
@@ -29,7 +29,7 @@
   })();
 </script>
 <script src="i18n.js?v=3" defer></script>
-<script src="demo.js?v=7" defer></script>
+<script src="demo.js?v=8" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -142,7 +142,7 @@
         <li class="case">
           <span class="tile t-rosa" aria-hidden="true"><svg><use href="#p-plane"/></svg></span>
           <div class="case__pain"><h3><span data-l="es">Tú en Estados Unidos, ellos en México</span><span data-l="en">You in the US, them in Mexico</span></h3><p><span data-l="es">Vives en Houston. Entre el horario y el trabajo, hay semanas en que no hablas con tu papá.</span><span data-l="en">You live in Houston. Between the hours and the job, some weeks you don't talk to your dad at all.</span></p></div>
-          <p class="case__fix"><span data-l="es">Tú usas la app en inglés o en español. A él le llaman en español a su teléfono de México y le llegan los recordatorios a su WhatsApp.</span><span data-l="en">You use the app in English or Spanish. He gets a call in Spanish on his Mexican phone, and reminders on his WhatsApp.</span></p>
+          <p class="case__fix"><span data-l="es">Tú usas la app en inglés o en español. A él le llaman en español por WhatsApp, a su celular de México.</span><span data-l="en">You use the app in English or Spanish. He gets a call in Spanish on WhatsApp, on his Mexican phone.</span></p>
         </li>
         <li class="case">
           <span class="tile t-ver" aria-hidden="true"><svg><use href="#p-home"/></svg></span>
@@ -152,7 +152,7 @@
         <li class="case">
           <span class="tile t-ama" aria-hidden="true"><svg><use href="#p-people"/></svg></span>
           <div class="case__pain"><h3><span data-l="es">Siempre te toca a ti</span><span data-l="en">It always falls on you</span></h3><p><span data-l="es">Son cuatro hermanos y siempre eres tú quien está al pendiente de llamar, preguntar y recordar.</span><span data-l="en">There are four of you, and you're always the one who calls, asks and remembers.</span></p></div>
-          <p class="case__fix"><span data-l="es">La app se comparte entre hermanos. Todos ven lo mismo y los avisos llegan a quien acuerden.</span><span data-l="en">Siblings share the app. Everyone sees the same thing, and alerts go to whoever you agree on.</span></p>
+          <p class="case__fix"><span data-l="es">La app se comparte entre hermanos. Todos ven lo mismo y cada quien elige qué avisos recibe.</span><span data-l="en">Siblings share the app. Everyone sees the same thing, and each person picks which alerts they get.</span></p>
         </li>
       </ul>
     </div>
@@ -268,7 +268,7 @@
             <div class="scene app" data-view="programa">
               <p class="app__h app__h--sm"><span data-l="es">Llamada diaria de Mamá</span><span data-l="en">Mom's daily call</span></p>
               <div class="days"><span data-step>L</span><span data-step>M</span><span data-step>M</span><span data-step>J</span><span data-step>V</span><span data-step>S</span><span data-step>D</span></div>
-              <div class="time"><strong>9:00</strong><span class="muted"><span data-l="es">a su teléfono de casa</span><span data-l="en">to her home phone</span></span></div>
+              <div class="time"><strong>9:00</strong><span class="muted"><span data-l="es">a su WhatsApp</span><span data-l="en">on her WhatsApp</span></span></div>
               <div class="tgs">
                 <div class="tg"><span class="tile t-nar"><svg><use href="#p-pill"/></svg></span><span><span data-l="es">Recordar la pastilla</span><span data-l="en">Remind her pill</span></span><span class="sw cx-sw" data-step></span></div>
                 <div class="tg"><span class="tile t-azu"><svg><use href="#p-clock"/></svg></span><span><span data-l="es">Preguntar cómo durmió</span><span data-l="en">Ask how she slept</span></span><span class="sw cx-sw" data-step></span></div>
@@ -368,6 +368,36 @@
   </section>
 
   <!-- ============ PRIVACIDAD ============ -->
+  <section class="sec" id="mas" aria-labelledby="mas-h">
+    <span class="stop t-azu" aria-hidden="true"><svg><use href="#p-people"/></svg></span>
+    <div class="sec__in">
+      <h2 id="mas-h"><span data-l="es">Más que una llamada</span><span data-l="en">More than a call</span></h2>
+      <p class="lead"><span data-l="es">Lo que hace Apapachia entre una llamada y otra, para ellos y para ti.</span><span data-l="en">What Apapachia does between calls, for them and for you.</span></p>
+      <ul class="feats">
+        <li><span class="tile t-rosa" aria-hidden="true"><svg><use href="#p-phone"/></svg></span><b><span data-l="es">Ellos también le pueden llamar</span><span data-l="en">They can call it too</span></b><span data-l="es">Si se sienten solos o tienen una duda, le marcan a Apapachia por WhatsApp cuando quieran.</span><span data-l="en">If they feel lonely or have a question, they can call Apapachia on WhatsApp anytime.</span></li>
+        <li><span class="tile t-ver" aria-hidden="true"><svg><use href="#i-check"/></svg></span><b><span data-l="es">Confirman con un toque</span><span data-l="en">They confirm with one tap</span></b><span data-l="es">Los recordatorios por WhatsApp traen un botón: “Ya me la tomé”. Si no confirman, te avisa en la app.</span><span data-l="en">WhatsApp reminders come with a button: “I took it.” If they don’t confirm, you get a heads-up in the app.</span></li>
+        <li><span class="tile t-azu" aria-hidden="true"><svg><use href="#p-tasks"/></svg></span><b><span data-l="es">El resumen del día y el de la semana</span><span data-l="en">The daily summary, and a weekly one</span></b><span data-l="es">Cada llamada deja su resumen. Y cada semana, uno más: cuántas llamadas contestaron, cómo anduvieron de ánimo y si se les pasó alguna medicina.</span><span data-l="en">Every call leaves a summary. And each week, one more: how many calls they answered, how their mood was and whether they missed any medicine.</span></li>
+        <li><span class="tile t-nar" aria-hidden="true"><svg><use href="#p-people"/></svg></span><b><span data-l="es">Cada quien con su papel</span><span data-l="en">Everyone has a role</span></b><span data-l="es">Invita a tus hermanos o a quien los cuide. Cada quien elige qué avisos recibe: uno, las medicinas; otro, todo.</span><span data-l="en">Invite your siblings or whoever looks after them. Each person picks which alerts they get: one gets the medicine, another gets everything.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="mexico" aria-labelledby="mexico-h">
+    <span class="stop t-nar" aria-hidden="true"><svg><use href="#p-pin"/></svg></span>
+    <div class="sec__in mxed">
+      <div>
+      <h2 id="mexico-h"><span data-l="es">Hecho para cómo se vive en México</span><span data-l="en">Made for how life works in Mexico</span></h2>
+      <p class="lead"><span data-l="es">Apapachia está pensada desde México, para familias mexicanas, vivan donde vivan.</span><span data-l="en">Apapachia is designed in Mexico, for Mexican families, wherever they live.</span></p>
+      </div>
+      <ol class="mxed__list">
+        <li><b><span data-l="es">Por WhatsApp, que ya usan</span><span data-l="en">On WhatsApp, which they already use</span></b><span data-l="es">La llamada y los recordatorios llegan por WhatsApp a su celular. No tienen que instalar nada.</span><span data-l="en">The call and the reminders arrive on WhatsApp on their phone. Nothing to install.</span></li>
+        <li><b><span data-l="es">En el español de aquí</span><span data-l="en">In Mexican Spanish</span></b><span data-l="es">Les habla de usted y platica de lo suyo: la novela, el mercado, los tamales del domingo.</span><span data-l="en">It speaks to them with respect, the way they’re used to, and chats about their things: the telenovela, the market, Sunday tamales.</span></li>
+        <li><b><span data-l="es">Para la familia que está lejos</span><span data-l="en">For family far away</span></b><span data-l="es">Si vives en Estados Unidos, usas la app en inglés y lees en inglés lo que tu mamá platicó en español.</span><span data-l="en">If you live in the US, you use the app in English and read in English what your mom said in Spanish.</span></li>
+        <li><b><span data-l="es">No finge ser persona</span><span data-l="en">It doesn’t pretend to be a person</span></b><span data-l="es">No tiene nombre de persona: dice que es una inteligencia artificial, porque la confianza empieza por ahí.</span><span data-l="en">It has no human name: it says it’s artificial intelligence, because trust starts there.</span></li>
+      </ol>
+    </div>
+  </section>
+
   <section class="sec" id="privacidad" aria-labelledby="privacidad-h">
     <span class="stop t-ver" aria-hidden="true"><svg><use href="#p-lock"/></svg></span>
     <div class="sec__in">
@@ -386,17 +416,17 @@
 
   <!-- ============ LO QUE VIENE ============ -->
   <section class="sec" id="viene" aria-labelledby="viene-h">
-    <span class="stop t-ink" aria-hidden="true"><svg><use href="#p-band"/></svg></span>
+    <span class="stop t-ink" aria-hidden="true"><svg><use href="#p-home"/></svg></span>
     <div class="sec__in next">
       <div>
         <p class="next__tag"><span data-l="es">Lo que viene · en diseño</span><span data-l="en">What's next · in design</span></p>
         <h2 id="viene-h"><span data-l="es">Apapachia también en la casa</span><span data-l="en">Apapachia at home, too</span></h2>
-        <p class="lead"><span data-l="es">Estamos diseñando una pulsera y una base para su casa. La pulsera tiene sensores que notan si se mueven durante el día. La base trae su propia señal de celular, sin wifi, y se conecta con sensores en la puerta o en los cuartos. Si algo en la rutina se ve distinto, Apapachia les llama para ver cómo están.</span><span data-l="en">We're designing a wristband and a base for their home. The band has sensors that notice whether they're moving during the day. The base has its own cellular signal, no wifi needed, and connects to sensors on the door or in the rooms. If something in the routine looks different, Apapachia calls to check on them.</span></p>
-        <p class="next__fine"><span data-l="es">Todavía no existen. Primero las probaremos en unas pocas casas de la lista. Están pensadas para la rutina del día, no para emergencias.</span><span data-l="en">They don't exist yet. We'll test them first in a few homes from the waitlist. They're meant for daily routine, not emergencies.</span></p>
+        <p class="lead"><span data-l="es">Estamos diseñando unos sensores para su casa, fáciles de poner y sin que tengan que aprender nada. Notan cómo va su rutina del día. Si algo se ve distinto, Apapachia les llama para ver cómo están y te avisa en la app.</span><span data-l="en">We’re designing sensors for their home, easy to set up, with nothing new for them to learn. They notice how their daily routine is going. If something looks different, Apapachia calls to check on them and lets you know in the app.</span></p>
+        <p class="next__fine"><span data-l="es">Todavía no existen. Primero los probaremos en unas pocas casas de la lista.</span><span data-l="en">They don’t exist yet. We’ll test them first in a few homes from the waitlist.</span></p>
       </div>
       <ol class="next__steps">
         <li class="is-now"><span class="tile t-rosa" aria-hidden="true"><svg><use href="#p-phone"/></svg></span><span><b><span data-l="es">Hoy</span><span data-l="en">Now</span></b><span data-l="es">Llamada diaria, WhatsApp para ellos y la app para ti.</span><span data-l="en">Daily call, WhatsApp for them and the app for you.</span></span></li>
-        <li><span class="tile t-ink" aria-hidden="true"><svg><use href="#p-band"/></svg></span><span><b><span data-l="es">Después</span><span data-l="en">Next</span></b><span data-l="es">Pulsera y base en su casa, con sensores de movimiento, puerta y cuartos.</span><span data-l="en">A wristband and a base at home, with motion, door and room sensors.</span></span></li>
+        <li><span class="tile t-ink" aria-hidden="true"><svg><use href="#p-home"/></svg></span><span><b><span data-l="es">Después</span><span data-l="en">Next</span></b><span data-l="es">Sensores en su casa que notan si algo cambia en su rutina y te avisan.</span><span data-l="en">Sensors at home that notice when something in their routine changes and let you know.</span></span></li>
       </ol>
     </div>
   </section>
@@ -461,7 +491,7 @@
             <label><input type="checkbox" name="para" value="otro"><span data-l="es">Otra persona</span><span data-l="en">Someone else</span></label>
           </div>
         </fieldset>
-        <div class="field"><div class="opts"><label><input type="checkbox" name="base" value="si"><span data-l="es">Me interesa probar la pulsera y la base</span><span data-l="en">I'd like to try the wristband and base</span></label></div></div>
+        <div class="field"><div class="opts"><label><input type="checkbox" name="base" value="si"><span data-l="es">Me interesa probar los sensores para la casa</span><span data-l="en">I'd like to try the home sensors</span></label></div></div>
         <button class="btn btn--rosa btn--big" type="submit"><span data-l="es">Unirme a la lista</span><span data-l="en">Join the waitlist</span></button>
         <p class="status" role="status" data-status></p>
         <p class="muted small"><span data-l="es">Solo te escribimos sobre el piloto.</span><span data-l="en">We'll only write to you about the pilot.</span></p>
