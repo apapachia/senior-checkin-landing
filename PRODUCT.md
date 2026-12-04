@@ -42,21 +42,21 @@ Solo software, sin pulsera ni aparato: usa el teléfono y el WhatsApp que el adu
 
 ## Brand Commitments
 
-- **Nombre: Apapachia** (de "apapachar", abrazar con cariño; del náhuatl). El dominio está disponible y planean registrar la marca. Reemplaza al provisional "Contigo".
+- **Nombre: Apapachia** (de "apapachar", abrazar con cariño; del náhuatl). El dominio apapachia.com ya es suyo y planean registrar la marca. Reemplaza al provisional "Contigo".
 - Debe inspirar **confianza y seriedad** ("vamos a cuidarte") y a la vez ser **cálida y un poco tierna**.
-- Hay que diseñar logo e identidad desde cero; el arco y la paleta verde-negro anteriores los asignó el kit al azar y no son compromisos.
+- Logo elegido: "Abrazo" (dos cabezas y un brazo que forma una sonrisa) sobre rosa `#d81f6a`, letra Rubik.
 - La landing se queda "de lista de espera": explica, muestra la demo y pide el registro.
 
 ## Evidence on Hand
 
-- Audios reales de una llamada de ejemplo (voces de ElevenLabs) en `media/llamada/01–10.mp3` con tiempos por palabra en `llamada.json`. La línea 01 dice "Soy Contigo" y hay que recortarla o regenerarla.
+- Audios reales de una llamada de ejemplo (voces de ElevenLabs) en `media/llamada/01–10.mp3` con tiempos por palabra en `llamada.json`. La línea 01 hay que regenerarla para que diga que es una IA (lo hace Daniel).
 - Cifras INEGI verificadas: 17.7 millones de personas de 60 años o más en México; la fecundidad bajó de 1.9 a 1.2 entre 2019 y 2024.
 - **No existen:** clientes, testimonios, precios, logos de prensa ni métricas de uso. No se inventan.
 
 ## Product Principles
 
 1. Honestidad ante todo: la IA dice que es IA, y nada se promete que el producto no haga.
-2. El adulto mayor no instala ni aprende nada: el teléfono que ya tiene basta.
+2. El adulto mayor no aprende nada nuevo: basta un celular con WhatsApp, por donde le llaman y le llegan los recordatorios.
 3. La familia ve lo importante de un vistazo en su teléfono; el detalle está a un toque.
 4. Cuidar sin vigilar: platica, recuerda y avisa, con respeto por la autonomía de la mamá o el papá.
 
