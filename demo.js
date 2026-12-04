@@ -206,42 +206,31 @@
   }
 
   /* ---------- #como: los 3 pasos ---------- */
-  const TR = [
-    'Good morning, Doña Rosa! I\'m Apapachia, an AI, and I\'m here to keep you company and help with whatever you need. How are you feeling today?',
-    "Oh, good morning, dear. I'm fine, I just stayed up a bit late with my telenovela.",
-    'Oh, I can imagine! Did they finally make up?',
-    "Not yet! They've got me hanging. Hey, I already took my blood pressure pill, okay?",
-    "Very good. A reminder: Thursday at eleven you see the cardiologist. Who's taking you?",
-    "My son said he'll pick me up.",
-    "Perfect, I'll note it for the family. Do you want me to tell them anything?",
-    'Tell them I love them very much, and that there are tamales on Sunday.',
-    "I'll gladly tell them. I'll call you tomorrow at the same time. Have a lovely day!",
-    'Thank you, dear. See you tomorrow.',
-  ];
   const steps = $(document, '[data-cx-steps]');
   if (steps) {
     const scene = $(steps, '[data-view="llamada"]');
-    const caption = k(scene, 'caption'), trans = k(scene, 'trans'), speaker = k(scene, 'speaker'), log = k(scene, 'log'), orb = k(scene, 'orb'), timerEl = k(scene, 'timer');
+    const caption = k(scene, 'caption'), speaker = k(scene, 'speaker'), log = k(scene, 'log'), orb = k(scene, 'orb'), timerEl = k(scene, 'timer');
     const soundBtn = k(steps, 'sound'), soundLabel = k(steps, 'soundlabel'), whose = k(steps, 'whose');
     const WHOSE = { programa: ['Tu teléfono', 'Your phone'], llamada: ['El teléfono de Mamá', "Mom's phone"], resumen: ['Tu teléfono', 'Your phone'] };
     let sound = false;
     const aud = new Audio(); aud.preload = 'none';
-    const data = fetch('media/llamada/llamada.json').then((r) => r.json()).catch(() => null);
+    /* la llamada se oye en el idioma de la página: cada idioma tiene su audio y sus tiempos */
+    const FILE = { es: 'media/llamada/llamada.json', en: 'media/llamada/llamada.en.json' };
+    const got = {}, byLang = {};
+    const data = (l = L()) => (got[l] ||= fetch(FILE[l]).then((r) => r.json()).then((d) => { byLang[l] = d.lines; return d; }).catch(() => null));
     const NAMES = { contigo: 'Apapachia · IA', rosa: 'Doña Rosa' };
     const nm = (w) => (w === 'contigo' && L() === 'en' ? 'Apapachia · AI' : NAMES[w]);
     const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
-    let lines = null;
-    data.then((d) => { lines = d?.lines || null; });
+    data();
 
     const words = (line, i) => {
       caption.innerHTML = line.words.map(([w]) => `<span class="w">${esc(w)}</span>`).join(' ');
-      trans.textContent = TR[i] || '';
       speaker.textContent = nm(line.who); speaker.classList.toggle('is-rosa', line.who === 'rosa');
       return $$(caption, '.w');
     };
     const mark = (spans, line, t) => spans.forEach((s, i) => s.classList.toggle('is-said', t >= line.words[i][1]));
     const addLog = (line) => {
-      const p = document.createElement('p'); p.textContent = `${NAMES[line.who].replace(' · IA', '')}: ${line.text}`;
+      const p = document.createElement('p'); p.textContent = `${nm(line.who).replace(/ · (IA|AI)$/, '')}: ${line.text}`;
       log.append(p); while (log.children.length > 2) log.firstChild.remove();
     };
     function syncSound() {
@@ -267,11 +256,12 @@
         },
         llamada: {
           dur: (c) => {
+            const lines = byLang[L()];
             const use = lines ? (c.st.auto && !sound ? lines.slice(0, 4) : lines) : [];
             return use.reduce((a, l) => a + l.dur * 1000 + 350, 600) || 8000;
           },
           async run(v, c) {
-            const d = await data;
+            const d = await data();
             log.innerHTML = ''; orb.classList.remove('is-talk');
             if (!d) { await c.wait(6000); return; }
             const use = c.st.auto && !sound ? d.lines.slice(0, 4) : d.lines;
@@ -317,21 +307,28 @@
 
     soundBtn.addEventListener('click', () => {
       sound = !sound; syncSound();
+      const lines = byLang[L()];
       if (sound && lines) { aud.src = lines[0].src; aud.play().then(() => aud.pause()).catch(() => {}); } else aud.pause();
       if (RM) {
         p.choose('llamada');
         if (!sound) return;
-        data.then((d) => {
+        data().then((d) => {
           if (!d) return;
           let i = 0;
           const next = () => { if (!sound || i >= d.lines.length) { sound = false; syncSound(); return; }
-            const l = d.lines[i]; caption.textContent = l.text; trans.textContent = TR[i]; speaker.textContent = nm(l.who); i++;
+            const l = d.lines[i]; caption.textContent = l.text; speaker.textContent = nm(l.who); i++;
             aud.src = l.src; aud.onended = next; aud.play().catch(() => { sound = false; syncSound(); }); };
           next();
         });
         return;
       }
       p.choose('llamada');
+    });
+    /* al cambiar de idioma la llamada vuelve a empezar en el idioma nuevo */
+    document.addEventListener('langchange', () => {
+      data(); aud.pause();
+      if (RM) { sound = false; syncSound(); return; }
+      if (p.st.key === 'llamada' && steps.classList.contains('cx-js')) p.restart();
     });
   }
 
